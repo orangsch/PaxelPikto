@@ -36,7 +36,7 @@
   .visor svg:nth-child(2){animation-delay:.4s}.visor svg:nth-child(3){animation-delay:.9s}.visor svg:nth-child(4){animation-delay:1.3s}
   @keyframes flick{0%,92%,100%{opacity:1}94%{opacity:.2}96%{opacity:.9}}
   .note{background:#fffbe9;border:2px dashed var(--ink);border-radius:6px;padding:14px 18px;margin:8px 0 18px;
-    font-family:"Courier New",monospace;font-size:21px;line-height:1.5}
+    font-size:22px;line-height:1.55}
   .hint{display:flex;align-items:center;gap:14px;background:#0f2a2c;color:#d9fff9;border-radius:10px;
     padding:14px 18px;margin:8px 0 18px;font-size:22px;line-height:1.45;border-left:10px solid var(--c)}
   .hint .lock{font-size:38px;color:var(--c);line-height:1}
@@ -73,6 +73,9 @@
   .gi.no{animation:shake .35s}
   @keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
   .gmsg{min-height:28px;font-size:19px;font-weight:700;margin-top:10px}
+  .grid.find{grid-template-columns:repeat(3,1fr);max-width:none}
+  .grid.find .gi{height:110px}
+  .grid.find img{max-height:90px}
   .after[hidden],.goto[hidden]{display:none}
   .hero{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
   .hero img{width:220px;max-width:40%;border-radius:6px}
@@ -232,7 +235,131 @@ var PROLOG = [
  '<p>Die Box ist mit drei Schlössern gesichert: einem grünen, einem roten und einem gelben.</p><p>«Den Namen der Empfängerin und die Codes speichere ich direkt in deinem Kopf», sagt die Chefin. «Dort kann sie niemand stehlen.»</p><p>Pixel nickt. Er ist bereit.</p>',
  '<p>In der Nacht zieht ein Gewitter über Aarau. Der Regen prasselt aufs Dach. Der Donner kracht.</p><p>Auf dem Dach vom Depot sitzt ein schwarz-weisser Vogel. Er hat die glitzernde Box durchs Fenster gesehen. Seine Augen funkeln.</p><p>Dann – BLITZ! Ein heller Strahl schlägt ins Dach ein. Genau über Pixels Ladeplatz.</p><p>Alles wird dunkel.</p>'
 ];
-var CODES = { "T4KX":10, "P7HM":"k2" };
+
+/* ---------- Eigene Bahnhof- und Zug-Piktogramme (ohne SBB-Design) ---------- */
+var PB='<rect x="2" y="2" width="96" height="96" rx="12" fill="#2b3a42"/>';
+var PICTO = {
+ treffpunkt: PB+'<g fill="#fff"><polygon points="50,40 40,22 60,22"/><polygon points="50,60 40,78 60,78"/><polygon points="40,50 22,40 22,60"/><polygon points="60,50 78,40 78,60"/></g><circle cx="50" cy="50" r="5" fill="#fff"/>',
+ info: PB+'<circle cx="50" cy="26" r="8" fill="#fff"/><rect x="42" y="40" width="16" height="40" rx="3" fill="#fff"/><rect x="34" y="40" width="16" height="7" fill="#fff"/><rect x="34" y="74" width="32" height="7" fill="#fff"/>',
+ fund: PB+'<path d="M18 52 A32 30 0 0 1 82 52 Z" fill="#fff"/><path d="M50 52 V76 A6 6 0 0 1 38 76" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><text x="74" y="86" font-size="26" font-weight="700" fill="#f39a3d" font-family="Arial">?</text>',
+ wc: PB+'<g fill="#fff"><circle cx="32" cy="22" r="7"/><rect x="24" y="32" width="16" height="26" rx="3"/><rect x="25" y="56" width="6" height="24"/><rect x="33" y="56" width="6" height="24"/><circle cx="68" cy="22" r="7"/><polygon points="68,31 82,62 54,62"/><rect x="61" y="60" width="5" height="20"/><rect x="70" y="60" width="5" height="20"/></g><rect x="48" y="16" width="4" height="68" fill="#fff"/>',
+ billett: PB+'<rect x="16" y="30" width="68" height="40" rx="4" fill="#fff"/><circle cx="16" cy="50" r="7" fill="#2b3a42"/><circle cx="84" cy="50" r="7" fill="#2b3a42"/><g stroke="#2b3a42" stroke-width="4"><line x1="30" y1="42" x2="70" y2="42"/><line x1="30" y1="52" x2="62" y2="52"/><line x1="30" y1="62" x2="54" y2="62"/></g>',
+ gleis: PB+'<rect x="28" y="16" width="44" height="52" rx="10" fill="#fff"/><rect x="34" y="24" width="32" height="18" rx="3" fill="#2b3a42"/><circle cx="38" cy="56" r="4" fill="#2b3a42"/><circle cx="62" cy="56" r="4" fill="#2b3a42"/><g stroke="#fff" stroke-width="4"><line x1="34" y1="68" x2="24" y2="86"/><line x1="66" y1="68" x2="76" y2="86"/><line x1="26" y1="80" x2="74" y2="80"/></g>',
+ lift: PB+'<rect x="22" y="16" width="56" height="68" rx="3" fill="none" stroke="#fff" stroke-width="5"/><line x1="50" y1="16" x2="50" y2="84" stroke="#fff" stroke-width="4"/><polygon points="36,28 28,40 44,40" fill="#fff"/><polygon points="64,40 56,28 72,28" fill="#fff"/><circle cx="36" cy="54" r="5" fill="#fff"/><rect x="32" y="61" width="8" height="18" fill="#fff"/><circle cx="64" cy="54" r="5" fill="#fff"/><rect x="60" y="61" width="8" height="18" fill="#fff"/>',
+ rolltreppe: PB+'<polyline points="14,82 26,82 26,72 38,72 38,62 50,62 50,52 62,52 62,42 74,42 74,32 86,32" fill="none" stroke="#fff" stroke-width="5"/><line x1="14" y1="70" x2="86" y2="20" stroke="#fff" stroke-width="3"/><circle cx="44" cy="36" r="5" fill="#fff"/><rect x="40" y="43" width="8" height="16" fill="#fff"/>',
+ treppe: PB+'<polyline points="14,84 30,84 30,70 46,70 46,56 62,56 62,42 78,42 78,28 88,28" fill="none" stroke="#fff" stroke-width="6"/>',
+ notbremse: PB+'<rect x="44" y="18" width="12" height="34" fill="#d8343b"/><rect x="22" y="50" width="56" height="16" rx="8" fill="#d8343b"/><text x="50" y="90" text-anchor="middle" font-size="20" font-weight="700" fill="#fff" font-family="Arial">!</text>',
+ rauchen: PB+'<rect x="18" y="48" width="56" height="10" fill="#fff"/><rect x="66" y="48" width="8" height="10" fill="#f39a3d"/><path d="M80 44 q6 -8 0 -16 q-6 -8 0 -16" fill="none" stroke="#fff" stroke-width="3"/><circle cx="50" cy="52" r="36" fill="none" stroke="#d8343b" stroke-width="7"/><line x1="25" y1="27" x2="75" y2="77" stroke="#d8343b" stroke-width="7"/>',
+ velo: PB+'<g fill="none" stroke="#fff" stroke-width="5"><circle cx="28" cy="62" r="14"/><circle cx="72" cy="62" r="14"/><polyline points="28,62 42,40 62,40 72,62"/><polyline points="42,40 52,62 62,40"/><line x1="38" y1="34" x2="48" y2="34"/><line x1="62" y1="40" x2="60" y2="30"/></g>',
+ rollstuhl: PB+'<circle cx="46" cy="20" r="7" fill="#fff"/><g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"><polyline points="46,30 46,54 66,54 74,76"/><line x1="46" y1="40" x2="60" y2="40"/><path d="M34 46 A20 20 0 1 0 66 66"/></g>',
+ halt: PB+'<circle cx="50" cy="42" r="24" fill="#d8343b" stroke="#fff" stroke-width="4"/><rect x="36" y="38" width="28" height="8" rx="2" fill="#fff"/><path d="M50 70 v14 M40 84 h20" stroke="#fff" stroke-width="5"/>',
+ bus: PB+'<rect x="22" y="14" width="56" height="62" rx="10" fill="#fff"/><rect x="28" y="22" width="44" height="26" rx="3" fill="#2b3a42"/><circle cx="34" cy="62" r="5" fill="#2b3a42"/><circle cx="66" cy="62" r="5" fill="#2b3a42"/><rect x="28" y="76" width="10" height="10" fill="#fff"/><rect x="62" y="76" width="10" height="10" fill="#fff"/>',
+ ausgang: PB+'<rect x="56" y="16" width="26" height="68" fill="none" stroke="#fff" stroke-width="5"/><circle cx="36" cy="26" r="7" fill="#fff"/><g stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"><polyline points="36,36 32,56 42,66 44,82"/><polyline points="32,56 22,70"/><polyline points="22,44 34,40 46,48"/></g><polygon points="60,50 74,42 74,58" fill="#fff"/>'
+};
+function picSrc(k){ return 'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'+PICTO[k]+'</svg>'); }
+function P(k,alt){ return '<img class="inl" alt="'+(alt||"")+'" src="'+picSrc(k)+'">'; }
+function PG(k){ return '<img alt="" src="'+picSrc(k)+'">'; }
+
+/* ---------- Kapitel 2: Abschnitte 11–20 ---------- */
+A[11]={ next:[14], html:
+ '<p>Bahnhof Aarau. In der grossen Halle ist viel los. Menschen eilen mit Koffern vorbei, Lautsprecher scheppern, und irgendwo spielt eine Strassenmusikerin auf ihrer Geige.</p>'+
+ '<p>In Pixels Speicher steht: Treffpunkt Bahnhof Aarau. Aber wo genau ist dieser Treffpunkt? An der Decke hängen viele Schilder. Pixel kann sie nicht mehr lesen. Das musst du für ihn tun.</p>'+
+ '<!--GAME:g11-->'+
+ '<p>Unter dem Schild mit den vier Pfeilen ist ein grosser freier Platz. Hier treffen sich Menschen, die zusammen weiterreisen wollen.</p>'+
+ '<p class="choice">Lies weiter bei <b>14</b>.</p>' };
+A[14]={ next:[19,12], html:
+ '<p>Pixel rollt unter das Schild mit den vier Pfeilen und schaut sich um. Ein Mann mit Hut. Zwei Frauen mit Rucksäcken. Ein Kind mit einem Hund. Aber niemand sieht aus, als würde er auf eine Lieferung warten.</p>'+
+ '<p>«Dr. Hera Labaneux?», ruft Pixel. Niemand antwortet.</p>'+
+ '<p>Da flattert Krax auf die grosse Uhr über dem Treffpunkt. «Krax! Ich habe sie gesehen! Sie wartet bei Gleis 7. Schnell, sonst fährt ihr Zug ab!»</p>'+
+ '<p>Pixel zögert. Krax hat ihn schon einmal in eine Sackgasse geschickt. Auf der anderen Seite der Halle hängt ein Schild mit einem kleinen i.</p>'+
+ choice('Saust Pixel zu Gleis 7',19)+
+ choice('Rollt Pixel zum Schild '+P("info","i"),12) };
+A[19]={ next:[14], html:
+ '<p>Pixel saust zu Gleis 7. Gerade schliessen sich die Türen, und der Zug fährt ab. Auf dem Perron steht niemand mehr.</p>'+
+ '<p>Von oben hört Pixel ein Lachen: «Krax-krax-krax!» Krax sitzt auf der Anzeigetafel und putzt sich in aller Ruhe die Federn.</p>'+
+ '<p>Hat Krax überhaupt jemanden gesehen? Pixel glaubt es nicht mehr.</p>'+
+ '<p class="choice">Lies noch einmal bei <b>14</b>.</p>' };
+A[12]={ next:[15,18], html:
+ '<p>Am Schalter mit dem kleinen i sitzt eine Frau mit einer roten Brille. «Ah, du musst Pixel sein», sagt sie. «Für dich hat jemand eine Nachricht abgegeben.» Sie reicht Pixel einen Zettel:</p>'+
+ '<div class="note">Lieber Pixel<br>Leider konnte ich nicht am Treffpunkt warten. Ich wohne nämlich gar nicht in Aarau. Nimm die S14 in Richtung Schöftland. Sie fährt unten im Bahnhof ab. Steig erst an der Endstation aus, nicht vorher! Von dort geht es mit dem Bus weiter.<br>Bis bald!</div>'+
+ '<p>Pixel speichert die Nachricht ab. Da beginnt sein Speicher wieder zu summen.</p>'+
+ '<!--GAME:g12-->'+
+ '<p>Auf dem Visier wird wieder eine Zahl scharf:</p>'+
+ hint("gelb","Die zweite Zahl ist eine Neun.")+
+ '<p>«Unten im Bahnhof», murmelt Pixel und schaut sich um. Drei Wege führen nach unten:</p>'+
+ '<div class="signs"><figure>'+PG("rolltreppe")+'</figure><figure>'+PG("treppe")+'</figure><figure>'+PG("lift")+'</figure></div>'+
+ '<p>Pixels Räder sind für Strassen und glatte Böden gemacht. Stufen mag er überhaupt nicht.</p>'+
+ choice('Nimmt Pixel den Weg mit diesem Zeichen '+P("rolltreppe","Rolltreppe"),15)+
+ choice('Nimmt Pixel den Weg mit diesem Zeichen '+P("lift","Lift"),18) };
+A[15]={ next:[12], html:
+ '<p>Pixel rollt auf die Rolltreppe. Die Stufen bewegen sich nach unten, und Pixels Räder rutschen. Er kippt nach vorne! Ein Mann hält ihn gerade noch fest. «Hoppla, kleiner Roboter!»</p>'+
+ '<p>Pixel zittert noch, als er wieder oben steht. Das war knapp. Gab es keinen Weg ohne Stufen?</p>'+
+ '<p class="choice">Lies noch einmal bei <b>12</b>.</p>' };
+A[18]={ next:[13,16], html:
+ '<p>Pixel fährt mit dem Lift nach unten. Pling! Die Türen gehen auf, und da steht sie: die S14 nach Schöftland. Pixel rollt hinein.</p>'+
+ '<p>Im Zug kleben viele kleine Schilder an den Wänden und Türen. Pixels Speicher summt wieder.</p>'+
+ '<!--GAME:g18-->'+
+ '<p>Auf dem Visier wird wieder eine Zahl scharf:</p>'+
+ hint("gruen","Die dritte Zahl ist eine Fünf.")+
+ '<p>Der Zug fährt los. Plötzlich hüpft etwas Schwarz-Weisses durch den Wagen. Krax! Er ist im letzten Moment hereingeflattert. Jetzt sitzt er auf dem roten Griff neben der Tür.</p>'+
+ '<p>«Zieh hier dran, Pixel!», krächzt er. «Dann fährt der Zug schneller, und du bist früher bei Hera!»</p>'+
+ choice('Zieht Pixel am roten Griff',13)+
+ choice('Bleibt Pixel ruhig stehen und schaut auf die Anzeige über der Tür',16) };
+A[13]={ next:[18], html:
+ '<p>Pixel zieht am roten Griff. KREEEISCH! Der Zug bremst so stark, dass Pixel durch den halben Wagen rollt. Taschen fallen aus den Ablagen.</p>'+
+ '<p>Eine Kondukteurin kommt angerannt. «Wer hat die Notbremse gezogen? Die ist nur für echte Notfälle! Jetzt haben alle Verspätung.»</p>'+
+ '<p>Krax sitzt längst draussen auf einem Zaun und lacht. Pixel schämt sich. Dabei hing das Schild doch direkt neben der Tür.</p>'+
+ '<p class="choice">Lies noch einmal bei <b>18</b>.</p>' };
+A[16]={ next:[17,20], mid:"H6NW", html:
+ '<p>Pixel bleibt stehen. Krax pickt beleidigt an die Scheibe und fliegt beim nächsten Halt davon.</p>'+
+ '<p>Über der Tür leuchtet eine Anzeige. Daneben kleben noch mehr Zeichen. Pixels Speicher summt.</p>'+
+ '<!--GAME:g16-->'+
+ '<p>Auf dem Visier wird wieder eine Zahl scharf:</p>'+
+ hint("rot","Die zweite Zahl ist eine Acht.")+
+ code("H6NW","Zwischenstand gespeichert! Mit diesem Code kannst du hier wieder einsteigen:")+
+ '<p>Der Zug hält an vielen kleinen Stationen. Dann steht auf der Anzeige:</p>'+
+ '<div class="note" style="background:#111;color:#ffcf4a;border-color:#111">Nächster Halt: Schöftland Nordweg</div>'+
+ '<p>Viele Leute stehen auf. Eine Frau mit Einkaufstaschen drückt auf den Knopf an der Tür. Pixel überlegt.</p>'+
+ choice('Steigt Pixel in Schöftland Nordweg aus',17)+
+ choice('Bleibt Pixel im Zug',20) };
+A[17]={ next:[16], html:
+ '<p>Pixel steigt aus. Hinter ihm gehen die Türen zu, und der Zug fährt weiter. Pixel steht allein auf einem kleinen Perron. Kein Bus, keine Hera. Nur eine Wiese und ein Feldweg.</p>'+
+ '<p>Pixel spielt Heras Nachricht in seinem Speicher noch einmal ab. Wo hätte er aussteigen sollen? Zum Glück kommt in einer Viertelstunde der nächste Zug.</p>'+
+ '<p class="choice">Lies noch einmal bei <b>16</b>.</p>' };
+A[20]={ next:[], end:"C9RE", chap:2, html:
+ '<img class="pix" src="img/figuren/pixel.png" alt="">'+
+ '<p>Pixel bleibt im Zug. Der Zug fährt noch ein kleines Stück und hält dann ganz. Auf der Anzeige steht: Schöftland. Endstation. Bitte alle aussteigen.</p>'+
+ '<p>Der Bahnhof Schöftland ist klein. Ein paar Perrons, ein Automat für Billette und eine Bushaltestelle. Pixel rollt hinaus in die frische Luft. Sein Speicher summt.</p>'+
+ '<!--GAME:g20-->'+
+ '<p>Auf dem Visier wird wieder eine Zahl scharf:</p>'+
+ hint("gelb","Die dritte Zahl ist eine Null.")+
+ '<p>«Pi-Pa-Paket-Plopp!», singt Pixel. Jetzt fehlt nur noch der Bus ins Ruedertal.</p>'+
+ '<p>Hoch oben auf dem Bahnhofsdach sitzt ein schwarz-weisser Vogel. Er hat einen neuen Plan.</p>' };
+A[5].chap=1;
+
+GAMES.g11={ type:"find", title:"Suchbild: Wo ist der Treffpunkt?", how:"Tippe auf das Schild, zu dem Pixel fahren muss.",
+ items:[ ["info","Das ist die Information. Hier bekommt man Auskunft. Pixel sucht aber den Treffpunkt."],
+         ["wc","Das ist das WC. Roboter müssen nie aufs WC."],
+         ["treffpunkt",""],
+         ["billett","Hier kauft man Billette. Das ist nicht der Treffpunkt."],
+         ["fund","Das ist das Fundbüro. Hier liegen Sachen, die jemand verloren hat."],
+         ["gleis","Hier geht es zu den Zügen. Aber zuerst muss Pixel zum Treffpunkt."] ], correct:2 };
+GAMES.g12={ title:"Speicher-Reparatur: Bahnhof", how:"Tippe zuerst auf ein Zeichen, dann auf den passenden Satz.",
+ pairs:[[PG("treffpunkt"),"Hier trifft man sich, um zusammen weiterzureisen."],[PG("info"),"Hier bekommst du Auskunft, wenn du etwas nicht weisst."],
+        [PG("fund"),"Hier kannst du fragen, ob jemand deine verlorene Mütze gefunden hat."],[PG("billett"),"Hier kaufst du eine Fahrkarte."],[PG("wc"),"Hier ist eine Toilette."]] };
+GAMES.g18={ title:"Speicher-Reparatur: Im Zug", how:"Lies die Sätze genau. Tippe zuerst auf ein Zeichen, dann auf den passenden Satz.",
+ pairs:[[PG("notbremse"),"Diesen Griff darfst du nur in einem echten Notfall ziehen."],[PG("rauchen"),"Hier ist Rauchen verboten."],
+        [PG("velo"),"Hier dürfen Velos abgestellt werden."],[PG("rollstuhl"),"Dieser Platz ist für Menschen im Rollstuhl reserviert."]] };
+GAMES.g16={ title:"Speicher-Reparatur: Unterwegs", how:"Vorsicht, die Sätze sind sich ähnlich. Tippe zuerst auf ein Zeichen, dann auf den passenden Satz.",
+ pairs:[[PG("halt"),"Drück hier, wenn du an der nächsten Station aussteigen willst."],[PG("ausgang"),"Hier geht es hinaus."],
+        [PG("lift"),"Damit fährst du ohne Stufen nach oben oder unten."],[PG("treppe"),"Hier gehst du Stufe für Stufe nach oben oder unten."],
+        [PG("rolltreppe"),"Hier fahren die Stufen von selbst nach oben oder unten."]] };
+GAMES.g20={ title:"Speicher-Reparatur: Bahnhof Schöftland", how:"Tippe zuerst auf ein Zeichen, dann auf den passenden Satz.",
+ pairs:[[PG("bus"),"Hier hält der Bus."],[PG("billett"),"Am Automaten kannst du eine Fahrkarte lösen."],
+        [PG("gleis"),"Hier fahren die Züge ab."],[PG("ausgang"),"Durch diese Tür kommst du nach draussen."]] };
+var CH = {1:{from:1,to:10,title:"Kapitel 1 – Der Blitz"},2:{from:11,to:20,title:"Kapitel 2 – Der Bahnhof"}};
+function chapOf(n){ return n>=11?2:1; }
+var CODES = { "T4KX":10, "P7HM":11, "H6NW":16, "C9RE":"k3" };
 
 /* ---------- Zustand ---------- */
 var st = {at:1, jokers:3};
@@ -265,7 +392,7 @@ function start(){
   if(saved && saved.at!==1) h+='<div class="row"><button class="btn alt" id="wt">Weiterlesen bei '+saved.at+'</button></div>';
   h+='</div>';
   show(h,"Pixel und das Paket. Eine Lesespur. Lies jeden Abschnitt genau. Am Ende steht, bei welcher Nummer du weiterliest.");
-  document.getElementById("neu").onclick=function(){ st={at:1,jokers:3}; save(); prolog(0); };
+  document.getElementById("neu").onclick=function(){ st={at:1,jokers:3,solved:{}}; save(); prolog(0); };
   document.getElementById("cd").onclick=codeScreen;
   var w=document.getElementById("wt"); if(w) w.onclick=function(){ st=saved; go(st.at); };
 }
@@ -278,6 +405,11 @@ function prolog(i){
   document.getElementById("pn").onclick=function(){ if(i<PROLOG.length-1) prolog(i+1); else go(1); };
 }
 function gameHtml(k){ var g=GAMES[k];
+  if(g.type==="find"){
+    return '<div class="game" id="game"><h3>'+g.title+'</h3><p class="how">'+g.how+'</p><div class="grid find">'+
+      g.items.map(function(it,i){return '<button class="gi pic" data-f="'+i+'">'+PG(it[0])+'</button>';}).join("")+
+      '</div><div class="gmsg" id="gmsg"></div></div>';
+  }
   var L=g.pairs.map(function(p,i){return {i:i,h:p[0]};}), R=g.pairs.map(function(p,i){return {i:i,t:p[1]};});
   L=shuffle(L); R=shuffle(R);
   return '<div class="game" id="game"><h3>'+g.title+'</h3><p class="how">'+g.how+'</p><div class="gcols"><div class="gcol">'+
@@ -286,7 +418,17 @@ function gameHtml(k){ var g=GAMES[k];
 }
 function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;} return a; }
 function wireGame(k, onDone){
-  var sel=null, left=GAMES[k].pairs.length, msg=document.getElementById("gmsg");
+  var g=GAMES[k], msg=document.getElementById("gmsg");
+  function fin(){ st.solved=st.solved||{}; st.solved[k]=true; save(); onDone(); }
+  if(g.type==="find"){
+    app.querySelectorAll(".gi[data-f]").forEach(function(b){ b.onclick=function(){
+      var i=+b.getAttribute("data-f");
+      if(i===g.correct){ b.classList.add("done"); msg.style.color="var(--green)"; msg.textContent="Richtig! Das ist der Treffpunkt."; fin(); }
+      else { b.classList.add("no"); setTimeout(function(){b.classList.remove("no");},400); msg.style.color="var(--red)"; msg.textContent=g.items[i][1]; }
+    }; });
+    return;
+  }
+  var sel=null, left=g.pairs.length;
   app.querySelectorAll(".gi.pic").forEach(function(b){ b.onclick=function(){
     if(b.classList.contains("done")) return;
     app.querySelectorAll(".gi.pic").forEach(function(x){x.classList.remove("sel");}); b.classList.add("sel"); sel=b; msg.textContent=""; }; });
@@ -296,35 +438,43 @@ function wireGame(k, onDone){
     if(sel.getAttribute("data-p")===w.getAttribute("data-w")){
       sel.classList.remove("sel"); sel.classList.add("done"); w.classList.add("done"); sel=null; left--;
       msg.style.color="var(--green)"; msg.textContent=left?"Richtig!":"Speicher repariert!";
-      if(!left) onDone();
+      if(!left) fin();
     } else { w.classList.add("no"); setTimeout(function(){w.classList.remove("no");},400);
       msg.style.color="var(--red)"; msg.textContent="Das passt nicht. Lies den Satz noch einmal genau."; }
   }; });
 }
 function go(n){
   st.at=n; save();
-  var a=A[n];
+  var a=A[n], ch=chapOf(n), C=CH[ch];
+  document.getElementById("where").textContent=C.title;
   var m=a.html.match(/<!--GAME:(\w+)-->/), gk=m?m[1]:null;
+  var solved=gk && st.solved && st.solved[gk];
   var before=gk?a.html.split(m[0])[0]:a.html, after=gk?a.html.split(m[0])[1]:"";
+  var hide=gk&&!solved;
   var h='<div class="panel"><span class="nr">'+n+'</span>'+KI+'<div class="text">'+before+'</div>'+
-    (gk?gameHtml(gk)+'<div class="text after" id="after" hidden>'+after+'</div>':'');
+    (gk?(solved?'':gameHtml(gk))+'<div class="text after" id="after"'+(hide?' hidden':'')+'>'+after+'</div>':'');
+  function reveal(){ var x=document.getElementById("after"); if(x) x.hidden=false; var y=document.getElementById("endbox")||document.getElementById("goto"); if(y) y.hidden=false; readText=plain(before+after); }
   if(a.end){
-    h+='<div class="after" id="endbox"'+(gk?' hidden':'')+'><h2>Ende von Kapitel 1</h2>'+
-      '<p class="text">Schau auf deine Laufkarte. Hast du diese Zahlen?</p>'+
-      '<p class="text">▲ Grün: 1. und 2. Zahl &nbsp;·&nbsp; ● Rot: 1. Zahl &nbsp;·&nbsp; ■ Gelb: 1. Zahl</p>'+
-      code(a.end,"Mit diesem Code geht es in Kapitel 2 weiter:")+
-      '<div class="row"><button class="btn alt" id="home">Zum Start</button></div></div></div>';
-    show(h, plain(before));
+    var check = a.chap===1 ? '▲ Grün: 1. und 2. Zahl &nbsp;·&nbsp; ● Rot: 1. Zahl &nbsp;·&nbsp; ■ Gelb: 1. Zahl'
+                           : '▲ Grün: 3. Zahl &nbsp;·&nbsp; ● Rot: 2. Zahl &nbsp;·&nbsp; ■ Gelb: 2. und 3. Zahl';
+    var nextBtn = CH[a.chap+1] ? '<button class="btn" id="nextch">Weiter mit Kapitel '+(a.chap+1)+'</button>' : '';
+    h+='<div class="after" id="endbox"'+(hide?' hidden':'')+'><h2>Ende von Kapitel '+a.chap+'</h2>'+
+      '<p class="text">Schau auf deine Laufkarte. Hast du diese Zahlen aus diesem Kapitel?</p>'+
+      '<p class="text">'+check+'</p>'+
+      code(a.end,"Mit diesem Code geht es in Kapitel "+(a.chap+1)+" weiter:")+
+      '<div class="row">'+nextBtn+'<button class="btn alt" id="home">Zum Start</button></div></div></div>';
+    show(h, plain(hide?before:before+after));
     document.getElementById("home").onclick=start;
-    if(gk) wireGame(gk,function(){ document.getElementById("after").hidden=false; document.getElementById("endbox").hidden=false; readText=plain(before+after); });
+    var nb=document.getElementById("nextch"); if(nb) nb.onclick=function(){ st.jokers=3; go(CH[a.chap+1].from); };
+    if(hide) wireGame(gk,reveal);
     return;
   }
-  h+='<div class="goto" id="goto"'+(gk?' hidden':'')+'><p>Lies weiter bei:</p><div class="grid">';
-  for(var i=1;i<=10;i++) h+='<button data-n="'+i+'">'+i+'</button>';
+  h+='<div class="goto" id="goto"'+(hide?' hidden':'')+'><p>Lies weiter bei:</p><div class="grid">';
+  for(var i=C.from;i<=C.to;i++) h+='<button data-n="'+i+'">'+i+'</button>';
   h+='</div><div class="msg" id="msg"></div></div></div>';
-  show(h, plain(before));
-  if(gk) wireGame(gk,function(){ document.getElementById("after").hidden=false; document.getElementById("goto").hidden=false; readText=plain(before+after); });
-  app.querySelectorAll(".grid button").forEach(function(b){
+  show(h, plain(hide?before:before+after));
+  if(hide) wireGame(gk,reveal);
+  app.querySelectorAll(".grid button[data-n]").forEach(function(b){
     b.onclick=function(){ var k=+b.getAttribute("data-n");
       if(a.next.indexOf(k)>=0) go(k);
       else document.getElementById("msg").textContent="Diese Nummer steht nicht im Text. Lies noch einmal genau.";
@@ -340,9 +490,9 @@ function codeScreen(){
   var inp=document.getElementById("inp"); inp.focus();
   function ok(){ var c=inp.value.toUpperCase().replace(/[^A-Z0-9]/g,"");
     if(CODES[c]===undefined){ document.getElementById("msg").textContent="Diesen Code kenne ich nicht. Schau genau auf deine Laufkarte."; return; }
-    if(CODES[c]==="k2"){ show('<div class="panel"><h2>Kapitel 2 kommt bald!</h2><p class="text">Pixel wartet am Bahnhof Aarau auf dich.</p><div class="row"><button class="btn alt" id="home">Zum Start</button></div></div>',"Kapitel 2 kommt bald.");
+    if(CODES[c]==="k3"){ show('<div class="panel"><h2>Kapitel 3 kommt bald!</h2><p class="text">Pixel wartet in Schöftland auf den Bus.</p><div class="row"><button class="btn alt" id="home">Zum Start</button></div></div>',"Kapitel 2 kommt bald.");
       document.getElementById("home").onclick=start; return; }
-    st={at:CODES[c],jokers:3}; go(st.at); }
+    st={at:CODES[c],jokers:3,solved:{}}; go(st.at); }
   document.getElementById("ok").onclick=ok;
   inp.addEventListener("keydown",function(e){ if(e.key==="Enter") ok(); });
   document.getElementById("bk").onclick=start;
@@ -350,7 +500,8 @@ function codeScreen(){
 
 if(isLP){
   document.getElementById("lpbar").innerHTML='<b>LP-Ansicht</b> – alle Texte sind KI-Entwürfe (✏ KI), bitte prüfen. '+
-   'Einstieg: 4 Seiten «Wie alles begann». Vor jeder Code-Zahl ein Zuordnungsspiel. Richtiger Weg: 1 → 6 → 3 → 8 → 10 → 5. Irrwege: 9 (zurück 1), 4 (zurück 3), 2 (zurück 8), 7 (zurück 10).'+
+   'Kapitel 2: Weg 11 → 14 → 12 → 18 → 16 → 20; Irrwege 19, 15, 13, 17. Hinweise: 12 Gelb 2.=9 · 18 Grün 3.=5 · 16 Rot 2.=8 · 20 Gelb 3.=0. Codes H6NW (→16), C9RE (Kapitelende). '+
+   'Kapitel 1 – Einstieg: 4 Seiten «Wie alles begann». Vor jeder Code-Zahl ein Zuordnungsspiel. Richtiger Weg: 1 → 6 → 3 → 8 → 10 → 5. Irrwege: 9 (zurück 1), 4 (zurück 3), 2 (zurück 8), 7 (zurück 10).'+
    '<table><tr><td>T4KX</td><td>Zwischencode, Einstieg bei 10</td></tr><tr><td>P7HM</td><td>Kapitelcode, weiter in Kapitel 2</td></tr>'+
    '<tr><td>Hinweise</td><td>6: Grün 1. = 5 · 8: Rot 1. = 5 · 10: Grün 2. = 3 · 5: Gelb 1. = 1</td></tr></table>';
 }
