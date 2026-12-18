@@ -470,7 +470,7 @@ A[25]={ next:[26,28,27], html:
  '<tr><td>613</td><td>'+P("bus","Bus")+'</td><td>Zofingen</td></tr>'+
  '<tr><td>616</td><td>'+P("postauto","Postauto")+'</td><td>Walde AG, über Schlossrued</td></tr>'+
  '<tr><td>85</td><td>'+P("postauto","Postauto")+'</td><td>Sursee</td></tr></table>'+
- '<p>Da landet Krax auf dem Dach des Wartehäuschens. «Krax! Warum willst du warten? Da vorne beginnt ein Veloweg. Der führt direkt nach Schlossrued. Du hast doch Räder!» Er zeigt mit dem Flügel auf einen roten Wegweiser mit einem Velo: Schlossrued 6 km.</p>'+
+ '<p>Da landet Krax auf dem Dach des Wartehäuschens. «Krax! Warum willst du warten? Da vorne beginnt ein Veloweg. Der führt direkt nach Schlossrued. Du hast doch Räder!» Er zeigt mit dem Flügel auf einen roten Wegweiser mit einem Velo: Schlossrued 3,5 km.</p>'+
  choice('Steigt Pixel in die Linie 613',26)+
  choice('Steigt Pixel in die Linie 616',28)+
  choice('Folgt Pixel dem roten Velo-Wegweiser',27) };
@@ -480,7 +480,7 @@ A[26]={ irr:true, next:[25], html:
  '<p class="choice">Lies noch einmal bei <b>25</b>.</p>' };
 A[27]={ irr:true, next:[25], html:
  '<p>Pixel folgt dem roten Wegweiser. Der Veloweg führt an Feldern und Bauernhöfen vorbei. Am Anfang geht es gut. Velofahrerinnen klingeln und überholen ihn. Doch der Weg ist lang, und Pixels Räder sind klein.</p>'+
- '<p>Nach drei Kilometern piepst sein Akku: Noch 5 Prozent. Pixel bleibt mitten auf dem Weg stehen. Ein Bauer mit Traktor lädt ihn auf seinen Anhänger und bringt ihn zurück zum Bahnhof. «Sechs Kilometer sind mit dem Velo schnell gefahren», sagt er. «Mit so kleinen Rädern nimmst du besser das Postauto.» Pixel denkt an den letzten Satz auf dem Zettel.</p>'+
+ '<p>Nach zwei Kilometern piepst sein Akku: Noch 5 Prozent. Pixel bleibt mitten auf dem Weg stehen. Ein Bauer mit Traktor lädt ihn auf seinen Anhänger und bringt ihn zurück zum Bahnhof. «Dreieinhalb Kilometer sind mit dem Velo schnell gefahren», sagt er. «Mit so kleinen Rädern nimmst du besser das Postauto.» Pixel denkt an den letzten Satz auf dem Zettel.</p>'+
  '<p class="choice">Lies noch einmal bei <b>25</b>.</p>' };
 A[28]={ next:[29,30,31], html:
  '<p>Pixel rollt in das gelbe Postauto der Linie 616. Die Chauffeurin nickt ihm zu. «Nach Schlossrued? Dann setz dich hinten hin. Aber pass auf: Wer aussteigen will, muss selbst drücken!» Die Türen zischen, und das Postauto fährt los, aus dem Dorf hinaus und hinein ins enge, grüne Ruedertal.</p>'+
@@ -505,7 +505,7 @@ A[31]={ irr:true, next:[28], html:
 A[30]={ next:[34,33,32], mid:"W7DK", html:
  '<img class="scene" src="img/szenen/schloss_rued.jpg" alt="Schloss Rued auf dem Hügel">'+
  '<p>Bing! Das Postauto hält bei der Haltestelle Dorf. Pixel rollt hinaus. Oben auf dem Hügel thront das Schloss Rued, hell und gross. Und auf der anderen Strassenseite, nur ein paar Meter entfernt, steht ein langes Gebäude mit vielen Fenstern. Die Schule!</p>'+
- '<p>Am Rand des Parkplatzes hängt ein kleines weisses Vogelhaus. Daneben steht eine Info-Tafel vom Vogelweg. Aber irgendetwas stimmt nicht mit der Tafel. Pixels Speicher summt.</p>'+
+ '<p>Am Rand des Parkplatzes hängt ein kleines weisses Vogelhaus. Hier beginnt der Vogelweg. Daneben hängt eine grosse Karte der Erlebniswege mit einer Legende, die erklärt, was die Zeichen auf der Karte bedeuten. Aber irgendetwas stimmt nicht mit der Legende. Pixels Speicher summt.</p>'+
  '<!--GAME:g30-->'+
  '<p>Auf dem Visier wird wieder eine Zahl scharf:</p>'+
  hint("rot","Die dritte Zahl ist eine Sieben.")+
@@ -516,8 +516,10 @@ A[30]={ next:[34,33,32], mid:"W7DK", html:
  choice('Rollt Pixel zum Eingang beim Zeichen '+P("velounterstand","Velo unter Dach"),33)+
  choice('Folgt Pixel Krax über die Brücke zum Vogelweg',32) };
 A[32]={ irr:true, next:[30], html:
- '<p>Pixel folgt Krax über die kleine Brücke über die Ruederche. Am Bach entlang führt ein schmaler Weg, und an einem Pfosten klebt ein Wanderweg-Zeichen. Nach ein paar Metern steht eine Tafel mit einer Elster darauf.</p>'+
- '<p>Und darüber, in einem Baum, ein riesiges Nest. Darin funkeln Löffel, Schlüssel, Alufolie, ein Velo-Reflektor und ein silberner Knopf. Krax\' Schatzkammer! Krax landet daneben und streckt gierig den Hals nach Pixels Fach. Eine Abkürzung zur Schule gibt es hier nicht. Pixel macht kehrt, so schnell seine Räder können.</p>'+
+ '<p>Pixel folgt Krax über die kleine Brücke über die Ruederche. Am Bach entlang führt ein schmaler Weg. Nicht weit davon zeigt ein gelber Wegweiser die Wanderwege an. Nach ein paar Metern steht eine Tafel mit einer Elster darauf. Pixel liest:</p>'+
+ '<div class="note">Die Elster<br>Man sagt oft, Elstern seien diebisch und würden glitzernde Dinge stehlen. Bewiesen ist das aber nicht. Forscherinnen und Forscher wissen dagegen: Elstern sind sehr intelligent. Sie erkennen sich sogar selbst im Spiegel.</div>'+
+ '<p>Pixel schaut zu Krax hinauf. «Du stiehlst also gar nicht, weil du eine Elster bist?» Krax plustert sich auf. «Ich bin eben eine Geschichten-Elster», krächzt er. «Und schlau bin ich trotzdem!» Dann hüpft er näher an Pixels Fach.</p>'+
+ '<p>Eine Abkürzung zur Schule gibt es hier nicht. Pixel macht kehrt, so schnell seine Räder können.</p>'+
  '<p class="choice">Lies noch einmal bei <b>30</b>.</p>' };
 A[34]={ irr:true, next:[30], html:
  '<p>Pixel rollt zum Eingang an der Hauptstrasse. Daneben hängt ein gelber Briefkasten '+P("briefkasten","Briefkasten")+'. An der Tür steht: Gemeindeverwaltung.</p>'+
@@ -553,14 +555,17 @@ GAMES.g28={ type:"quiz", title:"Bilder-Nachricht übersetzen", how:"Lies Heras N
       {q:"Wo soll Pixel aussteigen?", a:["bei der Haltestelle Dorf","bei der Schule in Schöftland","bei der Kirche"]},
       {q:"Wo ist die Schule?", a:["auf der anderen Strassenseite","hinter der Kirche","oben beim Schloss"]},
       {q:"Wie kommt Pixel zum Klassenzimmer?", a:["Mit dem Lift in den 1. Stock, dann nach links.","Mit der Treppe in den 2. Stock, dann nach rechts.","Mit dem Lift in den Keller, dann geradeaus."]} ] };
-GAMES.g30={ type:"find", title:"Fehler finden: Die Vogelweg-Tafel", how:"Krax hat in der Nacht an der Tafel herumgepickt. Ein Zeichen hat jetzt das falsche Wort. Tippe auf das Feld, das nicht stimmt.",
- caps:true, items:[ ["rastplatz","Rastplatz","Doch, das stimmt: Auf einer Bank kann man sich ausruhen."],
-   ["aussicht","Aussichtspunkt","Doch, das stimmt: Mit dem Fernglas schaut man in die Weite."],
-   ["feuerstelle","Kein Trinkwasser",""],
-   ["hundleine","Hunde an der Leine führen","Doch, das stimmt: Die Person hält den Hund an der Leine."],
-   ["abfallmit","Abfall wieder mitnehmen","Doch, das stimmt: Den Abfall nimmt man im Sack wieder mit."],
-   ["wandergelb","Wanderweg","Doch, das stimmt: Die gelbe Raute zeigt einen Wanderweg."] ], correct:2,
- ok:"Richtig! Das Zeichen zeigt eine Feuerstelle, nicht «Kein Trinkwasser»." };
+PICTO.schloss=PB+'<g fill="#c0399a"><rect x="22" y="44" width="56" height="38"/><rect x="22" y="30" width="12" height="16"/><rect x="44" y="30" width="12" height="16"/><rect x="66" y="30" width="12" height="16"/></g><rect x="44" y="62" width="12" height="20" rx="6" fill="#2b3a42"/>';
+PICTO.haltestellepunkt=PB+'<circle cx="50" cy="50" r="18" fill="#d8343b"/>';
+PICTO.skulptur=PB+'<circle cx="50" cy="50" r="22" fill="#f39a3d"/>';
+GAMES.g30={ type:"find", title:"Fehler finden: Die Legende der Erlebnisweg-Karte", how:"Krax hat in der Nacht an der Legende herumgepickt. Ein Zeichen hat jetzt das falsche Wort. Tippe auf das Feld, das nicht stimmt.",
+ caps:true, items:[ ["aussicht","Aussichtspunkt","Doch, das stimmt: Hier hat man eine schöne Aussicht."],
+   ["haltestellepunkt","Bushaltestelle","Doch, das stimmt: Auf der Karte zeigt ein roter Punkt eine Bushaltestelle."],
+   ["feuerstelle","Toilette",""],
+   ["schloss","Burg oder Schloss","Doch, das stimmt: Das Zeichen sieht aus wie eine Burg."],
+   ["parkplatz","Parkplatz","Doch, das stimmt: Das blaue P heisst Parkplatz."],
+   ["wc","Toilette","Doch, das stimmt: Das Zeichen zeigt eine Toilette."] ], correct:2,
+ ok:"Richtig! Das Zeichen zeigt eine Feuerstelle, nicht eine Toilette." };
 GAMES.g33={ title:"Speicher-Reparatur: Entsorgen", how:"Was gehört wohin? Tippe zuerst auf ein Zeichen, dann auf den passenden Satz. Lies genau!",
  pairs:[[PG("pet"),"Die leere Flasche vom Mineralwasser aus dem Zug."],[PG("alu"),"Die leere Getränkedose aus Metall."],
         [PG("karton"),"Die flachgedrückte Schachtel vom Döner."],[PG("glas"),"Das leere Konfiglas vom Frühstück im Depot."],
