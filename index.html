@@ -125,7 +125,7 @@ var A = {
  1:{ next:[6,9], html:
    '<img class="pix" src="img/figuren/pixel.png" alt="">'+
    '<p>Aarau, im Lieferdepot. Es ist früh am Morgen.</p>'+
-   '<p>Langsam wacht Pixel wieder auf. Wo ist das Paket? Was ist passiert?</p>'+
+   '<p>Langsam wacht Pixel wieder auf. Wo ist die Box? Was ist passiert?</p>'+
    '<p>Pixel öffnet die Augen. Aber sein Visier zeigt keine Augen. Es zeigt nur Zeichen, und die flackern.</p>'+
    '<div class="visor">'+SYM.akku+SYM.wlan+SYM.ton+SYM.update+'</div>'+
    '<p>«Ich fühle mich so schwach», piepst Pixel. «Ich muss zuerst das Richtige reparieren.»</p>'+
@@ -139,18 +139,20 @@ var A = {
  6:{ next:[3], html:
    '<p>Pixel steckt sich an der Ladestation ein. Nach zehn Minuten zeigt das Visier wieder zwei Augen.</p>'+
    '<p>«Pi-Pa-Paket-Plopp!», singt Pixel.</p>'+
-   '<p>Das silberne Paket mit den drei Schlössern liegt noch da. Zum Glück! Am Paket klebt ein Lieferschein:</p>'+
-   '<div class="note">An: Dr. Hera Labaneux<br>Treffpunkt: Bahnhof Aarau<br>Wichtig: Nimm im Park den Weg für Fussgänger und Velos!</div>'+
-   '<p>Merk dir den letzten Satz gut. Du brauchst ihn noch.</p>'+
+   '<p>Die Kunststoffbox mit den glitzernden Formen liegt noch da. Zum Glück! Pixel legt sie in sein Fach.</p>'+
+   '<p>Dann prüft er seinen Speicher. Auf dem Visier erscheint:</p>'+
+   '<div class="note">SPEZIALAUFTRAG<br>Empfängerin: Dr. Hera Labaneux ???<br>Treffpunkt: Bahnhof Aarau<br>Route: Im Park den Weg für Fussgänger und Velos nehmen!<br>Codes: ▲ ? ? ? ? &nbsp; ● ? ? ? &nbsp; ■ ? ? ? ?</div>'+
+   '<p>«Hm», brummt Pixel. «Hiess die Empfängerin wirklich so? Und die Codes sind ganz verdreht. Der Blitz hat meinen Speicher durcheinandergebracht. Die Zahlen sind noch da. Ich muss sie nur wiederherstellen.»</p>'+
+   '<p>Merk dir die Route gut. Du brauchst sie noch.</p>'+
    '<!--GAME:g6-->'+
-   '<p>Plötzlich blitzt es auf dem Visier:</p>'+
+   '<p>Auf dem Visier wird eine Zahl wieder scharf:</p>'+
    hint("gruen","Die erste Zahl ist eine Fünf.")+
-   '<p>«Die Codes für die Schlösser!», ruft Pixel. «Der Blitz hat sie in meinem Speicher durcheinandergebracht. Ich muss sie unterwegs wiederfinden.»</p>'+
-   '<p>Pixel legt das Paket in sein Fach und rollt hinaus auf die Strasse.</p>'+
+   '<p>«Eine Zahl ist repariert!», ruft Pixel. «Die anderen schaffe ich unterwegs.»</p>'+
+   '<p>Pixel rollt hinaus auf die Strasse.</p>'+
    '<p class="choice">Lies weiter bei <b>3</b>.</p>' },
  3:{ next:[4,8], html:
    '<p>Pixel kommt zu einer grossen Kreuzung. Autos fahren schnell vorbei.</p>'+
-   '<p>Auf der Ampel sitzt ein schwarz-weisser Vogel. Er starrt auf das glänzende Paket. «Krax!», ruft er.</p>'+
+   '<p>Auf der Ampel sitzt ein schwarz-weisser Vogel. Er starrt auf Pixels Fach. Er weiss genau, was darin glitzert. «Krax!», ruft er.</p>'+
    '<p>Pixel muss über die Strasse. Wo ist der Fussgängerstreifen? Pixel sieht zwei Schilder:</p>'+
    '<div class="signs"><figure>'+sign("1-22_fussgaengerstreifen.svg","Schild: rotes Dreieck mit Fussgänger")+'</figure>'+
    '<figure>'+sign("4-11_standort_fussgaengerstreifen.svg","Schild: blaues Viereck mit Fussgänger")+'</figure></div>'+
@@ -164,7 +166,7 @@ var A = {
  8:{ next:[2,10], html:
    '<p>Beim blauen Viereck sind gelbe Streifen auf der Strasse. Die Autos halten an. Pixel rollt sicher hinüber.</p>'+
    '<!--GAME:g8-->'+
-   '<p>Auf dem Visier blitzt es:</p>'+
+   '<p>Auf dem Visier wird wieder eine Zahl scharf:</p>'+
    hint("rot","Die erste Zahl ist eine Fünf.")+
    '<p>Da landet der Vogel neben Pixel. «Ich bin Krax», krächzt er. «Ich kenne eine Abkürzung zum Bahnhof. Da vorne links!»</p>'+
    '<p>Links steht dieses Schild:</p><div class="signs"><figure>'+sign("4-09_sackgasse.svg","Schild: blaues Viereck mit weissem Balken und rotem Querbalken")+'</figure></div>'+
@@ -180,11 +182,11 @@ var A = {
    '<p>Pixel fährt geradeaus. Am Strassenrand steht das rote Dreieck mit den zwei Kindern. Es heisst: Achtung, hier sind oft Kinder unterwegs!</p>'+
    '<p>Pixel fährt ganz langsam. Und wirklich: Eine Schulklasse geht über die Strasse. Ein Kind winkt Pixel zu.</p>'+
    '<!--GAME:g10-->'+
-   '<p>Auf dem Visier blitzt es:</p>'+
+   '<p>Auf dem Visier wird wieder eine Zahl scharf:</p>'+
    hint("gruen","Die zweite Zahl ist eine Drei.")+
    code("T4KX","Zwischenstand gespeichert! Mit diesem Code kannst du hier wieder einsteigen:")+
    '<p>Jetzt kommt Pixel zum Park. Der Weg teilt sich. Bei jedem Weg steht ein blaues rundes Schild.</p>'+
-   '<p>Was stand auf dem Lieferschein?</p>'+
+   '<p>Was stand in Pixels Speicher bei «Route»?</p>'+
    '<div class="signs"><figure>'+sign("2-60_radweg.svg","Blaues rundes Schild mit Velo")+'</figure>'+
    '<figure>'+sign("2-63-1_rad_und_fussweg.svg","Blaues rundes Schild mit Fussgängern und Velo")+'</figure></div>'+
    choice('Nimmt Pixel den Weg mit dem Schild '+'<img class="inl" alt="Velo" src="'+S+'2-60_radweg.svg">',7)+
@@ -192,14 +194,14 @@ var A = {
  7:{ next:[10], html:
    '<p>Pixel rollt auf den Weg. Sofort klingelt es hinter ihm: Kling-kling!</p>'+
    '<p>Ein Velofahrer ruft: «Das ist ein Radweg! Hier fahren nur Velos!»</p>'+
-   '<p>Pixel bleibt stehen. Was stand noch einmal auf dem Lieferschein?</p>'+
+   '<p>Pixel bleibt stehen. Was stand noch einmal in seinem Speicher bei «Route»?</p>'+
    '<p class="choice">Lies noch einmal bei <b>10</b>.</p>' },
  5:{ next:[], end:"P7HM", html:
    '<img class="pix" src="img/figuren/pixel.png" alt="">'+
-   '<p>Pixel nimmt den Weg mit dem Fussgänger und dem Velo. Hier dürfen alle gehen und fahren. Genau das stand auf dem Lieferschein.</p>'+
-   '<p>Im Park ist es still. Nur Krax fliegt immer über Pixel hin und her. Er lässt das Paket nicht aus den Augen.</p>'+
+   '<p>Pixel nimmt den Weg mit dem Fussgänger und dem Velo. Hier dürfen alle gehen und fahren. Genau das stand in Pixels Speicher.</p>'+
+   '<p>Im Park ist es still. Nur Krax fliegt immer über Pixel hin und her. Er lässt Pixels Fach nicht aus den Augen.</p>'+
    '<!--GAME:g5-->'+
-   '<p>Da blitzt es wieder auf dem Visier:</p>'+
+   '<p>Da wird wieder eine Zahl scharf:</p>'+
    hint("gelb","Die erste Zahl ist eine Eins.")+
    '<p>Am Ende vom Park sieht Pixel ein grosses Gebäude mit einer Uhr. Der Bahnhof Aarau!</p>'+
    '<p>«Pi-Pa-Paket-Plopp!», singt Pixel.</p>' }
@@ -225,10 +227,10 @@ var GAMES = {
           [SG("2-12_verbot_tiere.svg"),"Hier dürfen keine Tiere durch."]] }
 };
 var PROLOG = [
- '<p>Im Lieferdepot in Aarau arbeiten hundert Roboter. Sie sind gross und stark und schnell.</p><p>Und dann ist da noch Pixel. Pixel ist der kleinste von allen. Er hat nur zwei Räder und eine dünne Antenne.</p><p>«Du bist zu klein für wichtige Pakete», sagen die grossen Roboter. «Du darfst nur Briefe bringen.»</p>',
- '<p>Pixel stört das sehr. Jeden Abend steht er an seinem Ladeplatz und denkt: «Einmal möchte ich ein richtig wichtiges Paket bringen. Nur ein einziges Mal.»</p><p>An einem Abend im Dezember kommt die Chefin vom Depot zu ihm. Sie trägt ein Paket. Es glänzt silbern.</p>',
- '<p>«Pixel», sagt die Chefin leise, «alle grossen Roboter sind unterwegs. Du musst dieses Paket bringen. Es ist sehr wichtig. Darin ist etwas für Kinder, die schon lange darauf warten.»</p><p>Sie hängt drei Schlösser an das Paket: ein grünes, ein rotes und ein gelbes. «Die Codes speichere ich in deinem Kopf. Nur wer gut liest, kann das Paket öffnen.»</p><p>Pixel strahlt. Endlich!</p>',
- '<p>In der Nacht zieht ein Gewitter über Aarau. Der Regen prasselt aufs Dach. Der Donner kracht.</p><p>Auf dem Dach vom Depot sitzt ein schwarz-weisser Vogel. Er hat das glänzende Paket durchs Fenster gesehen. Seine Augen funkeln.</p><p>Dann – BLITZ! Ein heller Strahl schlägt ins Dach ein. Genau über Pixels Ladeplatz.</p><p>Alles wird dunkel.</p>'
+ '<p>Im Lieferdepot in Aarau arbeiten viele Roboter. Die meisten fahren jeden Tag dieselben Wege und bringen Briefe und Pakete.</p><p>Pixel ist anders. Pixel ist der Lieferroboter für Spezialaufträge. Wenn etwas besonders wichtig ist, ruft die Chefin ihn.</p>',
+ '<p>Eines Abends kommt die Chefin zu Pixels Ladeplatz. Sie trägt eine Kunststoffbox. Auf der Box kleben glitzernde Formen. Sie funkeln im Licht.</p><p>«Ein Spezialauftrag, Pixel», sagt die Chefin. «Darin ist etwas für Kinder, die schon lange darauf warten.»</p>',
+ '<p>Die Box ist mit drei Schlössern gesichert: einem grünen, einem roten und einem gelben.</p><p>«Den Namen der Empfängerin und die Codes speichere ich direkt in deinem Kopf», sagt die Chefin. «Dort kann sie niemand stehlen.»</p><p>Pixel nickt. Er ist bereit.</p>',
+ '<p>In der Nacht zieht ein Gewitter über Aarau. Der Regen prasselt aufs Dach. Der Donner kracht.</p><p>Auf dem Dach vom Depot sitzt ein schwarz-weisser Vogel. Er hat die glitzernde Box durchs Fenster gesehen. Seine Augen funkeln.</p><p>Dann – BLITZ! Ein heller Strahl schlägt ins Dach ein. Genau über Pixels Ladeplatz.</p><p>Alles wird dunkel.</p>'
 ];
 var CODES = { "T4KX":10, "P7HM":"k2" };
 
