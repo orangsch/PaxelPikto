@@ -93,6 +93,15 @@
   .mc.up .front,.mc.ok .front{display:flex}
   .mc.ok{border-color:var(--green);background:#d6f0dc}
   @media(max-width:600px){.mem{grid-template-columns:repeat(3,1fr)}}
+  .scene{width:100%;border:3px solid var(--ink);border-radius:6px;margin:0 0 16px}
+  .ww{display:flex;flex-direction:column;gap:6px;margin:8px 0 16px;max-width:460px}
+  .wr{display:flex;align-items:center;gap:10px;background:#f6c900;color:#111;font-weight:800;font-size:22px;padding:8px 14px;border:2px solid #111;clip-path:polygon(0 0,94% 0,100% 50%,94% 100%,0 100%)}
+  .wr.l{clip-path:polygon(6% 0,100% 0,100% 100%,6% 100%,0 50%);flex-direction:row}
+  .wr .wt{flex:1}.wr .wz{font-weight:600}.wr .wa{font-size:16px}
+  .abf{border-collapse:collapse;font-size:20px;margin:6px 0 18px;background:#111;color:#ffcf4a;border-radius:6px;overflow:hidden}
+  .abf th,.abf td{padding:6px 12px;text-align:left;border-bottom:1px solid #333}.abf th{color:#fff;font-size:15px}
+  .abf .inl{width:38px;height:38px}
+  .qz{margin:10px 0}.qz.solved{opacity:.6}
   .after[hidden],.goto[hidden]{display:none}
   .hero{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
   .hero img{width:220px;max-width:40%;border-radius:6px}
@@ -392,7 +401,7 @@ GAMES.g20={ title:"Speicher-Reparatur: Bahnhof Schöftland", how:"Tippe zuerst a
  pairs:[[PG("postauto"),"Hier hält das gelbe Postauto."],[PG("bus"),"Hier hält der Bus."],[PG("billett"),"Am Automaten kannst du eine Fahrkarte lösen."],
         [PG("gleis"),"Hier fahren die Züge ab."],[PG("ausgang"),"Durch diese Tür kommst du nach draussen."]] };
 var CH = {1:{from:1,to:12,title:"Kapitel 1 – Der Blitz"},2:{from:13,to:24,title:"Kapitel 2 – Der Bahnhof"}};
-function chapOf(n){ return n>=13?2:1; }
+function chapOf(n){ return n>=25?3:(n>=13?2:1); }
 A[11]={ irr:true, next:[1], html:
  '<p>Pixel drückt auf das Zeichen. Sofort verbindet sich sein Visier mit dem Internet. Das Wetter für morgen. Die neusten Nachrichten. Ein Video mit einer tanzenden Katze.</p>'+
  '<p>Pixel schaut zu und schaut zu. Dabei wird er immer schwächer. Mit Internet allein kommt kein Roboter vom Fleck.</p>'+
@@ -420,7 +429,119 @@ var RECHARGE = [
  { t:"Die Chefin hat den Namen der Empfängerin und die Codes in Pixels Kopf gespeichert. Ein Blitz hat alles durcheinandergebracht. Die Zahlen sind noch da, aber verdreht.",
    q:"Was hat der Blitz gemacht?", a:["Er hat Pixels Speicher durcheinandergebracht.","Er hat die Codes gelöscht.","Er hat die Box kaputt gemacht."] }
 ];
-var CODES = { "T4KX":10, "P7HM":13, "H6NW":18, "C9RE":"k3" };
+
+/* ---------- Kapitel 3: weitere Zeichen ---------- */
+PICTO.tiere='<polygon points="50,6 96,90 4,90" fill="#fff" stroke="#d8343b" stroke-width="8" stroke-linejoin="round"/><g fill="#22272b"><rect x="30" y="52" width="36" height="16" rx="6"/><rect x="64" y="46" width="12" height="12" rx="3"/><rect x="32" y="66" width="5" height="12"/><rect x="42" y="66" width="5" height="12"/><rect x="52" y="66" width="5" height="12"/><rect x="60" y="66" width="5" height="12"/></g>';
+PICTO.veloverbot='<circle cx="50" cy="50" r="44" fill="#fff" stroke="#d8343b" stroke-width="9"/><g fill="none" stroke="#22272b" stroke-width="4"><circle cx="34" cy="60" r="10"/><circle cx="66" cy="60" r="10"/><polyline points="34,60 44,44 58,44 66,60"/><polyline points="44,44 50,60 58,44"/></g>';
+PICTO.richtung='<circle cx="50" cy="50" r="46" fill="#1a67bb"/><polygon points="22,44 58,44 58,30 80,50 58,70 58,56 22,56" fill="#fff"/>';
+PICTO.ball=PB+'<circle cx="50" cy="50" r="22" fill="#fff"/><polygon points="50,40 59,47 56,58 44,58 41,47" fill="#2b3a42"/><circle cx="50" cy="50" r="38" fill="none" stroke="#d8343b" stroke-width="7"/><line x1="24" y1="24" x2="76" y2="76" stroke="#d8343b" stroke-width="7"/>';
+PICTO.hundverbot=PB+'<ellipse cx="48" cy="56" rx="20" ry="9" fill="#fff"/><circle cx="70" cy="46" r="8" fill="#fff"/><g stroke="#fff" stroke-width="4"><line x1="34" y1="62" x2="32" y2="74"/><line x1="44" y1="64" x2="44" y2="74"/><line x1="54" y1="64" x2="56" y2="74"/><line x1="62" y1="60" x2="66" y2="72"/><line x1="28" y1="54" x2="20" y2="46"/></g><circle cx="50" cy="50" r="38" fill="none" stroke="#d8343b" stroke-width="7"/><line x1="24" y1="24" x2="76" y2="76" stroke="#d8343b" stroke-width="7"/>';
+PICTO.veloparking='<rect x="2" y="2" width="96" height="96" rx="10" fill="#1a67bb"/><text x="26" y="52" text-anchor="middle" font-size="40" font-weight="700" fill="#fff" font-family="Arial">P</text><g fill="none" stroke="#fff" stroke-width="4"><circle cx="46" cy="72" r="10"/><circle cx="76" cy="72" r="10"/><polyline points="46,72 56,56 70,56 76,72"/><polyline points="56,56 62,72 70,56"/></g>';
+PICTO.notausgang='<rect x="2" y="2" width="96" height="96" rx="10" fill="#2e9b4f"/><rect x="60" y="14" width="26" height="72" fill="none" stroke="#fff" stroke-width="5"/><circle cx="36" cy="24" r="7" fill="#fff"/><g stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"><polyline points="36,34 32,54 42,64 44,80"/><polyline points="32,54 22,68"/><polyline points="22,42 34,38 46,46"/></g><polygon points="62,50 76,42 76,58" fill="#fff"/>';
+
+function wegweiser(rows){ return '<div class="ww">'+rows.map(function(r){ return '<div class="wr '+r[0]+'"><span class="wa">'+({l:"◀",r:"▶",u:"▲"})[r[0]]+'</span><span class="wt">'+r[1]+'</span><span class="wz">'+r[2]+'</span></div>'; }).join("")+'</div>'; }
+
+A[25]={ next:[26,28,27], html:
+ '<p>In Schöftland ist es ruhiger als in Aarau. Auf dem Platz vor dem Bahnhof stehen zwei gelbe Postautos und ein Bus mit laufendem Motor. Ein Mann mit einer Leiter steigt gerade in den Bus, eine Frau mit Kinderwagen wartet daneben auf ihr Postauto.</p>'+
+ '<p>An der Haltestelle klebt ein Zettel. Darauf steht in grossen Buchstaben: FÜR PIXEL. Pixel rollt näher und liest:</p>'+
+ '<div class="note">Lieber Pixel<br>Gut gemacht, du hast es bis Schöftland geschafft! Jetzt ist es nicht mehr weit. Nimm das Postauto in Richtung Schmiedrued. Steig in Schlossrued aus, bei der Haltestelle, von der aus man das Schloss oben auf dem Hügel sieht. Drück rechtzeitig den Knopf, sonst fährt das Postauto einfach weiter! Danach suchst du die Schule.<br>Und noch etwas: Ein schwarz-weisser Vogel folgt dir schon seit Aarau. Glaub ihm kein einziges Wort!<br>H. L.</div>'+
+ '<p>Pixel liest den Zettel zweimal. Dann summt sein Speicher.</p>'+
+ '<!--GAME:g25-->'+
+ '<p>Auf dem Visier wird wieder eine Zahl scharf:</p>'+
+ hint("gruen","Die vierte Zahl ist eine Eins.")+
+ '<p>Neben der Haltestelle hängt eine Anzeige mit den nächsten Abfahrten:</p>'+
+ '<table class="abf"><tr><th>Zeit</th><th></th><th>Richtung</th><th>Kante</th></tr>'+
+ '<tr><td>14:05</td><td>'+P("bus","Bus")+'</td><td>Aarau Bahnhof</td><td><b>A</b></td></tr>'+
+ '<tr><td>14:09</td><td>'+P("postauto","Postauto")+'</td><td>Schmiedrued, über Schlossrued</td><td><b>B</b></td></tr>'+
+ '<tr><td>14:15</td><td>'+P("postauto","Postauto")+'</td><td>Kirchleerau</td><td><b>C</b></td></tr></table>'+
+ '<p>Da landet Krax auf dem Dach des Wartehäuschens. «Krax! Warum willst du warten? Da drüben beginnt ein Wanderweg. Der führt direkt ins Ruedertal. Ein wunderschöner Spaziergang!» Hinter ihm zeigt ein gelber Wegweiser in den Wald:</p>'+
+ wegweiser([["r","Schlossrued","1 h 20 min"]])+
+ choice('Rollt Pixel zur Kante A',26)+
+ choice('Rollt Pixel zur Kante B',28)+
+ choice('Folgt Pixel dem gelben Wegweiser in den Wald',27) };
+A[26]={ irr:true, next:[25], html:
+ '<p>Pixel rollt zur Kante A und in den Bus. Die Türen schliessen sich, der Bus fährt los. Über eine Brücke, an Feldern vorbei, durch ein Dorf, durch noch ein Dorf. Und dann kommt Pixel plötzlich alles bekannt vor: die grossen Häuser, die vielen Autos, der riesige Bahnhof.</p>'+
+ '<p>Aarau! Pixel stöhnt. Er ist genau dorthin zurückgefahren, wo er heute Morgen losgefahren ist. Mit dem nächsten Zug geht es wieder nach Schöftland. Diesmal wird er die Anzeige genauer lesen.</p>'+
+ '<p class="choice">Lies noch einmal bei <b>25</b>.</p>' };
+A[27]={ irr:true, next:[25], html:
+ '<p>Pixel folgt dem gelben Wegweiser. Der Weg wird schmaler, dann steiler, dann matschig. Wurzeln, Steine, Pfützen. Pixels Räder drehen durch, und nach zwanzig Minuten steckt er im Schlamm fest. Hoch oben in einem Baum sitzt Krax und lacht so laut, dass die Blätter zittern.</p>'+
+ '<p>Ein Förster zieht Pixel aus dem Schlamm. «Eine Stunde und zwanzig Minuten zu Fuss steht auf dem Schild», brummt er. «Das gilt für Menschen mit Beinen, nicht für Roboter mit Rädern.» Er bringt Pixel zurück zum Bahnhof. Pixel denkt an den letzten Satz auf dem Zettel.</p>'+
+ '<p class="choice">Lies noch einmal bei <b>25</b>.</p>' };
+A[28]={ next:[29,30,31], html:
+ '<p>Pixel rollt in das gelbe Postauto. Die Chauffeurin nickt ihm freundlich zu. «Nach Schlossrued? Dann setz dich hinten hin. Aber ich sage die Haltestellen nicht an. Du musst selbst drücken!» Die Türen zischen, und das Postauto fährt los.</p>'+
+ '<p>Es fährt aus dem Dorf hinaus und biegt in ein enges, grünes Tal ein. Links und rechts steigen bewaldete Hügel auf. Pixel klebt mit seinem Visier an der Scheibe.</p>'+
+ '<p>Kurz vor dem ersten Halt sieht Pixel links einen grossen Bauernhof. Auf der Weide stehen braune Kühe, und am Strassenrand warnt ein Schild: '+P("tiere","rotes Dreieck mit Kuh")+'</p>'+
+ '<p>Danach fährt das Postauto um eine lange Kurve. Plötzlich sieht Pixel oben auf einem Hügel ein grosses, helles Haus mit einem dunklen Dach und vielen Fenstern. Gleich kommt der nächste Halt. Pixel legt sein Rad auf den roten Knopf am gelben Griff.</p>'+
+ choice('Drückt Pixel schon vor dem ersten Halt beim Bauernhof',29)+
+ choice('Drückt Pixel, als er das grosse Haus auf dem Hügel sieht',30)+
+ choice('Drückt Pixel gar nicht und wartet ab, was passiert',31) };
+A[29]={ irr:true, next:[28], html:
+ '<p>Pixel drückt. Das Postauto hält beim Bauernhof, und Pixel rollt hinaus. Die braunen Kühe schauen ihn neugierig an. Eine kommt ganz nah an den Zaun und schleckt mit ihrer rauen Zunge über sein Visier. Igitt!</p>'+
+ '<p>Pixel schaut sich um. Kein Schloss weit und breit, keine Schule. Nur Kühe, Gras und ein Traktor. Das Schild mit der Kuh hatte recht: Hier sind Tiere unterwegs. Aber hier wohnt sicher keine Hera. Zum Glück kommt nach einer halben Stunde das nächste Postauto.</p>'+
+ '<p class="choice">Lies noch einmal bei <b>28</b>.</p>' };
+A[31]={ irr:true, next:[28], html:
+ '<p>Pixel wartet und wartet. Das Postauto hält, fährt weiter, hält wieder. Es fährt an Häusern vorbei, an einer Sägerei, an einem Wald. Immer tiefer ins Tal hinein. Dann ruft die Chauffeurin: «Endstation, alle aussteigen!»</p>'+
+ '<p>Pixel ist viel zu weit gefahren. Das grosse Haus auf dem Hügel liegt längst hinter ihm. Die Chauffeurin schüttelt den Kopf. «Ich habe doch gesagt, du musst selbst drücken!» Auf der Rückfahrt nimmt sie ihn wieder mit.</p>'+
+ '<p class="choice">Lies noch einmal bei <b>28</b>.</p>' };
+A[30]={ next:[33,32,34], mid:"W7DK", html:
+ '<img class="scene" src="img/szenen/schloss_rued.jpg" alt="Schloss Rued auf dem Hügel">'+
+ '<p>Bing! Das Postauto hält, und Pixel rollt hinaus. Vor ihm liegt ein kleines Dorf in einem grünen Tal. Und oben auf dem Hügel thront es: hell und gross, mit dunklem Dach und vielen Fenstern. Das Schloss Rued.</p>'+
+ '<p>«Schlossrued!», piepst Pixel. «Jetzt muss ich nur noch die Schule finden.» Am Strassenrand steht ein gelber Wegweiser mit mehreren Zielen. Pixel bleibt davor stehen, und sein Speicher summt.</p>'+
+ '<!--GAME:g30-->'+
+ '<p>Auf dem Visier wird wieder eine Zahl scharf:</p>'+
+ hint("rot","Die dritte Zahl ist eine Sieben.")+
+ code("W7DK","Zwischenstand gespeichert! Mit diesem Code kannst du hier wieder einsteigen:")+
+ '<p>Da flattert Krax auf die Mauer neben dem Wegweiser. Er sieht müde aus, seine Federn sind zerzaust. «Pixel», krächzt er leise, «ich gebe auf. Du bist schlauer als ich. Zum Abschied schenke ich dir eine Zahl: Beim roten Schloss ist die vierte Zahl eine Zwei. Ehrenwort!»</p>'+
+ '<p>Dann zeigt Krax mit dem Flügel nach rechts. «Und die Schule ist dort hinten, gleich bei der alten Burg. Krax!»</p>'+
+ choice('Folgt Pixel dem Wegweiser nach links',33)+
+ choice('Fährt Pixel nach rechts, wie Krax sagt',32)+
+ choice('Fährt Pixel geradeaus den Hügel hinauf zum Schloss',34) };
+A[32]={ irr:true, next:[30], html:
+ '<p>Pixel fährt nach rechts. Der Weg steigt an und wird zu einem Waldweg. Nach einer langen Kurve stehen alte, moosige Mauern zwischen den Bäumen: die Burgruine Alt Rued. Keine Schule. Kein Mensch.</p>'+
+ '<p>Auf der höchsten Mauer liegt ein grosses Nest. Darin funkeln Löffel, Schlüssel, Alufolie und ein silberner Knopf. Krax\' Schatzkammer! Krax landet daneben und streckt gierig den Hals nach Pixels Fach. Pixel macht kehrt, so schnell seine Räder können.</p>'+
+ '<p class="choice">Lies noch einmal bei <b>30</b>.</p>' };
+A[34]={ irr:true, next:[30], html:
+ '<p>Pixel rollt den steilen Weg zum Schloss hinauf. Es ist anstrengend, und sein Akku piepst. Oben steht er vor einem grossen Tor. Es ist zu, und niemand macht auf.</p>'+
+ '<p>Pixel schaut hinunter ins Tal. Unten im Dorf sieht er ein Gebäude mit einem Pausenplatz. Kinder rennen herum. Das muss die Schule sein! Warum ist er nur hier heraufgefahren? Auf dem Wegweiser stand doch, in welche Richtung es zum Schulhaus geht.</p>'+
+ '<p class="choice">Lies noch einmal bei <b>30</b>.</p>' };
+A[33]={ next:[36,35], html:
+ '<p>Pixel folgt dem Wegweiser nach links. Nach fünf Minuten steht er vor einem Schulhaus. Auf dem Pausenplatz ist es still, die Kinder sind im Unterricht. Am Strassenrand warnt ein rotes Dreieck vor Kindern. Am Tor zum Pausenplatz hängt ein Schild, das Pixel zum ersten Mal an diesem Tag richtig erleichtert:</p>'+
+ '<div class="signs"><figure>'+sign("2-12_verbot_tiere.svg","Schild: roter Kreis mit Tier")+'</figure></div>'+
+ '<p>Ein roter Kreis mit einem Tier. Tiere verboten! Krax muss draussen bleiben. Pixel hört ihn hinter sich wütend krächzen.</p>'+
+ '<p>Neben der Eingangstür hängt die Hausordnung. Sie besteht fast nur aus Zeichen. Pixels Speicher summt ein letztes Mal.</p>'+
+ '<!--GAME:g33-->'+
+ '<p>Auf dem Visier wird die letzte Zahl scharf:</p>'+
+ hint("gelb","Die vierte Zahl ist eine Vier.")+
+ '<p>Pixel rollt ins Schulhaus. Im Gang hängt ein Plan: Die Klasse 3/4 ist im ersten Stock. Pixel schaut sich um. Vor ihm sind eine Treppe, ein Lift und eine Tür mit einem grünen Schild.</p>'+
+ '<div class="signs"><figure>'+PG("treppe")+'</figure><figure>'+PG("lift")+'</figure><figure>'+PG("notausgang")+'</figure></div>'+
+ choice('Fährt Pixel mit dem Lift',36)+
+ choice('Rollt Pixel durch die Tür mit dem grünen Schild',35) };
+A[35]={ irr:true, next:[33], html:
+ '<p>Pixel rollt durch die Tür mit dem grünen Schild. Klack! Die Tür fällt hinter ihm zu. Er steht draussen auf einer Wiese hinter dem Schulhaus. Ein Notausgang ist nur für Notfälle da, zum Beispiel, wenn es brennt. Von aussen geht er nicht auf.</p>'+
+ '<p>Auf dem Zaun sitzt Krax. «Krax-krax! Hereinspaziert!», ruft er. Pixel muss einmal ganz ums Schulhaus herum, zurück zum Haupteingang.</p>'+
+ '<p class="choice">Lies noch einmal bei <b>33</b>.</p>' };
+A[36]={ next:[], final:true, html:
+ '<img class="pix" src="img/figuren/pixel.png" alt="">'+
+ '<p>Pixel fährt mit dem Lift in den ersten Stock. Pling! Am Ende des Gangs ist eine Tür, darauf klebt ein Schild: Klasse 3/4. Pixel klopft mit seiner Antenne. Klopf, klopf, klopf.</p>'+
+ '<p>Die Tür geht auf. Viele Kinder schauen ihn mit grossen Augen an. Pixel öffnet sein Fach und stellt die Kunststoffbox mit den glitzernden Formen auf den Tisch. «Spezialauftrag erledigt!», piepst er. «Pi-Pa-Paket-Plopp!»</p>'+
+ '<p>Auf der Box klebt ein Brief. Pixel liest ihn laut vor:</p>'+
+ '<div class="note">Liebe Klasse<br>Diese Box ist für euch. Sie ist mit drei Schlössern gesichert. Die Codes habt ihr unterwegs zusammen mit Pixel wiederhergestellt. Tragt eure Zahlen zusammen. Aber Vorsicht: Nicht jede Zahl, die ihr gehört habt, ist echt.<br>Und noch ein letztes Rätsel: Mein Name ist im Blitz durcheinandergeraten. Dr. Hera Labaneux ist nicht mein richtiger Name. Wenn ihr die Buchstaben richtig ordnet, wisst ihr, wer ich bin.</div>'+
+ '<p>Pixel schaut dich an. «Hat Krax dir auch etwas von einer vierten Zahl beim roten Schloss erzählt?», fragt er. «Wie viele Rädchen hat das rote Schloss eigentlich?»</p>' };
+
+GAMES.g25={ title:"Speicher-Reparatur: Neue Schilder", how:"Diese Schilder hast du noch nie gesehen. Die Form und die Farbe verraten dir, was sie wollen. Tippe zuerst auf ein Schild, dann auf den passenden Satz.",
+ pairs:[[PG("tiere"),"Achtung! Auf der Strasse können Tiere sein."],[PG("veloverbot"),"Velofahren ist hier verboten."],
+        [PG("richtung"),"Hier musst du nach rechts fahren."],[PG("postauto"),"Hier fährt das gelbe Postauto ab."]] };
+GAMES.g30={ type:"quiz", title:"Speicher-Reparatur: Der Wegweiser", how:"Lies den Wegweiser genau und beantworte alle Fragen.",
+ html: wegweiser([["l","Schulhaus","5 min"],["u","Schloss Rued","10 min"],["r","Kirchrued","25 min"],["r","Burgruine Alt Rued","40 min"]]),
+ qs:[ {q:"In welche Richtung geht es zum Schulhaus?", a:["nach links","nach rechts","geradeaus"]},
+      {q:"Wie lange braucht man zu Fuss zum Schloss Rued?", a:["10 Minuten","5 Minuten","40 Minuten"]},
+      {q:"Welches Ziel ist am weitesten entfernt?", a:["die Burgruine Alt Rued","Kirchrued","das Schulhaus"]} ] };
+GAMES.g33={ title:"Speicher-Reparatur: Die Hausordnung", how:"Die Sätze sind lang. Lies jeden ganz bis zum Schluss. Tippe zuerst auf ein Zeichen, dann auf den passenden Satz.",
+ pairs:[[PG("ball"),"Auf diesem Platz darf man nicht Fussball spielen."],[PG("hundverbot"),"Hunde dürfen nicht auf den Pausenplatz."],
+        [PG("veloparking"),"Hier dürfen Velos abgestellt werden."],[PG("rauchen"),"Auf dem ganzen Schulgelände ist Rauchen verboten."],
+        [PG("notausgang"),"Wenn es brennt, kommst du hier schnell nach draussen."]] };
+CH[3]={from:25,to:36,title:"Kapitel 3 – Die Lieferung"};
+var CODES = { "T4KX":10, "P7HM":13, "H6NW":18, "C9RE":25, "W7DK":30 };
 
 /* ---------- Zustand ---------- */
 var st = {at:1, jokers:3};
@@ -479,6 +600,12 @@ function gameHtml(k){ var g=GAMES[k];
       cards.map(function(c){return '<button class="mc" data-m="'+c.i+'"><div class="front">'+c.h+'</div></button>';}).join("")+
       '</div><div class="gmsg" id="gmsg"></div></div>';
   }
+  if(g.type==="quiz"){
+    return '<div class="game" id="game"><h3>'+g.title+'</h3><p class="how">'+g.how+'</p>'+g.html+
+      g.qs.map(function(q,qi){ return '<div class="qz" data-q="'+qi+'"><p class="text"><b>'+q.q+'</b></p>'+
+        shuffle(q.a.map(function(t,i){return {t:t,ok:i===0};})).map(function(x){return '<button class="gi word" data-ok="'+(x.ok?1:0)+'">'+x.t+'</button>';}).join("")+'</div>'; }).join("")+
+      '<div class="gmsg" id="gmsg"></div></div>';
+  }
   if(g.type==="find"){
     return '<div class="game" id="game"><h3>'+g.title+'</h3><p class="how">'+g.how+'</p><div class="grid find">'+
       g.items.map(function(it,i){return '<button class="gi pic" data-f="'+i+'">'+PG(it[0])+'</button>';}).join("")+
@@ -494,6 +621,16 @@ function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor
 function wireGame(k, onDone){
   var g=GAMES[k], msg=document.getElementById("gmsg");
   function fin(){ st.solved=st.solved||{}; st.solved[k]=true; save(); onDone(); }
+  if(g.type==="quiz"){
+    var leftQ=g.qs.length;
+    app.querySelectorAll(".qz").forEach(function(qd){ qd.querySelectorAll("button").forEach(function(b){ b.onclick=function(){
+      if(qd.classList.contains("solved")) return;
+      if(b.getAttribute("data-ok")==="1"){ b.classList.add("done"); qd.classList.add("solved"); leftQ--;
+        msg.style.color="var(--green)"; msg.textContent=leftQ?"Richtig!":"Speicher repariert!"; if(!leftQ) fin(); }
+      else { b.classList.add("no"); setTimeout(function(){b.classList.remove("no");},400); msg.style.color="var(--red)"; cool(qd,3,msg,"Schau noch einmal genau auf den Wegweiser"); }
+    }; }); });
+    return;
+  }
   if(g.type==="memory"){
     var open=[], busy=false, left=g.pairs.length;
     app.querySelectorAll(".mc").forEach(function(c){ c.onclick=function(){
@@ -548,6 +685,10 @@ function go(n, isBack){
   var h='<div class="panel"><span class="nr">'+n+'</span>'+KI+'<div class="text">'+before+'</div>'+
     (gk?(solved?'':gameHtml(gk))+'<div class="text after" id="after"'+(hide?' hidden':'')+'>'+after+'</div>':'');
   function reveal(){ var x=document.getElementById("after"); if(x) x.hidden=false; var y=document.getElementById("endbox")||document.getElementById("goto"); if(y) y.hidden=false; readText=plain(before+after); }
+  if(a.final){
+    h+='<div class="code" style="background:#5ee08a">Ende der Lesespur!<b>GESCHAFFT</b>Nimm deine Laufkarte mit. Gemeinsam öffnet ihr die Box.</div><p class="text">Umwege in diesem Kapitel: <b>'+(st.irr||0)+'</b></p><div class="row"><button class="btn alt" id="home">Zum Start</button></div></div>';
+    show(h, plain(a.html)); document.getElementById("home").onclick=start; return;
+  }
   if(a.end){
     var check = a.chap===1 ? '▲ Grün: 1. und 2. Zahl &nbsp;·&nbsp; ● Rot: 1. Zahl &nbsp;·&nbsp; ■ Gelb: 1. Zahl'
                            : '▲ Grün: 3. Zahl &nbsp;·&nbsp; ● Rot: 2. Zahl &nbsp;·&nbsp; ■ Gelb: 2. und 3. Zahl';
@@ -607,6 +748,7 @@ function codeScreen(){
 if(isLP){
   document.getElementById("lpbar").innerHTML='<b>LP-Ansicht</b> – alle Texte sind KI-Entwürfe (✏ KI), bitte prüfen. '+
    'Kapitel 2: Weg 13 → 16 → 14 → 20 → 18 → 22; Irrwege 21, 23, 17, 15, 24, 19. Hinweise: 14 Gelb 2.=9 · 20 Grün 3.=5 · 18 Rot 2.=8 · 22 Gelb 3.=0. Codes H6NW (→18), C9RE (Kapitelende). '+
+   'Kapitel 3: Weg 25 → 28 → 30 → 33 → 36; Irrwege 26, 27, 29, 31, 32, 34, 35. Hinweise: 25 Grün 4.=1 · 30 Rot 3.=7 · 33 Gelb 4.=4. Finte (30): Rot 4.=2. Codes C9RE (→25), W7DK (→30). '+
    'Kapitel 1 – Einstieg: 4 Seiten «Wie alles begann». Vor jeder Code-Zahl ein Zuordnungsspiel. Richtiger Weg: 1 → 6 → 3 → 8 → 10 → 5. Irrwege: 9, 11 (zurück 1), 4 (zurück 3), 2, 12 (zurück 8), 7 (zurück 10). Jeder Irrweg kostet 1 von 5 Akku-Strichen; bei 0 kommt eine Notladung (Lesefrage). Antwortreihenfolge wird gemischt.'+
    '<table><tr><td>T4KX</td><td>Zwischencode, Einstieg bei 10</td></tr><tr><td>P7HM</td><td>Kapitelcode, weiter in Kapitel 2</td></tr>'+
    '<tr><td>Hinweise</td><td>6: Grün 1. = 5 · 8: Rot 1. = 5 · 10: Grün 2. = 3 · 5: Gelb 1. = 1</td></tr></table>';
