@@ -59,6 +59,21 @@
   .btn.alt{background:#fff}
   .row{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px}
   .pix{float:right;width:110px;margin:0 0 10px 16px}
+  .game{background:#e8f3f2;border:3px solid var(--teal);border-radius:8px;padding:16px;margin:10px 0 18px}
+  .game h3{margin:0 0 6px;font-size:22px}
+  .game .how{font-size:19px;margin:0 0 12px}
+  .gcols{display:grid;grid-template-columns:1fr 1.6fr;gap:12px;align-items:start}
+  .gcol{display:flex;flex-direction:column;gap:10px}
+  .gi{font:inherit;border:3px solid var(--ink);border-radius:6px;background:#fff;cursor:pointer;color:var(--ink)}
+  .gi.pic{height:92px;display:flex;align-items:center;justify-content:center;padding:6px}
+  .gi.pic img{max-height:76px;max-width:100%}
+  .gi.word{min-height:92px;font-size:20px;font-weight:700;text-align:left;padding:8px 12px;line-height:1.3}
+  .gi.sel{outline:5px solid var(--orange)}
+  .gi.done{background:#d6f0dc;border-color:var(--green);opacity:.75;cursor:default}
+  .gi.no{animation:shake .35s}
+  @keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .gmsg{min-height:28px;font-size:19px;font-weight:700;margin-top:10px}
+  .after[hidden],.goto[hidden]{display:none}
   .hero{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
   .hero img{width:220px;max-width:40%;border-radius:6px}
   h1{font-size:38px;margin:0 0 6px;line-height:1.1}
@@ -110,7 +125,7 @@ var A = {
  1:{ next:[6,9], html:
    '<img class="pix" src="img/figuren/pixel.png" alt="">'+
    '<p>Aarau, im Lieferdepot. Es ist früh am Morgen.</p>'+
-   '<p>In der Nacht hat ein Blitz ins Dach eingeschlagen. Genau über dem Ladeplatz von Pixel.</p>'+
+   '<p>Langsam wacht Pixel wieder auf. Wo ist das Paket? Was ist passiert?</p>'+
    '<p>Pixel öffnet die Augen. Aber sein Visier zeigt keine Augen. Es zeigt nur Zeichen, und die flackern.</p>'+
    '<div class="visor">'+SYM.akku+SYM.wlan+SYM.ton+SYM.update+'</div>'+
    '<p>«Ich fühle mich so schwach», piepst Pixel. «Ich muss zuerst das Richtige reparieren.»</p>'+
@@ -124,12 +139,13 @@ var A = {
  6:{ next:[3], html:
    '<p>Pixel steckt sich an der Ladestation ein. Nach zehn Minuten zeigt das Visier wieder zwei Augen.</p>'+
    '<p>«Pi-Pa-Paket-Plopp!», singt Pixel.</p>'+
-   '<p>Auf dem Ladeplatz liegt ein Paket. Es glänzt im Licht. Es ist mit drei Schlössern gesichert: einem grünen, einem roten und einem gelben. Am Paket klebt ein Lieferschein:</p>'+
+   '<p>Das silberne Paket mit den drei Schlössern liegt noch da. Zum Glück! Am Paket klebt ein Lieferschein:</p>'+
    '<div class="note">An: Dr. Hera Labaneux<br>Treffpunkt: Bahnhof Aarau<br>Wichtig: Nimm im Park den Weg für Fussgänger und Velos!</div>'+
    '<p>Merk dir den letzten Satz gut. Du brauchst ihn noch.</p>'+
+   '<!--GAME:g6-->'+
    '<p>Plötzlich blitzt es auf dem Visier:</p>'+
    hint("gruen","Die erste Zahl ist eine Fünf.")+
-   '<p>«Die Codes für die Schlösser!», ruft Pixel. «Der Blitz hat sie in meinem Speicher durcheinandergebracht.»</p>'+
+   '<p>«Die Codes für die Schlösser!», ruft Pixel. «Der Blitz hat sie in meinem Speicher durcheinandergebracht. Ich muss sie unterwegs wiederfinden.»</p>'+
    '<p>Pixel legt das Paket in sein Fach und rollt hinaus auf die Strasse.</p>'+
    '<p class="choice">Lies weiter bei <b>3</b>.</p>' },
  3:{ next:[4,8], html:
@@ -147,6 +163,7 @@ var A = {
    '<p class="choice">Lies noch einmal bei <b>3</b>.</p>' },
  8:{ next:[2,10], html:
    '<p>Beim blauen Viereck sind gelbe Streifen auf der Strasse. Die Autos halten an. Pixel rollt sicher hinüber.</p>'+
+   '<!--GAME:g8-->'+
    '<p>Auf dem Visier blitzt es:</p>'+
    hint("rot","Die erste Zahl ist eine Fünf.")+
    '<p>Da landet der Vogel neben Pixel. «Ich bin Krax», krächzt er. «Ich kenne eine Abkürzung zum Bahnhof. Da vorne links!»</p>'+
@@ -162,6 +179,7 @@ var A = {
  10:{ next:[7,5], mid:"T4KX", html:
    '<p>Pixel fährt geradeaus. Am Strassenrand steht das rote Dreieck mit den zwei Kindern. Es heisst: Achtung, hier sind oft Kinder unterwegs!</p>'+
    '<p>Pixel fährt ganz langsam. Und wirklich: Eine Schulklasse geht über die Strasse. Ein Kind winkt Pixel zu.</p>'+
+   '<!--GAME:g10-->'+
    '<p>Auf dem Visier blitzt es:</p>'+
    hint("gruen","Die zweite Zahl ist eine Drei.")+
    code("T4KX","Zwischenstand gespeichert! Mit diesem Code kannst du hier wieder einsteigen:")+
@@ -180,11 +198,38 @@ var A = {
    '<img class="pix" src="img/figuren/pixel.png" alt="">'+
    '<p>Pixel nimmt den Weg mit dem Fussgänger und dem Velo. Hier dürfen alle gehen und fahren. Genau das stand auf dem Lieferschein.</p>'+
    '<p>Im Park ist es still. Nur Krax fliegt immer über Pixel hin und her. Er lässt das Paket nicht aus den Augen.</p>'+
+   '<!--GAME:g5-->'+
    '<p>Da blitzt es wieder auf dem Visier:</p>'+
    hint("gelb","Die erste Zahl ist eine Eins.")+
    '<p>Am Ende vom Park sieht Pixel ein grosses Gebäude mit einer Uhr. Der Bahnhof Aarau!</p>'+
    '<p>«Pi-Pa-Paket-Plopp!», singt Pixel.</p>' }
 };
+var DIG = function(k){ return '<img alt="" src="data:image/svg+xml;utf8,'+encodeURIComponent(onLight(SYM[k]).replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"'))+'">'; };
+var SG = function(f){ return '<img alt="" src="'+S+f+'">'; };
+var GAMES = {
+ g6:{ title:"Speicher-Reparatur 1", how:"Pixels Speicher ist noch durcheinander. Tippe zuerst auf ein Zeichen, dann auf das passende Wort.",
+   pairs:[[DIG("akku"),"Akku fast leer"],[DIG("wlan"),"Internet (WLAN)"],[DIG("ton"),"Ton aus"],[DIG("update"),"Update"]] },
+ g8:{ title:"Speicher-Reparatur 2", how:"Welches Schild bedeutet was? Tippe zuerst auf ein Schild, dann auf den passenden Satz.",
+   pairs:[[SG("1-22_fussgaengerstreifen.svg"),"Achtung, bald kommt ein Fussgängerstreifen."],
+          [SG("4-11_standort_fussgaengerstreifen.svg"),"Hier ist der Fussgängerstreifen."],
+          [SG("1-14_baustelle.svg"),"Achtung, bald kommt eine Baustelle."]] },
+ g10:{ title:"Speicher-Reparatur 3: Formen und Farben", how:"Die Form und die Farbe verraten, was ein Schild will. Tippe zuerst auf ein Schild, dann auf den passenden Satz.",
+   pairs:[[SG("1-23_kinder.svg"),"Rotes Dreieck: Achtung, Gefahr!"],
+          [SG("2-01_fahrverbot.svg"),"Roter Kreis: Das ist verboten."],
+          [SG("2-60_radweg.svg"),"Blauer Kreis: Das musst du hier tun."],
+          [SG("4-09_sackgasse.svg"),"Blaues Viereck: ein Hinweis, eine Information."]] },
+ g5:{ title:"Speicher-Reparatur 4", how:"Lies die Sätze genau. Tippe zuerst auf ein Schild, dann auf den passenden Satz.",
+   pairs:[[SG("2-60_radweg.svg"),"Auf diesem Weg dürfen nur Velos fahren."],
+          [SG("2-61_fussweg.svg"),"Auf diesem Weg dürfen nur Fussgänger gehen."],
+          [SG("2-63-1_rad_und_fussweg.svg"),"Auf diesem Weg dürfen Velos und Fussgänger unterwegs sein."],
+          [SG("2-12_verbot_tiere.svg"),"Hier dürfen keine Tiere durch."]] }
+};
+var PROLOG = [
+ '<p>Im Lieferdepot in Aarau arbeiten hundert Roboter. Sie sind gross und stark und schnell.</p><p>Und dann ist da noch Pixel. Pixel ist der kleinste von allen. Er hat nur zwei Räder und eine dünne Antenne.</p><p>«Du bist zu klein für wichtige Pakete», sagen die grossen Roboter. «Du darfst nur Briefe bringen.»</p>',
+ '<p>Pixel stört das sehr. Jeden Abend steht er an seinem Ladeplatz und denkt: «Einmal möchte ich ein richtig wichtiges Paket bringen. Nur ein einziges Mal.»</p><p>An einem Abend im Dezember kommt die Chefin vom Depot zu ihm. Sie trägt ein Paket. Es glänzt silbern.</p>',
+ '<p>«Pixel», sagt die Chefin leise, «alle grossen Roboter sind unterwegs. Du musst dieses Paket bringen. Es ist sehr wichtig. Darin ist etwas für Kinder, die schon lange darauf warten.»</p><p>Sie hängt drei Schlösser an das Paket: ein grünes, ein rotes und ein gelbes. «Die Codes speichere ich in deinem Kopf. Nur wer gut liest, kann das Paket öffnen.»</p><p>Pixel strahlt. Endlich!</p>',
+ '<p>In der Nacht zieht ein Gewitter über Aarau. Der Regen prasselt aufs Dach. Der Donner kracht.</p><p>Auf dem Dach vom Depot sitzt ein schwarz-weisser Vogel. Er hat das glänzende Paket durchs Fenster gesehen. Seine Augen funkeln.</p><p>Dann – BLITZ! Ein heller Strahl schlägt ins Dach ein. Genau über Pixels Ladeplatz.</p><p>Alles wird dunkel.</p>'
+];
 var CODES = { "T4KX":10, "P7HM":"k2" };
 
 /* ---------- Zustand ---------- */
@@ -214,32 +259,69 @@ function start(){
   var h='<div class="panel"><div class="hero"><img src="img/figuren/pixel.png" alt="" onerror="this.remove()">'+
     '<div><h1>Pixel und das Paket</h1><p class="text" style="margin:0">Eine Lesespur.<br>Kapitel 1: Der Blitz</p></div></div>'+
     '<p class="text">So geht es: Lies jeden Abschnitt genau. Am Ende steht, bei welcher Nummer du weiterliest. Tippe dann unten auf diese Nummer.</p>'+
-    '<div class="row"><button class="btn" id="neu">Los gehts bei 1</button><button class="btn alt" id="cd">Ich habe einen Code</button></div>';
+    '<div class="row"><button class="btn" id="neu">Los gehts</button><button class="btn alt" id="cd">Ich habe einen Code</button></div>';
   if(saved && saved.at!==1) h+='<div class="row"><button class="btn alt" id="wt">Weiterlesen bei '+saved.at+'</button></div>';
   h+='</div>';
   show(h,"Pixel und das Paket. Eine Lesespur. Lies jeden Abschnitt genau. Am Ende steht, bei welcher Nummer du weiterliest.");
-  document.getElementById("neu").onclick=function(){ st={at:1,jokers:3}; save(); go(1); };
+  document.getElementById("neu").onclick=function(){ st={at:1,jokers:3}; save(); prolog(0); };
   document.getElementById("cd").onclick=codeScreen;
   var w=document.getElementById("wt"); if(w) w.onclick=function(){ st=saved; go(st.at); };
 }
 
+function prolog(i){
+  var h='<div class="panel">'+(i===0?'<img class="pix" src="img/figuren/pixel.png" alt="">':'')+
+    '<span class="nr">Wie alles begann · '+(i+1)+'/'+PROLOG.length+'</span>'+KI+'<div class="text">'+PROLOG[i]+'</div>'+
+    '<div class="row"><button class="btn" id="pn">'+(i<PROLOG.length-1?'Weiter':'Zur Lesespur: Abschnitt 1')+'</button></div></div>';
+  show(h, plain(PROLOG[i]));
+  document.getElementById("pn").onclick=function(){ if(i<PROLOG.length-1) prolog(i+1); else go(1); };
+}
+function gameHtml(k){ var g=GAMES[k];
+  var L=g.pairs.map(function(p,i){return {i:i,h:p[0]};}), R=g.pairs.map(function(p,i){return {i:i,t:p[1]};});
+  L=shuffle(L); R=shuffle(R);
+  return '<div class="game" id="game"><h3>'+g.title+'</h3><p class="how">'+g.how+'</p><div class="gcols"><div class="gcol">'+
+    L.map(function(x){return '<button class="gi pic" data-p="'+x.i+'">'+x.h+'</button>';}).join("")+'</div><div class="gcol">'+
+    R.map(function(x){return '<button class="gi word" data-w="'+x.i+'">'+x.t+'</button>';}).join("")+'</div></div><div class="gmsg" id="gmsg"></div></div>';
+}
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;} return a; }
+function wireGame(k, onDone){
+  var sel=null, left=GAMES[k].pairs.length, msg=document.getElementById("gmsg");
+  app.querySelectorAll(".gi.pic").forEach(function(b){ b.onclick=function(){
+    if(b.classList.contains("done")) return;
+    app.querySelectorAll(".gi.pic").forEach(function(x){x.classList.remove("sel");}); b.classList.add("sel"); sel=b; msg.textContent=""; }; });
+  app.querySelectorAll(".gi.word").forEach(function(w){ w.onclick=function(){
+    if(w.classList.contains("done")) return;
+    if(!sel){ msg.style.color="var(--ink)"; msg.textContent="Tippe zuerst auf ein Zeichen links."; return; }
+    if(sel.getAttribute("data-p")===w.getAttribute("data-w")){
+      sel.classList.remove("sel"); sel.classList.add("done"); w.classList.add("done"); sel=null; left--;
+      msg.style.color="var(--green)"; msg.textContent=left?"Richtig!":"Speicher repariert!";
+      if(!left) onDone();
+    } else { w.classList.add("no"); setTimeout(function(){w.classList.remove("no");},400);
+      msg.style.color="var(--red)"; msg.textContent="Das passt nicht. Lies den Satz noch einmal genau."; }
+  }; });
+}
 function go(n){
   st.at=n; save();
   var a=A[n];
-  var h='<div class="panel"><span class="nr">'+n+'</span>'+KI+'<div class="text">'+a.html+'</div>';
+  var m=a.html.match(/<!--GAME:(\w+)-->/), gk=m?m[1]:null;
+  var before=gk?a.html.split(m[0])[0]:a.html, after=gk?a.html.split(m[0])[1]:"";
+  var h='<div class="panel"><span class="nr">'+n+'</span>'+KI+'<div class="text">'+before+'</div>'+
+    (gk?gameHtml(gk)+'<div class="text after" id="after" hidden>'+after+'</div>':'');
   if(a.end){
-    h+='<h2>Ende von Kapitel 1</h2>'+
+    h+='<div class="after" id="endbox"'+(gk?' hidden':'')+'><h2>Ende von Kapitel 1</h2>'+
       '<p class="text">Schau auf deine Laufkarte. Hast du diese Zahlen?</p>'+
       '<p class="text">▲ Grün: 1. und 2. Zahl &nbsp;·&nbsp; ● Rot: 1. Zahl &nbsp;·&nbsp; ■ Gelb: 1. Zahl</p>'+
       code(a.end,"Mit diesem Code geht es in Kapitel 2 weiter:")+
-      '<div class="row"><button class="btn alt" id="home">Zum Start</button></div></div>';
-    show(h, plain(a.html));
-    document.getElementById("home").onclick=start; return;
+      '<div class="row"><button class="btn alt" id="home">Zum Start</button></div></div></div>';
+    show(h, plain(before));
+    document.getElementById("home").onclick=start;
+    if(gk) wireGame(gk,function(){ document.getElementById("after").hidden=false; document.getElementById("endbox").hidden=false; readText=plain(before+after); });
+    return;
   }
-  h+='<div class="goto"><p>Lies weiter bei:</p><div class="grid">';
+  h+='<div class="goto" id="goto"'+(gk?' hidden':'')+'><p>Lies weiter bei:</p><div class="grid">';
   for(var i=1;i<=10;i++) h+='<button data-n="'+i+'">'+i+'</button>';
   h+='</div><div class="msg" id="msg"></div></div></div>';
-  show(h, plain(a.html));
+  show(h, plain(before));
+  if(gk) wireGame(gk,function(){ document.getElementById("after").hidden=false; document.getElementById("goto").hidden=false; readText=plain(before+after); });
   app.querySelectorAll(".grid button").forEach(function(b){
     b.onclick=function(){ var k=+b.getAttribute("data-n");
       if(a.next.indexOf(k)>=0) go(k);
@@ -266,7 +348,7 @@ function codeScreen(){
 
 if(isLP){
   document.getElementById("lpbar").innerHTML='<b>LP-Ansicht</b> – alle Texte sind KI-Entwürfe (✏ KI), bitte prüfen. '+
-   'Richtiger Weg: 1 → 6 → 3 → 8 → 10 → 5. Irrwege: 9 (zurück 1), 4 (zurück 3), 2 (zurück 8), 7 (zurück 10).'+
+   'Einstieg: 4 Seiten «Wie alles begann». Vor jeder Code-Zahl ein Zuordnungsspiel. Richtiger Weg: 1 → 6 → 3 → 8 → 10 → 5. Irrwege: 9 (zurück 1), 4 (zurück 3), 2 (zurück 8), 7 (zurück 10).'+
    '<table><tr><td>T4KX</td><td>Zwischencode, Einstieg bei 10</td></tr><tr><td>P7HM</td><td>Kapitelcode, weiter in Kapitel 2</td></tr>'+
    '<tr><td>Hinweise</td><td>6: Grün 1. = 5 · 8: Rot 1. = 5 · 10: Grün 2. = 3 · 5: Gelb 1. = 1</td></tr></table>';
 }
