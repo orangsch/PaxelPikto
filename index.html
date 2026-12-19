@@ -330,7 +330,7 @@ var PFILE={};
 ['pet','alu','karton','glas','kompost','abfallsack','abfallmit'].forEach(function(k){PFILE[k]='img/piktos/recycling/'+k+'.png';});
 ['feuer','telefon'].forEach(function(k){PFILE[k]='img/piktos/feuerwehr/'+k+'.png';});
 ['warten','sammelplatz','notausgang'].forEach(function(k){PFILE[k]='img/piktos/feuerwehr/'+k+'.svg';});
-['treffpunkt','info','fund'].forEach(function(k){PFILE[k]='img/piktos/bahnhof/'+k+'.svg';});
+['treffpunkt','info','fund','wc'].forEach(function(k){PFILE[k]='img/piktos/bahnhof/'+k+'.svg';});
 ['turnen','kunstturnen','unihockey','volleyball','leichtathletik','fussball','tischtennis','tanzen'].forEach(function(k){PFILE[k]='img/piktos/sport/'+k+'.png';});
 function picSrc(k){ if(PFILE[k]) return PFILE[k]; return 'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'+PICTO[k]+'</svg>'); }
 function P(k,alt){ return '<img class="inl" alt="'+(alt||"")+'" src="'+picSrc(k)+'">'; }
