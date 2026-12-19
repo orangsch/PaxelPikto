@@ -54,7 +54,7 @@
     padding:12px 16px;margin:8px 0 18px;font-size:20px;text-align:center}
   .code b{display:block;font-size:40px;letter-spacing:.2em;color:var(--ink)}
   .choice{font-size:24px;line-height:1.6;margin:0 0 10px;padding-left:16px;border-left:5px solid var(--orange)}
-  .choice b{color:var(--ink);background:var(--yellow);padding:0 6px;border-radius:3px}
+  .choice b{color:var(--ink);font-weight:800}
   .goto{margin-top:8px}
   .goto p{font-size:20px;font-weight:700;margin:0 0 10px}
   .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;max-width:520px}
@@ -188,7 +188,7 @@ var A = {
    '<p class="choice">Lies weiter bei <b>3</b>.</p>' },
  3:{ next:[4,8], html:
    '<p>Pixel kommt zu einer grossen Kreuzung. Autos fahren schnell vorbei.</p>'+
-   '<p>Auf der Ampel sitzt ein schwarz-weisser Vogel. Er starrt auf Pixels Fach. Er weiss genau, was darin glitzert. «Krax!», ruft er.</p>'+
+   '<p>Auf der Ampel sitzt ein schwarz-weisser Vogel. Er starrt auf Pixels Fach. Er weiss genau, was darin raschelt. «Krax!», ruft er.</p>'+
    '<p>Pixel muss über die Strasse. Wo ist der Fussgängerstreifen? Pixel sieht zwei Schilder:</p>'+
    '<div class="signs"><figure>'+sign("1-22_fussgaengerstreifen.svg","Schild: rotes Dreieck mit Fussgänger")+'</figure>'+
    '<figure>'+sign("4-11_standort_fussgaengerstreifen.svg","Schild: blaues Viereck mit Fussgänger")+'</figure></div>'+
@@ -268,7 +268,7 @@ var PROLOG = [
  '<p>Im Lieferdepot in Aarau arbeiten viele Roboter. Die meisten fahren jeden Tag dieselben Wege und bringen Briefe und Pakete.</p><p>Pixel ist anders. Pixel ist der Lieferroboter für Spezialaufträge. Wenn etwas besonders wichtig ist, ruft die Chefin ihn.</p>',
  '<p>Eines Abends kommt die Chefin zu Pixels Ladeplatz. Sie trägt eine Kunststoffbox. Auf der Box kleben glitzernde Formen. Sie funkeln im Licht.</p><p>«Ein Spezialauftrag, Pixel», sagt die Chefin. «Darin ist etwas für Kinder, die schon lange darauf warten.»</p>',
  '<p>Die Box ist mit drei Schlössern gesichert: einem grünen, einem roten und einem gelben.</p><p>«Den Namen der Empfängerin und die Codes speichere ich direkt in deinem Kopf», sagt die Chefin. «Dort kann sie niemand stehlen.»</p><p>Pixel nickt. Er ist bereit.</p>',
- '<p>In der Nacht zieht ein Gewitter über Aarau. Der Regen prasselt aufs Dach. Der Donner kracht.</p><p>Auf dem Dach vom Depot sitzt ein schwarz-weisser Vogel. Er hat die glitzernde Box durchs Fenster gesehen. Seine Augen funkeln.</p><p>Dann – BLITZ! Ein heller Strahl schlägt ins Dach ein. Genau über Pixels Ladeplatz.</p><p>Alles wird dunkel.</p>'
+ '<p>In der Nacht zieht ein Gewitter über Aarau. Der Regen prasselt aufs Dach. Der Donner kracht.</p><p>Auf dem Dach vom Depot sitzt ein schwarz-weisser Vogel. Durchs Fenster hat er gesehen, wie die Chefin die Box gepackt hat. Darin raschelt etwas. Es klingt wie Körner. Die Augen des Vogels funkeln.</p><p>Dann – BLITZ! Ein heller Strahl schlägt ins Dach ein. Genau über Pixels Ladeplatz.</p><p>Alles wird dunkel.</p>'
 ];
 
 /* ---------- Eigene Bahnhof- und Zug-Piktogramme (ohne SBB-Design) ---------- */
@@ -437,7 +437,7 @@ var RECHARGE = [
 ];
 
 /* ---------- Kapitel 3: weitere Zeichen ---------- */
-PICTO.wandergelb='<rect x="2" y="2" width="96" height="96" rx="10" fill="#e9ecef"/><polygon points="50,12 88,50 50,88 12,50" fill="#f6c900" stroke="#22272b" stroke-width="3"/>';
+PICTO.wandergelb='<rect x="2" y="2" width="96" height="96" rx="10" fill="#e9ecef"/><polygon points="8,34 78,34 94,50 78,66 8,66" fill="#f6c900" stroke="#22272b" stroke-width="3"/><circle cx="28" cy="44" r="4" fill="#22272b"/><g stroke="#22272b" stroke-width="3" stroke-linecap="round" fill="none"><line x1="28" y1="48" x2="28" y2="56"/><polyline points="23,62 28,56 33,62"/><line x1="28" y1="51" x2="34" y2="54"/></g>';
 PICTO.bergwander='<rect x="2" y="2" width="96" height="96" rx="10" fill="#e9ecef"/><rect x="14" y="30" width="72" height="13" fill="#fff" stroke="#22272b" stroke-width="2"/><rect x="14" y="43" width="72" height="14" fill="#d8343b"/><rect x="14" y="57" width="72" height="13" fill="#fff" stroke="#22272b" stroke-width="2"/>';
 PICTO.veloweg='<rect x="2" y="2" width="96" height="96" rx="10" fill="#e9ecef"/><polygon points="8,30 74,30 92,50 74,70 8,70" fill="#d8343b"/><g fill="none" stroke="#fff" stroke-width="4"><circle cx="28" cy="56" r="8"/><circle cx="54" cy="56" r="8"/><polyline points="28,56 36,42 48,42 54,56"/><polyline points="36,42 41,56 48,42"/></g>';
 PICTO.rastplatz=PB+'<rect x="16" y="46" width="68" height="8" fill="#fff"/><rect x="16" y="32" width="68" height="7" fill="#fff"/><rect x="22" y="54" width="6" height="22" fill="#fff"/><rect x="72" y="54" width="6" height="22" fill="#fff"/>';
@@ -483,9 +483,9 @@ A[27]={ irr:true, next:[25], html:
  '<p>Nach zwei Kilometern piepst sein Akku: Noch 5 Prozent. Pixel bleibt mitten auf dem Weg stehen. Ein Bauer mit Traktor lädt ihn auf seinen Anhänger und bringt ihn zurück zum Bahnhof. «Dreieinhalb Kilometer sind mit dem Velo schnell gefahren», sagt er. «Mit so kleinen Rädern nimmst du besser das Postauto.» Pixel denkt an den letzten Satz auf dem Zettel.</p>'+
  '<p class="choice">Lies noch einmal bei <b>25</b>.</p>' };
 A[28]={ next:[29,30,31], html:
- '<p>Pixel rollt in das gelbe Postauto der Linie 616. Die Chauffeurin nickt ihm zu. «Nach Schlossrued? Dann setz dich hinten hin. Aber pass auf: Wer aussteigen will, muss selbst drücken!» Die Türen zischen, und das Postauto fährt los, aus dem Dorf hinaus und hinein ins enge, grüne Ruedertal.</p>'+
- '<p>Plötzlich vibriert Pixels Visier. Eine Nachricht! Sie besteht fast nur aus kleinen Bildern:</p>'+
- '<div class="chat"><div class="bubble">Hallo Pixel! 👋<br>Heute Nachmittag: ⛈️ ⚡ ➡️ 🏠 bleiben!<br>🚏 Dorf ➡️ 🚶 ➡️ 🏫 (gegenüber)<br>🛗 ⬆️ 1. Stock, dann ⬅️<br>Ich freue mich! 😊 '+SIG+'</div></div>'+
+ '<p>Pixel rollt in das gelbe Postauto der Linie 616. Die Chauffeurin nickt ihm freundlich zu. Die Türen zischen, und das Postauto fährt los, aus dem Dorf hinaus und hinein ins enge, grüne Ruedertal.</p>'+
+ '<p>Plötzlich vibriert Pixels Visier. Eine Nachricht! Ein paar Wörter darin sind durch kleine Bilder ersetzt:</p>'+
+ '<div class="chat"><div class="bubble">Hallo Pixel 👋<br>Ich habe gehört, dass du schon im 🚌 sitzt. Super! Der Wetterbericht sagt, dass heute Nachmittag ein ⛈️ kommt. Wenn es ⚡, fahr bitte nicht draussen herum, sondern bleib in einem 🏠.<br>Wenn du bei der Haltestelle Dorf aussteigst, siehst du oben auf dem Hügel das 🏰. Die 🏫 ist direkt gegenüber, auf der anderen Seite der Strasse. Nimm nicht den Eingang vorne an der Hauptstrasse, dort ist die Gemeindeverwaltung. Der Eingang zur Schule ist seitlich, beim Unterstand für die 🚲.<br>Im Schulhaus fährst du mit dem 🛗 in den ersten Stock. Wenn die Tür aufgeht, rollst du nach ⬅️. Dort warten alle schon auf dich.<br>Bis gleich! '+SIG+'</div></div>'+
  '<p>Pixel versteht nur Bahnhof. Kannst du ihm helfen?</p>'+
  '<!--GAME:g28-->'+
  '<p>«Danke!», piepst Pixel. Über der Tür zeigt die Anzeige die nächsten Haltestellen:</p>'+
@@ -500,7 +500,7 @@ A[29]={ irr:true, next:[28], html:
  '<p class="choice">Lies noch einmal bei <b>28</b>.</p>' };
 A[31]={ irr:true, next:[28], html:
  '<p>Pixel wartet und wartet. Das Postauto fährt an der Schule vorbei, hält bei der Pfaffenbergstrasse, fährt weiter. Dann steht es vor einer Kirche. Kirche Kirchrued.</p>'+
- '<p>Pixel ist zu weit gefahren. Die Chauffeurin schaut in den Spiegel und schüttelt den Kopf. «Ich habe doch gesagt, du musst selbst drücken!» Auf der Rückfahrt nimmt sie ihn wieder mit.</p>'+
+ '<p>Pixel ist zu weit gefahren. Die Chauffeurin schaut in den Spiegel. «Wolltest du nicht nach Schlossrued Dorf? Dann hättest du drücken müssen.» Auf der Rückfahrt nimmt sie ihn wieder mit.</p>'+
  '<p class="choice">Lies noch einmal bei <b>28</b>.</p>' };
 A[30]={ next:[34,33,32], mid:"W7DK", html:
  '<img class="scene" src="img/szenen/schloss_rued.jpg" alt="Schloss Rued auf dem Hügel">'+
@@ -511,23 +511,23 @@ A[30]={ next:[34,33,32], mid:"W7DK", html:
  hint("rot","Die dritte Zahl ist eine Sieben.")+
  code("W7DK","Zwischenstand gespeichert! Mit diesem Code kannst du hier wieder einsteigen:")+
  '<p>Da hüpft Krax auf das Vogelhaus. Er sieht müde aus, seine Federn sind zerzaust. «Pixel», krächzt er leise, «ich gebe auf. Du bist schlauer als ich. Zum Abschied schenke ich dir eine Zahl: Beim roten Schloss ist die vierte Zahl eine Zwei. Ehrenwort! Und jetzt komm mit über die Brücke, da drüben am Vogelweg zeige ich dir eine Abkürzung zur Schule.»</p>'+
- '<p>Pixel schaut zum Gebäude hinüber. Es hat zwei Eingänge. Vorne, zur Hauptstrasse hin, ist ein Eingang mit Parkplatz. Daneben siehst du dieses Zeichen: '+P("ladestation","Auto mit Stecker")+' Seitlich gibt es einen zweiten Eingang. Daneben siehst du dieses Zeichen: '+P("velounterstand","Velo unter Dach")+'</p>'+
- choice('Rollt Pixel zum Eingang beim Zeichen '+P("ladestation","Auto mit Stecker"),34)+
- choice('Rollt Pixel zum Eingang beim Zeichen '+P("velounterstand","Velo unter Dach"),33)+
+ '<p>Pixel schaut zum Gebäude hinüber. Es hat zwei Eingänge. Vorne, zur Hauptstrasse hin, ist ein Eingang mit einem Parkplatz davor. Seitlich, dort wo die Velos unter einem Dach stehen, ist ein zweiter Eingang.</p>'+
+ choice('Rollt Pixel zum Eingang vorne an der Hauptstrasse',34)+
+ choice('Rollt Pixel zum Eingang seitlich, wo die Velos stehen',33)+
  choice('Folgt Pixel Krax über die Brücke zum Vogelweg',32) };
 A[32]={ irr:true, next:[30], html:
  '<p>Pixel folgt Krax über die kleine Brücke über die Ruederche. Am Bach entlang führt ein schmaler Weg. Nicht weit davon zeigt ein gelber Wegweiser die Wanderwege an. Nach ein paar Metern steht eine Tafel mit einer Elster darauf. Pixel liest:</p>'+
  '<div class="note">Die Elster<br>Man sagt oft, Elstern seien diebisch und würden glitzernde Dinge stehlen. Bewiesen ist das aber nicht. Forscherinnen und Forscher wissen dagegen: Elstern sind sehr intelligent. Sie erkennen sich sogar selbst im Spiegel.</div>'+
- '<p>Pixel schaut zu Krax hinauf. «Du stiehlst also gar nicht, weil du eine Elster bist?» Krax plustert sich auf. «Ich bin eben eine Geschichten-Elster», krächzt er. «Und schlau bin ich trotzdem!» Dann hüpft er näher an Pixels Fach.</p>'+
+ '<p>Pixel schaut zu Krax hinauf. «Dann willst du die Box also gar nicht, weil sie glitzert?» Krax lacht krächzend. «Glitzer? Pah! Mich interessiert nur, was in der Box drin ist. Es raschelt so lecker!»</p>'+
  '<p>Eine Abkürzung zur Schule gibt es hier nicht. Pixel macht kehrt, so schnell seine Räder können.</p>'+
  '<p class="choice">Lies noch einmal bei <b>30</b>.</p>' };
 A[34]={ irr:true, next:[30], html:
- '<p>Pixel rollt zum Eingang an der Hauptstrasse. Daneben hängt ein gelber Briefkasten '+P("briefkasten","Briefkasten")+'. An der Tür steht: Gemeindeverwaltung.</p>'+
+ '<p>Pixel rollt zum Eingang an der Hauptstrasse. Daneben hängt ein Briefkasten. An der Tür steht: Gemeindeverwaltung.</p>'+
  '<p>Vor der Tür sind Stufen. Rums! Pixels Vorderrad prallt dagegen. Ein Mann kommt mit einem Stapel Papier heraus. «Die Gemeindeverwaltung? Da kommst du mit Rädern leider nicht hinein. Und die Schule hat sowieso einen eigenen Eingang, auf der Seite beim Velounterstand.»</p>'+
  '<p class="choice">Lies noch einmal bei <b>30</b>.</p>' };
 A[33]={ next:[36,35], html:
  '<p>Pixel rollt am Velounterstand vorbei zum Schuleingang. Auf dem Pausenplatz sitzt eine Katze in der Sonne. Als Krax hinter Pixel herflattert, springt sie auf und faucht. Krax kreischt erschrocken und flüchtet zurück über die Ruederche in sein Nest. Diesmal endgültig.</p>'+
- '<p>Im Eingang steht eine blaue Tonne. Pixel erinnert sich: In seinem Fach liegt noch Abfall von der Reise. Den will er nicht zusammen mit der Box übergeben. Sein Speicher summt ein letztes Mal.</p>'+
+ '<p>Pixel rollt ins Schulhaus. Im Erdgeschoss steht eine blaue Tonne für PET-Flaschen. Da erinnert sich Pixel: In seinem Fach liegt noch Abfall von der Reise. Den will er nicht zusammen mit der Box übergeben. Was nicht PET ist, bringt er später zur Sammelstelle bei der Turnhalle. Sein Speicher summt ein letztes Mal.</p>'+
  '<!--GAME:g33-->'+
  '<p>Auf dem Visier wird die letzte Zahl scharf:</p>'+
  hint("gelb","Die vierte Zahl ist eine Vier.")+
@@ -540,32 +540,37 @@ A[35]={ irr:true, next:[33], html:
  '<p class="choice">Lies noch einmal bei <b>33</b>.</p>' };
 A[36]={ next:[], final:true, html:
  '<img class="pix" src="img/figuren/pixel.png" alt="">'+
- '<p>Pixel rollt nach links, an der Garderobe vorbei, zu einer Tür. Er klopft mit seiner Antenne. Klopf, klopf, klopf.</p>'+
+ '<p>Pixel rollt nach links. Auf der einen Seite des Gangs hängen Jacken und Mützen an der Garderobe, gegenüber ist eine Tür. Pixel klopft mit seiner Antenne. Klopf, klopf, klopf.</p>'+
  '<p>Die Tür geht auf. Viele Kinder schauen ihn mit grossen Augen an. Pixel öffnet sein Fach und stellt die Kunststoffbox mit den glitzernden Formen auf den Tisch. «Spezialauftrag erledigt!», piepst er. «Pi-Pa-Paket-Plopp!»</p>'+
- '<p>Auf der Box klebt ein Brief. Unten in der Ecke funkelt der gleiche Stern wie auf den Zetteln. Pixel liest den Brief laut vor:</p>'+
- '<div class="note">Liebe Klasse<br>Diese Box ist für euch. Sie ist mit drei Schlössern gesichert. Die Codes habt ihr unterwegs zusammen mit Pixel wiederhergestellt. Tragt eure Zahlen zusammen. Aber Vorsicht: Nicht jede Zahl, die ihr gehört habt, ist echt.<br>Und noch ein letztes Rätsel: In Pixels Speicher ist mein Name durcheinandergeraten. «Dr. Hera Labaneux» stimmt nicht. Wenn ihr die Buchstaben richtig ordnet, wisst ihr, wer ich bin.<br>'+SIG+'</div>'+
- '<p>Pixel schaut dich an. «Hat Krax dir auch etwas von einer vierten Zahl beim roten Schloss erzählt?», fragt er. «Wie viele Rädchen hat das rote Schloss eigentlich?»</p>' };
+ '<p>Dann prüft er ein letztes Mal seinen Speicher. «Die Box ist für … Dr. Hera Labaneux», liest er vor. Er stutzt. «Hm. Gibt es hier eine Dr. Hera Labaneux? Nein? Oh je. Vielleicht hat der Blitz nicht nur die Zahlen, sondern auch die Buchstaben ihres Namens durcheinandergebracht. Wisst ihr, wer das sein könnte?»</p>'+
+ '<p>«Und noch etwas», sagt Pixel leise. «Nicht jede Zahl, die ihr unterwegs gehört habt, war echt. Hat Krax euch auch etwas von einer vierten Zahl beim roten Schloss erzählt? Wie viele Rädchen hat das rote Schloss eigentlich?»</p>'+
+ '<p>Draussen vor dem Fenster sitzt ein schwarz-weisser Vogel und schaut sehnsüchtig auf die Box.</p>' };
 
 GAMES.g25={ title:"Speicher-Reparatur: Wegweiser und Markierungen", how:"Wege haben eigene Zeichen. Tippe zuerst auf ein Zeichen, dann auf den passenden Satz.",
- pairs:[[PG("wandergelb"),"Wanderweg: ein Weg für Fussgänger, meistens nicht schwierig."],[PG("bergwander"),"Bergwanderweg: steil und steinig, nur mit guten Schuhen."],
+ pairs:[[PG("wandergelb"),"Gelber Wegweiser: Wanderweg für Fussgänger, meistens nicht schwierig."],[PG("bergwander"),"Bergwanderweg: steil und steinig, nur mit guten Schuhen."],
         [PG("veloweg"),"Veloweg: Dieser Weg ist für Velofahrerinnen und Velofahrer markiert."],[PG("postauto"),"Haltestelle: Hier hält das gelbe Postauto."]] };
-GAMES.g28={ type:"quiz", title:"Bilder-Nachricht übersetzen", how:"Lies Heras Nachricht oben noch einmal genau. Was bedeutet sie?",
+GAMES.g28={ type:"quiz", title:"Bilder-Nachricht übersetzen", how:"Lies Heras Nachricht oben noch einmal genau. Was steht darin?",
  html:"",
- qs:[ {q:"Was soll Pixel tun, wenn es ein Gewitter gibt?", a:["Er soll in ein Haus gehen und dort bleiben.","Er soll schneller fahren.","Er soll zum Schloss fahren."]},
-      {q:"Wo soll Pixel aussteigen?", a:["bei der Haltestelle Dorf","bei der Schule in Schöftland","bei der Kirche"]},
-      {q:"Wo ist die Schule?", a:["auf der anderen Strassenseite","hinter der Kirche","oben beim Schloss"]},
-      {q:"Wie kommt Pixel zum Klassenzimmer?", a:["Mit dem Lift in den 1. Stock, dann nach links.","Mit der Treppe in den 2. Stock, dann nach rechts.","Mit dem Lift in den Keller, dann geradeaus."]} ] };
+ qs:[ {q:"Was soll Pixel tun, wenn es blitzt?", a:["Er soll in einem Haus bleiben.","Er soll schneller fahren.","Er soll zum Schloss fahren."]},
+      {q:"Was sieht Pixel oben auf dem Hügel, wenn er bei der Haltestelle Dorf aussteigt?", a:["das Schloss","die Schule","die Kirche"]},
+      {q:"Welchen Eingang soll Pixel nehmen?", a:["den Eingang seitlich beim Velounterstand","den Eingang vorne an der Hauptstrasse","den Eingang bei der Gemeindeverwaltung"]},
+      {q:"Wohin rollt Pixel, wenn die Lifttür im ersten Stock aufgeht?", a:["nach links","nach rechts","geradeaus ins Büro"]} ] };
 PICTO.schloss=PB+'<g fill="#c0399a"><rect x="22" y="44" width="56" height="38"/><rect x="22" y="30" width="12" height="16"/><rect x="44" y="30" width="12" height="16"/><rect x="66" y="30" width="12" height="16"/></g><rect x="44" y="62" width="12" height="20" rx="6" fill="#2b3a42"/>';
 PICTO.haltestellepunkt=PB+'<circle cx="50" cy="50" r="18" fill="#d8343b"/>';
 PICTO.skulptur=PB+'<circle cx="50" cy="50" r="22" fill="#f39a3d"/>';
-GAMES.g30={ type:"find", title:"Fehler finden: Die Legende der Erlebnisweg-Karte", how:"Krax hat in der Nacht an der Legende herumgepickt. Ein Zeichen hat jetzt das falsche Wort. Tippe auf das Feld, das nicht stimmt.",
+PICTO.kinderwagenweg=PB+'<line x1="14" y1="50" x2="86" y2="50" stroke="#fff" stroke-width="6" stroke-dasharray="10 8"/>';
+GAMES.g30={ type:"find", title:"Fehler finden: Die Legende der Erlebnisweg-Karte", how:"Krax hat in der Nacht an der Legende herumgepickt. Zwei Zeichen haben jetzt das falsche Wort. Finde beide!",
  caps:true, items:[ ["aussicht","Aussichtspunkt","Doch, das stimmt: Hier hat man eine schöne Aussicht."],
    ["haltestellepunkt","Bushaltestelle","Doch, das stimmt: Auf der Karte zeigt ein roter Punkt eine Bushaltestelle."],
-   ["feuerstelle","Toilette",""],
+   ["feuerstelle","Toilette","Richtig, das ist falsch! Das Zeichen zeigt eine Feuerstelle."],
    ["schloss","Burg oder Schloss","Doch, das stimmt: Das Zeichen sieht aus wie eine Burg."],
-   ["parkplatz","Parkplatz","Doch, das stimmt: Das blaue P heisst Parkplatz."],
-   ["wc","Toilette","Doch, das stimmt: Das Zeichen zeigt eine Toilette."] ], correct:2,
- ok:"Richtig! Das Zeichen zeigt eine Feuerstelle, nicht eine Toilette." };
+   ["parkplatz","Rastplatz mit Bank","Richtig, das ist falsch! Das blaue P heisst Parkplatz."],
+   ["wc","Toilette","Doch, das stimmt: Das Zeichen zeigt eine Toilette."],
+   ["skulptur","Holzskulptur","Doch, das stimmt: Ein oranger Punkt zeigt auf der Karte eine Holzskulptur."],
+   ["wandergelb","Wanderweg","Doch, das stimmt: Der gelbe Wegweiser zeigt einen Wanderweg."],
+   ["rastplatz","Rastplatz mit Bank","Doch, das stimmt: Auf der Bank kann man sich ausruhen."],
+   ["kinderwagenweg","Weg für Kinderwagen geeignet","Doch, das stimmt: Die gestrichelte Linie zeigt Wege, auf denen man mit dem Kinderwagen fahren kann."] ],
+ correct:[2,4], ok:"Beide Fehler gefunden! Speicher repariert." };
 GAMES.g33={ title:"Speicher-Reparatur: Entsorgen", how:"Was gehört wohin? Tippe zuerst auf ein Zeichen, dann auf den passenden Satz. Lies genau!",
  pairs:[[PG("pet"),"Die leere Flasche vom Mineralwasser aus dem Zug."],[PG("alu"),"Die leere Getränkedose aus Metall."],
         [PG("karton"),"Die flachgedrückte Schachtel vom Döner."],[PG("glas"),"Das leere Konfiglas vom Frühstück im Depot."],
@@ -636,7 +641,7 @@ function gameHtml(k){ var g=GAMES[k];
         shuffle(q.a.map(function(t,i){return {t:t,ok:i===0};})).map(function(x){return '<button class="gi word" data-ok="'+(x.ok?1:0)+'">'+x.t+'</button>';}).join("")+'</div>'; }).join("")+
       '<div class="gmsg" id="gmsg"></div></div>';
   }
-  if(g.type==="find"){
+  if(g.type==="find"){ g._found=0;
     return '<div class="game" id="game"><h3>'+g.title+'</h3><p class="how">'+g.how+'</p><div class="grid find">'+
       g.items.map(function(it,i){return '<button class="gi pic'+(g.caps?' cap':'')+'" data-f="'+i+'">'+PG(it[0])+(g.caps?'<span>'+it[1]+'</span>':'')+'</button>';}).join("")+
       '</div><div class="gmsg" id="gmsg"></div></div>';
@@ -679,8 +684,12 @@ function wireGame(k, onDone){
   }
   if(g.type==="find"){
     app.querySelectorAll(".gi[data-f]").forEach(function(b){ b.onclick=function(){
-      var i=+b.getAttribute("data-f");
-      if(i===g.correct){ b.classList.add("done"); msg.style.color="var(--green)"; msg.textContent=g.ok||"Richtig! Das ist der Treffpunkt."; fin(); }
+      var i=+b.getAttribute("data-f"), corr=[].concat(g.correct);
+      if(b.classList.contains("done")) return;
+      if(corr.indexOf(i)>=0){ b.classList.add("done"); g._found=(g._found||0)+1;
+        msg.style.color="var(--green)";
+        if(g._found>=corr.length){ msg.textContent=g.ok||"Richtig! Das ist der Treffpunkt."; g._found=0; fin(); }
+        else msg.textContent=g.items[i][2]+" Einer fehlt noch!"; }
       else { b.classList.add("no"); setTimeout(function(){b.classList.remove("no");},400); msg.style.color="var(--red)"; msg.textContent=g.caps?g.items[i][2]:g.items[i][1]; var gm=document.getElementById("game").querySelector(".grid"); gm.classList.add("lock"); setTimeout(function(){gm.classList.remove("lock");},2500); }
     }; });
     return;
