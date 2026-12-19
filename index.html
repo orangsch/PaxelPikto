@@ -55,6 +55,7 @@
   .code b{display:block;font-size:40px;letter-spacing:.2em;color:var(--ink)}
   .choice{font-size:24px;line-height:1.6;margin:0 0 10px;padding-left:16px;border-left:5px solid var(--orange)}
   .choice b{color:var(--ink);font-weight:800}
+  .plain .choice b{font-weight:400}
   .goto{margin-top:8px}
   .goto p{font-size:20px;font-weight:700;margin:0 0 10px}
   .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;max-width:520px}
@@ -460,7 +461,7 @@ function wegweiser(rows){ return '<div class="ww">'+rows.map(function(r){ return
 A[25]={ next:[26,28,27], html:
  '<p>In Schöftland ist es ruhiger als in Aarau. Auf dem Platz vor dem Bahnhof warten zwei gelbe Postautos und ein Bus mit laufendem Motor. Ein Mann mit einer Leiter steigt gerade in den Bus, eine Frau mit Kinderwagen wartet auf ihr Postauto.</p>'+
  '<p>An der Haltestelle klebt ein Zettel. Darauf steht in grossen Buchstaben: FÜR PIXEL. Unten in der Ecke funkelt ein kleiner Stern. Pixel rollt näher und liest:</p>'+
- '<div class="note">Lieber Pixel<br>Gut gemacht, du hast es bis Schöftland geschafft! Jetzt ist es nicht mehr weit. Nimm das Postauto der Linie 616 in Richtung Walde. Steig in Schlossrued bei der Haltestelle «Dorf» aus. Drück rechtzeitig den Knopf, sonst fährt das Postauto einfach weiter! Die Schule ist gleich auf der anderen Strassenseite.<br>Und noch etwas: Ein schwarz-weisser Vogel folgt dir schon seit Aarau. Glaub ihm kein einziges Wort!<br>'+SIG+'</div>'+
+ '<div class="note">Lieber Pixel<br>Gut gemacht, du hast es bis Schöftland geschafft! Jetzt ist es nicht mehr weit. Nimm das Postauto der Linie 616 in Richtung Walde. Steig in Schlossrued bei der Haltestelle «Dorf» aus. Drück rechtzeitig den Knopf, sonst fährt das Postauto einfach weiter! Die Schule ist ganz in der Nähe.<br>'+SIG+'</div>'+
  '<p>Pixel liest den Zettel zweimal. Neben der Haltestelle hängen mehrere Wegweiser mit farbigen Zeichen. Pixels Speicher summt.</p>'+
  '<!--GAME:g25-->'+
  '<p>Auf dem Visier wird wieder eine Zahl scharf:</p>'+
@@ -480,12 +481,12 @@ A[26]={ irr:true, next:[25], html:
  '<p class="choice">Lies noch einmal bei <b>25</b>.</p>' };
 A[27]={ irr:true, next:[25], html:
  '<p>Pixel folgt dem roten Wegweiser. Der Veloweg führt an Feldern und Bauernhöfen vorbei. Am Anfang geht es gut. Velofahrerinnen klingeln und überholen ihn. Doch der Weg ist lang, und Pixels Räder sind klein.</p>'+
- '<p>Nach zwei Kilometern piepst sein Akku: Noch 5 Prozent. Pixel bleibt mitten auf dem Weg stehen. Ein Bauer mit Traktor lädt ihn auf seinen Anhänger und bringt ihn zurück zum Bahnhof. «Dreieinhalb Kilometer sind mit dem Velo schnell gefahren», sagt er. «Mit so kleinen Rädern nimmst du besser das Postauto.» Pixel denkt an den letzten Satz auf dem Zettel.</p>'+
+ '<p>Nach zwei Kilometern piepst sein Akku: Noch 5 Prozent. Pixel bleibt mitten auf dem Weg stehen. Ein Bauer mit Traktor lädt ihn auf seinen Anhänger und bringt ihn zurück zum Bahnhof. «Dreieinhalb Kilometer sind mit dem Velo schnell gefahren», sagt er. «Mit so kleinen Rädern nimmst du besser das Postauto.» Pixel seufzt. Auf Krax\' Tipps ist einfach kein Verlass.</p>'+
  '<p class="choice">Lies noch einmal bei <b>25</b>.</p>' };
 A[28]={ next:[29,30,31], html:
  '<p>Pixel rollt in das gelbe Postauto der Linie 616. Die Chauffeurin nickt ihm freundlich zu. Die Türen zischen, und das Postauto fährt los, aus dem Dorf hinaus und hinein ins enge, grüne Ruedertal.</p>'+
  '<p>Plötzlich vibriert Pixels Visier. Eine Nachricht! Ein paar Wörter darin sind durch kleine Bilder ersetzt:</p>'+
- '<div class="chat"><div class="bubble">Hallo Pixel 👋<br>Ich habe gehört, dass du schon im 🚌 sitzt. Super! Der Wetterbericht sagt, dass heute Nachmittag ein ⛈️ kommt. Wenn es ⚡, fahr bitte nicht draussen herum, sondern bleib in einem 🏠.<br>Wenn du bei der Haltestelle Dorf aussteigst, siehst du oben auf dem Hügel das 🏰. Die 🏫 ist direkt gegenüber, auf der anderen Seite der Strasse. Nimm nicht den Eingang vorne an der Hauptstrasse, dort ist die Gemeindeverwaltung. Der Eingang zur Schule ist seitlich, beim Unterstand für die 🚲.<br>Im Schulhaus fährst du mit dem 🛗 in den ersten Stock. Wenn die Tür aufgeht, rollst du nach ⬅️. Dort warten alle schon auf dich.<br>Bis gleich! '+SIG+'</div></div>'+
+ '<div class="chat"><div class="bubble">Hallo Pixel 👋<br>Ich habe gehört, dass du schon im 🚌 sitzt. Super! Der Wetterbericht sagt, dass heute Nachmittag ein ⛈️ kommt. Wenn es ⚡, fahr bitte nicht draussen herum, sondern bleib in einem 🏠.<br>Wenn du bei der Haltestelle Dorf aussteigst, siehst du oben auf dem Hügel das 🏰. Die 🏫 liegt gleich unterhalb vom 🏰. Fahr von der Haltestelle ein kleines Stück in Fahrtrichtung weiter und dann vorsichtig über die Strasse. Nimm nicht den Eingang vorne an der Hauptstrasse, dort ist die Gemeindeverwaltung. Der Eingang zur Schule ist seitlich, beim Unterstand für die 🚲.<br>Im Schulhaus fährst du mit dem 🛗 in den ersten Stock. Wenn die Tür aufgeht, rollst du nach ⬅️. Dort warten alle schon auf dich.<br>Bis gleich! '+SIG+'</div></div>'+
  '<p>Pixel versteht nur Bahnhof. Kannst du ihm helfen?</p>'+
  '<!--GAME:g28-->'+
  '<p>«Danke!», piepst Pixel. Über der Tür zeigt die Anzeige die nächsten Haltestellen:</p>'+
@@ -496,7 +497,7 @@ A[28]={ next:[29,30,31], html:
  choice('Drückt Pixel gar nicht und wartet ab, was passiert',31) };
 A[29]={ irr:true, next:[28], html:
  '<p>Pixel drückt. Das Postauto hält in Längenthal, und Pixel rollt hinaus. Rundherum Wiesen, ein paar Häuser, ein Bauernhof. Eine Kuh schaut über den Zaun und schleckt mit ihrer rauen Zunge über sein Visier. Igitt!</p>'+
- '<p>Pixel schaut sich um. Keine Schule, keine Strassenseite mit einem Schulhaus gegenüber. Das hier ist nicht die Haltestelle aus der Nachricht. Zum Glück kommt bald das nächste Postauto.</p>'+
+ '<p>Pixel schaut sich um. Kein Schloss auf einem Hügel, keine Schule darunter. Das hier ist nicht die Haltestelle aus der Nachricht. Zum Glück kommt bald das nächste Postauto.</p>'+
  '<p class="choice">Lies noch einmal bei <b>28</b>.</p>' };
 A[31]={ irr:true, next:[28], html:
  '<p>Pixel wartet und wartet. Das Postauto fährt an der Schule vorbei, hält bei der Pfaffenbergstrasse, fährt weiter. Dann steht es vor einer Kirche. Kirche Kirchrued.</p>'+
@@ -504,7 +505,7 @@ A[31]={ irr:true, next:[28], html:
  '<p class="choice">Lies noch einmal bei <b>28</b>.</p>' };
 A[30]={ next:[34,33,32], mid:"W7DK", html:
  '<img class="scene" src="img/szenen/schloss_rued.jpg" alt="Schloss Rued auf dem Hügel">'+
- '<p>Bing! Das Postauto hält bei der Haltestelle Dorf. Pixel rollt hinaus. Oben auf dem Hügel thront das Schloss Rued, hell und gross. Und auf der anderen Strassenseite, nur ein paar Meter entfernt, steht ein langes Gebäude mit vielen Fenstern. Die Schule!</p>'+
+ '<p>Bing! Das Postauto hält bei der Haltestelle Dorf. Pixel rollt hinaus. Oben auf dem Hügel thront das Schloss Rued, hell und gross. Und gleich unterhalb vom Schloss, ein kleines Stück in Fahrtrichtung und auf der anderen Strassenseite, steht ein langes Gebäude mit vielen Fenstern. Die Schule! Pixel rollt ein Stück weiter, schaut nach links und nach rechts und überquert vorsichtig die Strasse.</p>'+
  '<p>Am Rand des Parkplatzes hängt ein kleines weisses Vogelhaus. Hier beginnt der Vogelweg. Daneben hängt eine grosse Karte der Erlebniswege mit einer Legende, die erklärt, was die Zeichen auf der Karte bedeuten. Aber irgendetwas stimmt nicht mit der Legende. Pixels Speicher summt.</p>'+
  '<!--GAME:g30-->'+
  '<p>Auf dem Visier wird wieder eine Zahl scharf:</p>'+
@@ -542,8 +543,9 @@ A[36]={ next:[], final:true, html:
  '<img class="pix" src="img/figuren/pixel.png" alt="">'+
  '<p>Pixel rollt nach links. Auf der einen Seite des Gangs hängen Jacken und Mützen an der Garderobe, gegenüber ist eine Tür. Pixel klopft mit seiner Antenne. Klopf, klopf, klopf.</p>'+
  '<p>Die Tür geht auf. Viele Kinder schauen ihn mit grossen Augen an. Pixel öffnet sein Fach und stellt die Kunststoffbox mit den glitzernden Formen auf den Tisch. «Spezialauftrag erledigt!», piepst er. «Pi-Pa-Paket-Plopp!»</p>'+
+ '<p>Dann erzählt Pixel. Vom Gewitter in der Nacht und vom Blitz, der genau über seinem Ladeplatz eingeschlagen hat. Wie durcheinander er danach war: Alle Zeichen sahen fremd aus, und die Zahlen in seinem Speicher waren verdreht. Und von Krax, der ihm den ganzen Weg von Aarau bis hierher gefolgt ist, mit seinen falschen Tipps und Abkürzungen, die nirgends hinführten. «Aber ihr habt für mich gelesen», piepst Pixel. «Ohne euch stünde ich immer noch vor der Mauer in der Sackgasse.»</p>'+
  '<p>Dann prüft er ein letztes Mal seinen Speicher. «Die Box ist für … Dr. Hera Labaneux», liest er vor. Er stutzt. «Hm. Gibt es hier eine Dr. Hera Labaneux? Nein? Oh je. Vielleicht hat der Blitz nicht nur die Zahlen, sondern auch die Buchstaben ihres Namens durcheinandergebracht. Wisst ihr, wer das sein könnte?»</p>'+
- '<p>«Und noch etwas», sagt Pixel leise. «Nicht jede Zahl, die ihr unterwegs gehört habt, war echt. Hat Krax euch auch etwas von einer vierten Zahl beim roten Schloss erzählt? Wie viele Rädchen hat das rote Schloss eigentlich?»</p>'+
+ 
  '<p>Draussen vor dem Fenster sitzt ein schwarz-weisser Vogel und schaut sehnsüchtig auf die Box.</p>' };
 
 GAMES.g25={ title:"Speicher-Reparatur: Wegweiser und Markierungen", how:"Wege haben eigene Zeichen. Tippe zuerst auf ein Zeichen, dann auf den passenden Satz.",
@@ -721,7 +723,7 @@ function go(n, isBack){
   var solved=gk && st.solved && st.solved[gk];
   var before=gk?a.html.split(m[0])[0]:a.html, after=gk?a.html.split(m[0])[1]:"";
   var hide=gk&&!solved;
-  var h='<div class="panel"><span class="nr">'+n+'</span>'+KI+'<div class="text">'+before+'</div>'+
+  var h='<div class="panel'+(ch>=2?' plain':'')+'"><span class="nr">'+n+'</span>'+KI+'<div class="text">'+before+'</div>'+
     (gk?(solved?'':gameHtml(gk))+'<div class="text after" id="after"'+(hide?' hidden':'')+'>'+after+'</div>':'');
   function reveal(){ var x=document.getElementById("after"); if(x) x.hidden=false; var y=document.getElementById("endbox")||document.getElementById("goto"); if(y) y.hidden=false; readText=plain(before+after); }
   if(a.final){
