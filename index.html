@@ -108,6 +108,20 @@
   .sig{display:inline-block;font-size:28px;color:#f2c230;text-shadow:0 0 6px #fff,0 0 10px #f39a3d}
   .chat{background:#dfe9e8;border-radius:10px;padding:14px;margin:6px 0 16px}
   .bubble{background:#fff;border-radius:16px 16px 16px 4px;padding:14px 18px;font-size:26px;line-height:1.6;max-width:480px;box-shadow:0 2px 0 #b9c8c6}
+  .visorbox{background:#0f2a2c;border-radius:12px;padding:10px;margin:6px 0 10px;overflow-x:auto}
+  .staff{height:110px;min-width:520px}
+  .tf{display:grid;grid-template-columns:64px 1fr auto auto;gap:10px;align-items:center;margin:8px 0;padding:6px;border-radius:8px}
+  .tf img{width:56px;height:56px}.tft{font-size:19px;font-weight:700;line-height:1.35}
+  .tf .gi.word{min-height:54px;padding:6px 12px;margin:0}
+  .tf.solved{background:#d6f0dc}
+  .ord{display:flex;flex-direction:column;gap:8px}
+  .od{display:flex !important;align-items:center;gap:12px;text-align:left}
+  .od img{width:56px;height:56px}.od .on{min-width:28px;font-size:22px;font-weight:800;color:var(--green)}
+  .plan{border-collapse:collapse;font-size:18px;margin:6px 0 16px;width:100%;max-width:620px}
+  .plan th,.plan td{border:2px solid var(--ink);padding:4px 8px;text-align:left}.plan th{background:var(--teal);color:#fff}
+  .plan .inl{width:40px;height:40px}
+  .extra{margin:14px 0;border:3px dashed var(--orange);border-radius:8px;padding:10px 14px;background:#fff8ee}
+  .extra summary{font-size:20px;font-weight:800;cursor:pointer}
   .after[hidden],.goto[hidden]{display:none}
   .hero{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
   .hero img{width:220px;max-width:40%;border-radius:6px}
@@ -311,6 +325,8 @@ A[13]={ next:[16], html:
  '<p>Unter dem Schild mit den vier Pfeilen ist ein grosser freier Platz. Hier treffen sich Menschen, die zusammen weiterreisen wollen.</p>'+
  '<p class="choice">Lies weiter bei <b>16</b>.</p>' };
 A[16]={ next:[21,14,23], html:
+ '<p>Die Geigenmusik wird lauter. Am Rand der Halle steht die Strassenmusikerin und spielt ein Lied, das Pixel irgendwie bekannt vorkommt. Er schaltet seine Ohren auf «Analyse».</p>'+
+ '<!--GAME:geige-->'+
  '<p>Pixel rollt unter das Schild mit den vier Pfeilen und schaut sich um. Ein Mann mit Hut. Zwei Frauen mit Rucksäcken. Ein Kind mit einem Hund. Aber niemand sieht aus, als würde er auf eine Lieferung warten.</p>'+
  '<p>«Dr. Hera Labaneux?», ruft Pixel. Niemand antwortet.</p>'+
  '<p>Da flattert Krax auf die grosse Uhr über dem Treffpunkt. «Krax! Ich habe sie gesehen! Sie wartet bei Gleis 7. Schnell, sonst fährt ihr Zug ab!»</p>'+
@@ -503,7 +519,7 @@ A[31]={ irr:true, next:[28], html:
  '<p>Pixel wartet und wartet. Das Postauto fährt an der Schule vorbei, hält bei der Pfaffenbergstrasse, fährt weiter. Dann steht es vor einer Kirche. Kirche Kirchrued.</p>'+
  '<p>Pixel ist zu weit gefahren. Die Chauffeurin schaut in den Spiegel. «Wolltest du nicht nach Schlossrued Dorf? Dann hättest du drücken müssen.» Auf der Rückfahrt nimmt sie ihn wieder mit.</p>'+
  '<p class="choice">Lies noch einmal bei <b>28</b>.</p>' };
-A[30]={ next:[34,33,32], mid:"W7DK", html:
+A[30]={ next:[37,32], mid:"W7DK", html:
  '<img class="scene" src="img/szenen/schloss_rued.jpg" alt="Schloss Rued auf dem Hügel">'+
  '<p>Bing! Das Postauto hält bei der Haltestelle Dorf. Pixel rollt hinaus. Oben auf dem Hügel thront das Schloss Rued, hell und gross. Und gleich unterhalb vom Schloss, ein kleines Stück in Fahrtrichtung und auf der anderen Strassenseite, steht ein langes Gebäude mit vielen Fenstern. Die Schule! Pixel rollt ein Stück weiter, schaut nach links und nach rechts und überquert vorsichtig die Strasse.</p>'+
  '<p>Am Rand des Parkplatzes hängt ein kleines weisses Vogelhaus. Hier beginnt der Vogelweg. Daneben hängt eine grosse Karte der Erlebniswege mit einer Legende, die erklärt, was die Zeichen auf der Karte bedeuten. Aber irgendetwas stimmt nicht mit der Legende. Pixels Speicher summt.</p>'+
@@ -511,34 +527,57 @@ A[30]={ next:[34,33,32], mid:"W7DK", html:
  '<p>Auf dem Visier wird wieder eine Zahl scharf:</p>'+
  hint("rot","Die dritte Zahl ist eine Sieben.")+
  code("W7DK","Zwischenstand gespeichert! Mit diesem Code kannst du hier wieder einsteigen:")+
- '<p>Da hüpft Krax auf das Vogelhaus. Er sieht müde aus, seine Federn sind zerzaust. «Pixel», krächzt er leise, «ich gebe auf. Du bist schlauer als ich. Zum Abschied schenke ich dir eine Zahl: Beim roten Schloss ist die vierte Zahl eine Zwei. Ehrenwort! Und jetzt komm mit über die Brücke, da drüben am Vogelweg zeige ich dir eine Abkürzung zur Schule.»</p>'+
- '<p>Pixel schaut zum Gebäude hinüber. Es hat zwei Eingänge. Vorne, zur Hauptstrasse hin, ist ein Eingang mit einem Parkplatz davor. Seitlich, dort wo die Velos unter einem Dach stehen, ist ein zweiter Eingang.</p>'+
- choice('Rollt Pixel zum Eingang vorne an der Hauptstrasse',34)+
- choice('Rollt Pixel zum Eingang seitlich, wo die Velos stehen',33)+
- choice('Folgt Pixel Krax über die Brücke zum Vogelweg',32) };
+ '<p>Da hüpft Krax auf das Vogelhaus. Er sieht müde aus, seine Federn sind zerzaust. «Pixel», krächzt er leise, «ich gebe auf. Du bist schlauer als ich. Zum Abschied schenke ich dir eine Zahl: Beim roten Schloss ist die vierte Zahl eine Zwei. Ehrenwort!»</p>'+
+ '<details class="extra"><summary>⭐ Zusatzrätsel für Schnelle: Krax\' Römerschule</summary>'+
+ '<p class="text">Krax räuspert sich. «Ausnahmsweise sage ich jetzt die Wahrheit», krächzt er. «Siehst du die Jahreszahl am Schloss? Die alten Römer schrieben Zahlen mit Buchstaben: I ist 1, V ist 5, X ist 10, L ist 50, C ist 100, D ist 500 und M ist 1000. Steht ein kleinerer Buchstabe vor einem grösseren, zieht man ihn ab: IV ist 4, IX ist 9, XC ist 90. Sonst zählt man alles zusammen: XII ist 12, MD ist 1500.»</p>'+
+ '<div id="rom"></div></details>'+
+ '<p>Pixel merkt plötzlich, wie sein Fach klappert. Darin liegt noch der Abfall von der Reise: eine PET-Flasche aus dem Zug, eine Getränkedose, die Döner-Schachtel, ein leeres Konfiglas und eine Bananenschale. So will er die Box nicht abliefern!</p>'+
+ '<p>«Wirf das Zeug doch einfach in den Bach», krächzt Krax. «Komm mit über die Brücke, da drüben merkt es keiner.» Auf einem Schild am Parkplatz zeigt ein Pfeil in die andere Richtung, zur Sammelstelle bei der Turnhalle. Darauf sind diese Zeichen: '+P("glas","Glas")+P("pet","PET")+P("alu","Alu")+P("karton","Karton")+P("kompost","Kompost")+'</p>'+
+ choice('Folgt Pixel Krax über die Brücke',32)+
+ choice('Folgt Pixel dem Pfeil zur Sammelstelle',37) };
 A[32]={ irr:true, next:[30], html:
- '<p>Pixel folgt Krax über die kleine Brücke über die Ruederche. Am Bach entlang führt ein schmaler Weg. Nicht weit davon zeigt ein gelber Wegweiser die Wanderwege an. Nach ein paar Metern steht eine Tafel mit einer Elster darauf. Pixel liest:</p>'+
+ '<p>Pixel folgt Krax über die kleine Brücke über die Ruederche. Das Wasser glitzert. Pixel schaut hinunter: Fische, Steine, eine Ente. «Abfall in den Bach werfen?», piepst er. «Nie im Leben! Das schadet den Tieren.»</p>'+
+ '<p>Nicht weit davon zeigt ein gelber Wegweiser die Wanderwege an. Daneben steht eine Tafel mit einer Elster darauf. Pixel liest:</p>'+
  '<div class="note">Die Elster<br>Man sagt oft, Elstern seien diebisch und würden glitzernde Dinge stehlen. Bewiesen ist das aber nicht. Forscherinnen und Forscher wissen dagegen: Elstern sind sehr intelligent. Sie erkennen sich sogar selbst im Spiegel.</div>'+
  '<p>Pixel schaut zu Krax hinauf. «Dann willst du die Box also gar nicht, weil sie glitzert?» Krax lacht krächzend. «Glitzer? Pah! Mich interessiert nur, was in der Box drin ist. Es raschelt so lecker!»</p>'+
- '<p>Eine Abkürzung zur Schule gibt es hier nicht. Pixel macht kehrt, so schnell seine Räder können.</p>'+
+ '<p>Pixel macht kehrt, so schnell seine Räder können. Den Abfall nimmt er wieder mit.</p>'+
  '<p class="choice">Lies noch einmal bei <b>30</b>.</p>' };
-A[34]={ irr:true, next:[30], html:
+A[34]={ irr:true, next:[39], html:
  '<p>Pixel rollt zum Eingang an der Hauptstrasse. Daneben hängt ein Briefkasten. An der Tür steht: Gemeindeverwaltung.</p>'+
  '<p>Vor der Tür sind Stufen. Rums! Pixels Vorderrad prallt dagegen. Ein Mann kommt mit einem Stapel Papier heraus. «Die Gemeindeverwaltung? Da kommst du mit Rädern leider nicht hinein. Und die Schule hat sowieso einen eigenen Eingang, auf der Seite beim Velounterstand.»</p>'+
- '<p class="choice">Lies noch einmal bei <b>30</b>.</p>' };
+ '<p class="choice">Lies noch einmal bei <b>39</b>.</p>' };
 A[33]={ next:[36,35], html:
- '<p>Pixel rollt am Velounterstand vorbei zum Schuleingang. Auf dem Pausenplatz sitzt eine Katze in der Sonne. Als Krax hinter Pixel herflattert, springt sie auf und faucht. Krax kreischt erschrocken und flüchtet zurück über die Ruederche in sein Nest. Diesmal endgültig.</p>'+
- '<p>Pixel rollt ins Schulhaus. Im Erdgeschoss steht eine blaue Tonne für PET-Flaschen. Da erinnert sich Pixel: In seinem Fach liegt noch Abfall von der Reise. Den will er nicht zusammen mit der Box übergeben. Was nicht PET ist, bringt er später zur Sammelstelle bei der Turnhalle. Sein Speicher summt ein letztes Mal.</p>'+
- '<!--GAME:g33-->'+
- '<p>Auf dem Visier wird die letzte Zahl scharf:</p>'+
- hint("gelb","Die vierte Zahl ist eine Vier.")+
- '<p>Pixel fährt mit dem Lift in den ersten Stock. Pling! Die Tür geht auf, und direkt gegenüber ist ein Büro. Links geht der Gang weiter, rechts auch. Was stand in Heras Nachricht?</p>'+
+ '<p>Pixel rollt am Velounterstand vorbei zum Schuleingang. Auf dem Pausenplatz sitzt eine Katze in der Sonne. Als Krax hinter Pixel herflattert, springt sie auf und faucht. Krax kreischt erschrocken und flüchtet zurück über die Ruederche zu seiner Elster-Station.</p>'+
+ '<p>Im Schulhaus ist es still. Hinter den Türen hört Pixel Stimmen, irgendwo lacht ein Kind. Pixel fährt mit dem Lift in den ersten Stock. Pling! Die Tür geht auf, und direkt gegenüber ist ein Büro. Links geht der Gang weiter, rechts auch. Was stand in Heras Nachricht?</p>'+
  choice('Rollt Pixel nach rechts',35)+
  choice('Rollt Pixel nach links',36) };
 A[35]={ irr:true, next:[33], html:
  '<p>Pixel rollt nach rechts. Hier ist das Büro der Schulleitung. Die Schulleiterin schaut verwundert von ihrem Computer auf. «Ein Roboter? Bist du angemeldet?»</p>'+
  '<p>Pixel rollt schnell weiter um die Ecke. Da steht ein Töggelikasten, und daneben ein grosser Korb-Koffer, randvoll mit Mützen, Turnschuhen und einer einzelnen Socke: die Fundkiste. Pixel überlegt kurz, ob er die Box einfach hineinlegen soll. Nein! Ein Spezialauftrag wird persönlich übergeben.</p>'+
  '<p class="choice">Lies noch einmal bei <b>33</b>.</p>' };
+A[37]={ next:[38], html:
+ '<p>Pixel folgt dem Pfeil. Neben der Turnhalle ist die Sammelstelle von Schlossrued. Hier bringen die Leute alles hin, was man wiederverwerten kann. Das nennt man Recycling. Es gibt Container für Kompost, Altmetall, Karton, Glas, PET und Kunststoff, Alu und Blech. Normalen Abfall nimmt hier aber niemand an.</p>'+
+ '<p>An jedem Container klebt ein Zeichen. Pixel will alles richtig machen. Sein Speicher summt.</p>'+
+ '<!--GAME:g37-->'+
+ '<p>Klirr, plumps, raschel: Pixel wirft alles in den richtigen Container. Jetzt ist sein Fach leer, bis auf die Box. Gleich neben der Sammelstelle steht ein Gebäude mit einem grossen roten Tor.</p>'+
+ '<p class="choice">Lies weiter bei <b>38</b>.</p>' };
+A[38]={ next:[39], html:
+ '<p>Das ist das Feuerwehrmagazin. Das Tor steht offen, und ein Feuerwehrmann putzt das rote Fahrzeug, bis es glänzt. «Hallo, kleiner Roboter!», ruft er. «Schau mal, unser Plakat ist ganz durcheinander. Irgendein schwarz-weisser Vogel hat heute Morgen daran herumgepickt.»</p>'+
+ '<p>Pixel schaut sich das Plakat an. Darauf steht: «Was tun, wenn es brennt?»</p>'+
+ '<!--GAME:g38-->'+
+ '<p>«Super, danke!», sagt der Feuerwehrmann. «Und merk dir: Wenn es brennt, nimmst du nie den Lift. Der könnte stecken bleiben.» Pixel speichert das gut ab. Dann rollt er weiter zur Turnhalle.</p>'+
+ '<p class="choice">Lies weiter bei <b>39</b>.</p>' };
+A[39]={ next:[34,33], html:
+ '<p>An der Tür der Turnhalle hängt der Hallenplan. Pixel staunt: So viele Sportarten! Hier wird an fast jedem Tag trainiert.</p>'+
+ '<!--PLAN-->'+
+ '<!--GAME:g39-->'+
+ '<p>Auf dem Visier wird die letzte Zahl scharf:</p>'+
+ hint("gelb","Die vierte Zahl ist eine Vier.")+
+ '<p>Plötzlich hört Pixel vom Schulhaus her die Glocke: vier Töne, einer nach dem anderen.</p>'+
+ '<p><button class="btn alt" type="button" onclick="playNotes(GONG,0.7,\'sine\')">🔔 Glocke anhören</button></p>'+
+ '<p>«Die Pause ist vorbei!», piepst Pixel. «Jetzt aber schnell!» Er saust zurück zum Schulhaus. Das Gebäude hat zwei Eingänge. Vorne, zur Hauptstrasse hin, ist ein Eingang mit einem Parkplatz davor. Seitlich, dort wo die Velos unter einem Dach stehen, ist ein zweiter Eingang.</p>'+
+ choice('Rollt Pixel zum Eingang vorne an der Hauptstrasse',34)+
+ choice('Rollt Pixel zum Eingang seitlich, wo die Velos stehen',33) };
 A[36]={ next:[], final:true, html:
  '<img class="pix" src="img/figuren/pixel.png" alt="">'+
  '<p>Pixel rollt nach links. Auf der einen Seite des Gangs hängen Jacken und Mützen an der Garderobe, gegenüber ist eine Tür. Pixel klopft mit seiner Antenne. Klopf, klopf, klopf.</p>'+
@@ -578,7 +617,63 @@ GAMES.g33={ title:"Speicher-Reparatur: Entsorgen", how:"Was gehört wohin? Tippe
  pairs:[[PG("pet"),"Die leere Flasche vom Mineralwasser aus dem Zug."],[PG("alu"),"Die leere Getränkedose aus Metall."],
         [PG("karton"),"Die flachgedrückte Schachtel vom Döner."],[PG("glas"),"Das leere Konfiglas vom Frühstück im Depot."],
         [PG("kompost"),"Die Schale der Banane, die die Chauffeurin Pixel geschenkt hat."]] };
-CH[3]={from:25,to:36,title:"Kapitel 3 – Die Lieferung"};
+CH[3]={from:25,to:39,title:"Kapitel 3 – Die Lieferung"};
+
+/* ---------- Töne (Geige, Schulglocke) ---------- */
+var AC=null;
+function playNotes(freqs, dur, type){ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); var t=AC.currentTime+0.05;
+  freqs.forEach(function(f){ var o=AC.createOscillator(), g=AC.createGain(); o.type=type||"triangle"; o.frequency.value=f;
+    g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.25,t+0.03); g.gain.exponentialRampToValueAtTime(0.0001,t+dur*0.95);
+    o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+dur); t+=dur; }); }catch(e){} }
+var MEL={ C:262,D:294,E:330,F:349,G:392,A:440 };
+var ENTCHEN=["C","D","E","F","G","G","A","A","A","A","G"];
+function staff(notes){ var pos={C:0,D:1,E:2,F:3,G:4,A:5}, x=60, h='<svg class="staff" viewBox="0 0 '+(80+notes.length*44)+' 120" xmlns="http://www.w3.org/2000/svg">';
+  for(var i=0;i<5;i++) h+='<line x1="10" x2="'+(70+notes.length*44)+'" y1="'+(30+i*14)+'" y2="'+(30+i*14)+'" stroke="#9fe8e0" stroke-width="2"/>';
+  h+='<text x="14" y="82" font-size="62" fill="#9fe8e0" font-family="serif">𝄞</text>';
+  notes.forEach(function(n){ var y=100-pos[n]*7; if(n==="C") h+='<line x1="'+(x-14)+'" x2="'+(x+14)+'" y1="100" y2="100" stroke="#9fe8e0" stroke-width="2"/>';
+    h+='<ellipse cx="'+x+'" cy="'+y+'" rx="9" ry="7" fill="#ffcf4a" transform="rotate(-20 '+x+' '+y+')"/><line x1="'+(x+8)+'" x2="'+(x+8)+'" y1="'+y+'" y2="'+(y-40)+'" stroke="#ffcf4a" stroke-width="3"/>'; x+=44; });
+  return h+'</svg>'; }
+
+PICTO.notausgang='<rect x="2" y="2" width="96" height="96" rx="10" fill="#2e9b4f"/><rect x="60" y="14" width="26" height="72" fill="none" stroke="#fff" stroke-width="5"/><circle cx="36" cy="24" r="7" fill="#fff"/><g stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"><polyline points="36,34 32,54 42,64 44,80"/><polyline points="32,54 22,68"/><polyline points="22,42 34,38 46,46"/></g><polygon points="62,50 76,42 76,58" fill="#fff"/>';
+PICTO.feuer=PB+'<path d="M50 14 C68 34 76 48 66 68 C64 56 58 50 54 44 C54 60 44 62 42 74 C30 60 34 40 50 14 Z" fill="#f39a3d"/><path d="M50 50 C58 60 58 68 52 78 C44 70 44 62 50 50 Z" fill="#f2c230"/>';
+PICTO.telefon=PB+'<path d="M28 20 L40 20 L46 36 L38 42 C42 52 48 58 58 62 L64 54 L80 60 L80 72 C80 78 74 82 68 80 C44 74 26 56 20 32 C18 26 22 20 28 20 Z" fill="#fff"/><text x="70" y="40" text-anchor="middle" font-size="18" font-weight="700" fill="#d8343b" font-family="Arial">118</text>';
+PICTO.sammelplatz='<rect x="2" y="2" width="96" height="96" rx="10" fill="#2e9b4f"/><g fill="#fff"><circle cx="38" cy="46" r="6"/><rect x="33" y="54" width="10" height="18" rx="3"/><circle cx="62" cy="46" r="6"/><rect x="57" y="54" width="10" height="18" rx="3"/><circle cx="50" cy="42" r="6"/><rect x="45" y="50" width="10" height="20" rx="3"/></g><g fill="#fff"><polygon points="12,14 26,14 20,20 30,30 26,34 16,24 12,30"/><polygon points="88,14 74,14 80,20 70,30 74,34 84,24 88,30"/><polygon points="12,86 26,86 20,80 30,70 26,66 16,76 12,70"/><polygon points="88,86 74,86 80,80 70,70 74,66 84,76 88,70"/></g>';
+PICTO.warten=PB+'<circle cx="50" cy="50" r="30" fill="none" stroke="#fff" stroke-width="6"/><line x1="50" y1="50" x2="50" y2="30" stroke="#fff" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="50" x2="64" y2="58" stroke="#fff" stroke-width="6" stroke-linecap="round"/>';
+PICTO.abfallsack=PB+'<path d="M30 40 Q50 30 70 40 L76 84 H24 Z" fill="#fff"/><path d="M42 40 Q50 18 58 40" fill="none" stroke="#fff" stroke-width="5"/><circle cx="50" cy="52" r="38" fill="none" stroke="#d8343b" stroke-width="7"/><line x1="24" y1="26" x2="76" y2="78" stroke="#d8343b" stroke-width="7"/>';
+function sp(body){ return '<rect x="2" y="2" width="96" height="96" rx="10" fill="#1f6f73"/>'+body; }
+PICTO.fussball=sp('<circle cx="62" cy="70" r="12" fill="#fff"/><circle cx="36" cy="22" r="7" fill="#fff"/><g stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"><polyline points="36,30 34,54 24,74"/><polyline points="34,54 48,66"/><polyline points="20,40 36,36 50,44"/></g>');
+PICTO.volleyball=sp('<line x1="10" y1="58" x2="90" y2="58" stroke="#fff" stroke-width="4" stroke-dasharray="6 4"/><circle cx="64" cy="26" r="11" fill="#fff"/><circle cx="34" cy="30" r="7" fill="#fff"/><g stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"><polyline points="34,38 34,62 26,84"/><polyline points="34,62 42,84"/><polyline points="34,44 52,30"/></g>');
+PICTO.turnen=sp('<circle cx="50" cy="76" r="7" fill="#fff"/><g stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"><line x1="50" y1="68" x2="50" y2="40"/><polyline points="50,40 40,18"/><polyline points="50,40 62,18"/><polyline points="50,64 34,82"/><polyline points="50,64 66,82"/></g><line x1="20" y1="88" x2="80" y2="88" stroke="#fff" stroke-width="4"/>');
+PICTO.tischtennis=sp('<circle cx="40" cy="40" r="16" fill="#d8343b"/><rect x="36" y="54" width="8" height="24" rx="3" fill="#c58a4f"/><circle cx="70" cy="30" r="6" fill="#fff"/><rect x="14" y="84" width="72" height="6" fill="#fff"/>');
+PICTO.kunstturnen=sp('<line x1="34" y1="8" x2="34" y2="30" stroke="#fff" stroke-width="3"/><line x1="66" y1="8" x2="66" y2="30" stroke="#fff" stroke-width="3"/><circle cx="34" cy="36" r="6" fill="none" stroke="#fff" stroke-width="4"/><circle cx="66" cy="36" r="6" fill="none" stroke="#fff" stroke-width="4"/><circle cx="50" cy="52" r="7" fill="#fff"/><g stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"><polyline points="34,40 50,46 66,40"/><line x1="50" y1="58" x2="50" y2="78"/><polyline points="50,78 42,92"/><polyline points="50,78 58,92"/></g>');
+PICTO.unihockey=sp('<g stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"><line x1="30" y1="14" x2="58" y2="76"/><line x1="58" y1="76" x2="74" y2="76"/></g><circle cx="80" cy="64" r="7" fill="#fff" stroke="#1f6f73" stroke-width="2"/>');
+PICTO.leichtathletik=sp('<circle cx="58" cy="20" r="7" fill="#fff"/><g stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"><polyline points="56,28 46,52 60,64 56,84"/><polyline points="46,52 30,62"/><polyline points="38,38 52,34 68,44"/></g>');
+PICTO.tanzen=sp('<circle cx="50" cy="20" r="7" fill="#fff"/><g stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"><polyline points="50,28 48,56 36,80"/><polyline points="48,56 66,74"/><polyline points="30,34 50,38 70,24"/></g><text x="76" y="70" font-size="24" fill="#f2c230" font-family="Arial">♪</text>');
+
+GAMES.geige={ type:"guess", title:"Pixel analysiert die Töne", how:"Pixel hat die Melodie der Geigerin aufgenommen und als Noten auf seinem Visier angezeigt. Welches Lied könnte es sein? Du darfst auch raten.",
+ html:'<div class="visorbox">'+staff(ENTCHEN)+'</div><button class="btn alt" type="button" onclick="playNotes(ENTCHEN.map(function(n){return MEL[n];}),0.38,\'triangle\')">▶ Melodie anhören</button>',
+ opts:["Alle meine Entchen","Bruder Jakob","Hänschen klein","Kuckuck, Kuckuck, ruft\'s aus dem Wald","Morgen kommt der Weihnachtsmann"],
+ ok:"Genau! «Alle meine Entchen». Die Geigerin lächelt Pixel zu." };
+GAMES.g37={ type:"tf", title:"Richtig oder falsch? An der Sammelstelle", how:"Lies jede Aussage genau. Stimmt sie oder nicht?",
+ items:[ ["glas","In diesen Container kommen leere Glasflaschen und Konfigläser.",true],
+         ["kompost","Die Döner-Schachtel aus Karton gehört in den Kompost.",false],
+         ["alu","Leere Getränkedosen gehören zu Alu und Blech.",true],
+         ["pet","Die leere Mineralwasserflasche aus dem Zug kommt zu PET.",true],
+         ["abfallsack","An der Sammelstelle darf man auch den normalen Abfallsack abgeben.",false],
+         ["karton","Die flachgedrückte Schachtel gehört zum Karton.",true] ] };
+GAMES.g38={ type:"order", title:"Was tun, wenn es brennt? Bring die Bilder in die richtige Reihenfolge.", how:"Krax hat das Plakat durcheinandergebracht. Tippe die Bilder der Reihe nach an: Was kommt zuerst, was danach?",
+ steps:[ ["feuer","Du siehst Feuer oder Rauch."],["telefon","Schlag Alarm: Ruf die Feuerwehr an. Die Nummer ist 118."],
+         ["notausgang","Verlass das Haus durch den Notausgang. Nimm nie den Lift!"],["sammelplatz","Geh zum Sammelplatz."],["warten","Warte dort, bis alle da sind."] ] };
+var PLAN=[["Montag","17.30","turnen","Jugi klein"],["Montag","19.00","unihockey","Unihockey Herren"],["Dienstag","18.00","kunstturnen","Kunstturnen"],
+ ["Dienstag","20.00","volleyball","Damenturnverein: Volleyball"],["Mittwoch","13.30","leichtathletik","Jugi gross: Leichtathletik"],["Donnerstag","19.00","turnen","Frauenturnverein"],
+ ["Donnerstag","20.30","fussball","Männerturnverein: Hallenfussball"],["Freitag","18.00","tischtennis","Tischtennis-Club"],["Samstag","14.00","tanzen","Roboter-Disco für alle"]];
+GAMES.g39={ type:"quiz", title:"Den Hallenplan lesen", how:"Lies den Hallenplan oben genau und beantworte die Fragen.", html:"",
+ qs:[ {q:"An welchem Tag spielt der Damenturnverein Volleyball?", a:["am Dienstag","am Donnerstag","am Montag"]},
+      {q:"Um wie viel Uhr beginnt der Tischtennis-Club?", a:["um 18.00 Uhr","um 20.00 Uhr","um 17.30 Uhr"]},
+      {q:"Welche Gruppe turnt am Montag um 17.30 Uhr?", a:["die Jugi klein","die Jugi gross","der Frauenturnverein"]},
+      {q:"Wann dürfte Pixel in der Halle mittanzen?", a:["am Samstag um 14.00 Uhr","am Freitag um 18.00 Uhr","am Mittwoch um 13.30 Uhr"]} ] };
+function planTable(){ return '<table class="plan"><tr><th>Tag</th><th>Zeit</th><th></th><th>Wer?</th></tr>'+PLAN.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+P(r[2],"")+'</td><td>'+r[3]+'</td></tr>';}).join("")+'</table>'; }
+var GONG=[659,523,587,392];
 var CODES = { "T4KX":10, "P7HM":13, "H6NW":18, "C9RE":25, "W7DK":30 };
 
 /* ---------- Zustand ---------- */
@@ -638,6 +733,20 @@ function gameHtml(k){ var g=GAMES[k];
       cards.map(function(c){return '<button class="mc" data-m="'+c.i+'"><div class="front">'+c.h+'</div></button>';}).join("")+
       '</div><div class="gmsg" id="gmsg"></div></div>';
   }
+  if(g.type==="guess"){
+    return '<div class="game" id="game"><h3>'+g.title+'</h3><p class="how">'+g.how+'</p>'+g.html+
+      g.opts.map(function(t,i){return '<button class="gi word" data-g="'+i+'">'+t+'</button>';}).join("")+'<div class="gmsg" id="gmsg"></div></div>';
+  }
+  if(g.type==="tf"){
+    return '<div class="game" id="game"><h3>'+g.title+'</h3><p class="how">'+g.how+'</p>'+
+      g.items.map(function(it,i){return '<div class="tf" data-t="'+i+'"><div class="tfp">'+PG(it[0])+'</div><div class="tft">'+it[1]+'</div><button class="gi word" data-v="1">richtig</button><button class="gi word" data-v="0">falsch</button></div>';}).join("")+
+      '<div class="gmsg" id="gmsg"></div></div>';
+  }
+  if(g.type==="order"){
+    return '<div class="game" id="game"><h3>'+g.title+'</h3><p class="how">'+g.how+'</p><div class="ord">'+
+      shuffle(g.steps.map(function(st2,i){return {i:i,s:st2};})).map(function(x){return '<button class="gi word od" data-o="'+x.i+'"><span class="on"></span>'+PG(x.s[0])+'<span>'+x.s[1]+'</span></button>';}).join("")+
+      '</div><div class="gmsg" id="gmsg"></div></div>';
+  }
   if(g.type==="quiz"){
     return '<div class="game" id="game"><h3>'+g.title+'</h3><p class="how">'+g.how+'</p>'+g.html+
       g.qs.map(function(q,qi){ return '<div class="qz" data-q="'+qi+'"><p class="text"><b>'+q.q+'</b></p>'+
@@ -659,6 +768,28 @@ function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor
 function wireGame(k, onDone){
   var g=GAMES[k], msg=document.getElementById("gmsg");
   function fin(){ st.solved=st.solved||{}; st.solved[k]=true; save(); onDone(); }
+  if(g.type==="guess"){
+    app.querySelectorAll(".gi[data-g]").forEach(function(b){ b.onclick=function(){
+      if(+b.getAttribute("data-g")===0){ b.classList.add("done"); msg.style.color="var(--green)"; msg.textContent=g.ok; fin(); }
+      else { b.classList.add("no"); setTimeout(function(){b.classList.remove("no");},400); msg.style.color="var(--ink)"; msg.textContent="Hm, Pixel vergleicht die Töne noch einmal. Das klingt anders. Probier ein anderes Lied!"; }
+    }; }); return;
+  }
+  if(g.type==="tf"){
+    var leftT=g.items.length;
+    app.querySelectorAll(".tf").forEach(function(row){ var it=g.items[+row.getAttribute("data-t")];
+      row.querySelectorAll("button").forEach(function(b){ b.onclick=function(){ if(row.classList.contains("solved")) return;
+        if((b.getAttribute("data-v")==="1")===it[2]){ b.classList.add("done"); row.classList.add("solved"); leftT--; msg.style.color="var(--green)"; msg.textContent=leftT?"Richtig!":"Alles richtig sortiert!"; if(!leftT) fin(); }
+        else { msg.style.color="var(--red)"; cool(row,3,msg,"Lies die Aussage noch einmal genau"); }
+      }; }); }); return;
+  }
+  if(g.type==="order"){
+    var nextI=0;
+    app.querySelectorAll(".od").forEach(function(b){ b.onclick=function(){ if(b.classList.contains("done")) return;
+      if(+b.getAttribute("data-o")===nextI){ nextI++; b.classList.add("done"); b.querySelector(".on").textContent=nextI+"."; msg.style.color="var(--green)";
+        msg.textContent=nextI<g.steps.length?"Richtig, weiter!":"Das Plakat stimmt wieder!"; if(nextI>=g.steps.length) fin(); }
+      else { b.classList.add("no"); setTimeout(function(){b.classList.remove("no");},400); msg.style.color="var(--red)"; cool(app.querySelector(".ord"),3,msg,"Was passiert vorher? Überleg noch einmal"); }
+    }; }); return;
+  }
   if(g.type==="quiz"){
     var leftQ=g.qs.length;
     app.querySelectorAll(".qz").forEach(function(qd){ qd.querySelectorAll("button").forEach(function(b){ b.onclick=function(){
@@ -712,6 +843,16 @@ function wireGame(k, onDone){
       msg.style.color="var(--red)"; cool(document.getElementById("game"),3,msg,"Das passt nicht. Lies den Satz noch einmal genau"); }
   }; });
 }
+function romQuiz(el){
+  var qs=[{q:"Was bedeutet XII?",a:["12","7","21"]},{q:"Was bedeutet IX?",a:["9","11","4"]},{q:"Das Schloss Rued wurde ab MDCCXCII neu gebaut. Welche Jahreszahl ist das?",a:["1792","1812","1692"]}];
+  el.innerHTML=qs.map(function(q,qi){return '<div class="qz" data-rq="'+qi+'"><p class="text"><b>'+q.q+'</b></p>'+shuffle(q.a.map(function(t,i){return {t:t,ok:i===0};})).map(function(x){return '<button class="gi word" data-ok="'+(x.ok?1:0)+'">'+x.t+'</button>';}).join("")+'</div>';}).join("")+'<div class="gmsg" id="romsg"></div>';
+  var left=qs.length, m=el.querySelector("#romsg");
+  el.querySelectorAll(".qz").forEach(function(qd){ qd.querySelectorAll("button").forEach(function(b){ b.onclick=function(){ if(qd.classList.contains("solved")) return;
+    if(b.getAttribute("data-ok")==="1"){ b.classList.add("done"); qd.classList.add("solved"); left--;
+      if(!left){ m.style.color="var(--green)"; m.innerHTML="Bravo! Zur Belohnung verrät dir Krax einen echten Kontroll-Hinweis: <b>Die vier Zahlen am grünen Schloss ergeben zusammen vierzehn.</b> Damit kannst du deinen grünen Code prüfen."; }
+      else { m.style.color="var(--green)"; m.textContent="Richtig!"; } }
+    else { m.style.color="var(--red)"; cool(qd,3,m,"Lies Krax\' Erklärung noch einmal"); } }; }); });
+}
 function go(n, isBack){
   var a=A[n], ch=chapOf(n), C=CH[ch];
   if(!isBack && st.at && st.at!==n && A[st.at]){ st.hist=st.hist||[]; st.hist.push(st.at); if(st.hist.length>30) st.hist.shift(); }
@@ -720,6 +861,7 @@ function go(n, isBack){
   if(a.irr && !isBack){ st.akku=Math.max(0,st.akku-1); st.irr=(st.irr||0)+1; if(st.akku===0) needCharge=true; }
   st.at=n; save();
   document.getElementById("where").textContent=C.title;
+  if(a.html.indexOf('<!--PLAN-->')>=0) a.html=a.html.replace('<!--PLAN-->',planTable());
   var m=a.html.match(/<!--GAME:(\w+)-->/), gk=m?m[1]:null;
   var solved=gk && st.solved && st.solved[gk];
   var before=gk?a.html.split(m[0])[0]:a.html, after=gk?a.html.split(m[0])[1]:"";
@@ -755,6 +897,7 @@ function go(n, isBack){
   h+='</div><div class="msg" id="msg"></div></div></div>';
   show(h, plain(hide?before:before+after));
   if(hide) wireGame(gk,reveal);
+  var rom=document.getElementById("rom"); if(rom) romQuiz(rom);
   // Reihenfolge der Antworten mischen
   var tx=app.querySelector(".panel > .text:last-of-type") ; 
   app.querySelectorAll(".text").forEach(function(t){ var cs=[].slice.call(t.children).filter(function(c){return c.classList.contains("choice")&&/weiter bei/.test(c.textContent)&&!/noch einmal/.test(c.textContent);});
@@ -790,7 +933,7 @@ function codeScreen(){
 if(isLP){
   document.getElementById("lpbar").innerHTML='<b>LP-Ansicht</b> – alle Texte sind KI-Entwürfe (✏ KI), bitte prüfen. '+
    'Kapitel 2: Weg 13 → 16 → 14 → 20 → 18 → 22; Irrwege 21, 23, 17, 15, 24, 19. Hinweise: 14 Gelb 2.=9 · 20 Grün 3.=5 · 18 Rot 2.=8 · 22 Gelb 3.=0. Codes H6NW (→18), C9RE (Kapitelende). '+
-   'Kapitel 3: Weg 25 → 28 → 30 → 33 → 36; Irrwege 26, 27, 29, 31, 32, 34, 35. Hinweise: 25 Grün 4.=1 · 30 Rot 3.=7 · 33 Gelb 4.=4. Finte (30): Rot 4.=2. Codes C9RE (→25), W7DK (→30). '+
+   'Kapitel 3: Weg 25 → 28 → 30 → 37 → 38 → 39 → 33 → 36; Irrwege 26, 27, 29, 31, 32, 34, 35. Hinweise: 25 Grün 4.=1 · 30 Rot 3.=7 · 39 Gelb 4.=4. Finte (30): Rot 4.=2. Zusatzrätsel 30 (Römerschule): Kontroll grün = 14. Hallenplan erfunden. Codes C9RE (→25), W7DK (→30). '+
    'Kapitel 1 – Einstieg: 4 Seiten «Wie alles begann». Vor jeder Code-Zahl ein Zuordnungsspiel. Richtiger Weg: 1 → 6 → 3 → 8 → 10 → 5. Irrwege: 9, 11 (zurück 1), 4 (zurück 3), 2, 12 (zurück 8), 7 (zurück 10). Jeder Irrweg kostet 1 von 5 Akku-Strichen; bei 0 kommt eine Notladung (Lesefrage). Antwortreihenfolge wird gemischt.'+
    '<table><tr><td>T4KX</td><td>Zwischencode, Einstieg bei 10</td></tr><tr><td>P7HM</td><td>Kapitelcode, weiter in Kapitel 2</td></tr>'+
    '<tr><td>Hinweise</td><td>6: Grün 1. = 5 · 8: Rot 1. = 5 · 10: Grün 2. = 3 · 5: Gelb 1. = 1</td></tr></table>';
