@@ -1,16 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 320" width="220" height="320">
-  <rect x="0" y="0" width="220" height="105" fill="#B52217" />
-  <rect x="0" y="105" width="220" height="215" fill="#E5B526" />
-  <text x="200" y="76" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="56" letter-spacing="2" fill="#FFFFFF">PTT</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 103 220 220">
+  <defs><clipPath id="r"><rect x="0" y="103" width="220" height="220" rx="31"/></clipPath></defs>
+  <g clip-path="url(#r)">
+  <rect x="0" y="103" width="220" height="220" fill="#E5B526"/>
   <g fill="#1A1A1A">
-    <path d="M 0 120 L 168 120 C 180 120, 187 128, 190 142 L 198 195 L 198 255 C 198 263, 192 268, 184 268 L 112 268 C 108 232, 86 212, 60 212 C 34 212, 14 232, 10 268 L 0 268 L 0 190 L 115 190 L 115 128 L 0 128 Z" />
-    <rect x="38" y="125" width="12" height="68" />
-    <rect x="115" y="125" width="10" height="140" />
-    <rect x="142" y="125" width="9" height="140" />
-    <rect x="168" y="125" width="9" height="140" />
-    <rect x="115" y="190" width="62" height="12" />
-    <path d="M 177 132 L 182 132 L 190 194 L 177 194 Z" fill="#E5B526" />
-    <circle cx="60" cy="264" r="38" fill="#1A1A1A" />
-    <circle cx="60" cy="264" r="18" fill="#E5B526" />
+    <path d="M 0 120 L 168 120 C 180 120, 187 128, 190 142 L 198 195 L 198 255 C 198 263, 192 268, 184 268 L 112 268 C 108 232, 86 212, 60 212 C 34 212, 14 232, 10 268 L 0 268 L 0 190 L 115 190 L 115 128 L 0 128 Z"/>
+    <rect x="38" y="125" width="12" height="68"/>
+    <rect x="115" y="125" width="10" height="140"/>
+    <rect x="142" y="125" width="9" height="140"/>
+    <rect x="168" y="125" width="9" height="140"/>
+    <rect x="115" y="190" width="62" height="12"/>
+    <path d="M 177 132 L 182 132 L 190 194 L 177 194 Z" fill="#E5B526"/>
+    <circle cx="60" cy="264" r="38" fill="#1A1A1A"/>
+    <circle cx="60" cy="264" r="18" fill="#E5B526"/>
+  </g>
   </g>
 </svg>
