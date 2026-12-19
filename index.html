@@ -102,7 +102,8 @@
   .abf{border-collapse:collapse;font-size:20px;margin:6px 0 18px;background:#111;color:#ffcf4a;border-radius:6px;overflow:hidden}
   .abf th,.abf td{padding:6px 12px;text-align:left;border-bottom:1px solid #333}.abf th{color:#fff;font-size:15px}
   .abf .inl{width:38px;height:38px}
-  .qz{margin:10px 0}.qz.solved{opacity:.6}
+  .qz{margin:10px 0}.qz.solved{opacity:.85}
+  .qz.solved .gq .btn{opacity:1}
   .grid.find .gi.cap{height:auto;flex-direction:column;gap:6px;padding:10px}
   .grid.find .gi.cap span{font-size:17px;font-weight:700;line-height:1.25}
   .sig{display:inline-block;font-size:28px;color:#f2c230;text-shadow:0 0 6px #fff,0 0 10px #f39a3d}
@@ -127,6 +128,7 @@
   .wr2{display:grid;grid-template-columns:1fr 60px 60px;align-items:center;font-size:20px;padding:4px 0;border-top:1px solid rgba(255,255,255,.25)}
   .wr2 img{width:48px;height:48px;border-radius:8px}
   .wr2 b{color:#fff !important}
+  .sing{font:inherit;font-size:18px;font-weight:700;border:2px solid var(--ink);border-radius:20px;padding:6px 14px;background:#fff;cursor:pointer}
   .after[hidden],.goto[hidden]{display:none}
   .hero{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
   .hero img{width:220px;max-width:40%;border-radius:6px}
@@ -170,8 +172,8 @@ var SIG='<span class="sig">★</span>';
 var LOCK = { gruen:{c:"#2e9b4f",s:"▲",n:"Grünes Schloss"}, rot:{c:"#d8343b",s:"●",n:"Rotes Schloss"}, gelb:{c:"#f2c230",s:"■",n:"Gelbes Schloss"} };
 function hint(l, text){ var L=LOCK[l];
   return '<div class="hint" style="--c:'+L.c+'"><span class="lock">'+L.s+'</span><div><b>'+L.n+' '+L.s+':</b> '+text+
-    '<small>Schreib die Zahl auf deiner Laufkarte ins richtige Kästchen.</small></div></div>'; }
-function code(c, text){ return '<div class="code">'+text+'<b>'+c+'</b>Schreib den Code auf deine Laufkarte.</div>'; }
+    '<small>Schreib die Zahl auf deiner Paxel-Code-Karte ins richtige Kästchen.</small></div></div>'; }
+function code(c, text){ return '<div class="code">'+text+'<b>'+c+'</b>Schreib den Code auf deine Paxel-Code-Karte.</div>'; }
 function choice(t, n){ return '<p class="choice">'+t+', lies weiter bei <b>'+n+'</b>.</p>'; }
 var KI='<span class="ki">✏ KI</span>';
 
@@ -195,10 +197,11 @@ var A = {
  6:{ next:[3], html:
    '<p>Paxel steckt sich an der Ladestation ein. Nach zehn Minuten zeigt das Visier wieder zwei Augen.</p>'+
    '<p>«Pi-Pa-Paket-Plopp!», singt Paxel.</p>'+
+   '<p><button class="sing" type="button" onclick="playJingle()">♪ Pi-Pa-Paket-Plopp anhören</button></p>'+
    '<p>Die Kunststoffbox mit den glitzernden Formen liegt noch da. Zum Glück! Paxel legt sie in sein Fach.</p>'+
    '<p>Dann prüft er seinen Speicher. Auf dem Visier erscheint:</p>'+
-   '<div class="note">SPEZIALAUFTRAG<br>Empfängerin: Dr. Hera Labaneux ???<br>Treffpunkt: Bahnhof Aarau<br>Route: Im Park den Weg für Fussgänger und Velos nehmen!<br>Codes: ▲ ? ? ? ? &nbsp; ● ? ? ? &nbsp; ■ ? ? ? ?</div>'+
-   '<p>«Hm», brummt Paxel. «Hiess die Empfängerin wirklich so? Und die Codes sind ganz verdreht. Der Blitz hat meinen Speicher durcheinandergebracht. Die Zahlen sind noch da. Ich muss sie nur wiederherstellen.»</p>'+
+   '<div class="note">SPEZIALAUFTRAG<br>Empfänger: Dr Hera Labaneux und a clever head<br>Treffpunkt: Bahnhof Aarau<br>Route: Im Park den Weg für Fussgänger und Velos nehmen!<br>Codes: ▲ ? ? ? ? &nbsp; ● ? ? ? &nbsp; ■ ? ? ? ?</div>'+
+   '<p>«Hm», brummt Paxel. «Die Codes kann ich nicht mehr abrufen. Etwas stimmt nicht mit meinem Speicher. Der Blitz muss ihn durcheinandergebracht haben. Die Zahlen sind irgendwo noch da drin. Ich muss sie Stück für Stück wiederherstellen.»</p>'+
    '<p>Merk dir die Route gut. Du brauchst sie noch.</p>'+
    '<!--GAME:g6-->'+
    '<p>Auf dem Visier wird eine Zahl wieder scharf:</p>'+
@@ -263,7 +266,7 @@ var A = {
    '<p>Da wird wieder eine Zahl scharf:</p>'+
    hint("gelb","Die erste Zahl ist eine Eins.")+
    '<p>Am Ende vom Park sieht Paxel ein grosses Gebäude mit einer Uhr. Der Bahnhof Aarau!</p>'+
-   '<p>«Pi-Pa-Paket-Plopp!», singt Paxel.</p>' }
+   '<p>«Pi-Pa-Paket-Plopp!», singt Paxel.</p>'+'<p><button class="sing" type="button" onclick="playJingle()">♪ Pi-Pa-Paket-Plopp anhören</button></p>' }
 };
 var DIG = function(k){ return '<img alt="" src="data:image/svg+xml;utf8,'+encodeURIComponent(onLight(SYM[k]).replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"'))+'">'; };
 var SG = function(f){ return '<img alt="" src="'+S+f+'">'; };
@@ -291,7 +294,7 @@ var PROLOG = [
  '<p>Im Lieferdepot in Aarau arbeiten viele Roboter. Die meisten fahren jeden Tag dieselben Wege und bringen Briefe und Pakete.</p><p>Paxel ist anders. Paxel ist der Lieferroboter für Spezialaufträge. Wenn etwas besonders wichtig ist, ruft die Chefin ihn.</p>',
  '<p>Eines Abends kommt die Chefin zu Paxels Ladeplatz. Sie trägt eine Kunststoffbox. Auf der Box kleben glitzernde Formen. Sie funkeln im Licht.</p><p>«Ein Spezialauftrag, Paxel», sagt die Chefin. «Darin ist etwas für Kinder, die schon lange darauf warten.»</p>',
  '<p>Bevor die Chefin Paxel den Auftrag gibt, schaut sie auf ihrem Tablet noch die Wetter-App an. «Hm», sagt sie. «Schau dir das an, Paxel.»</p><!--WETTER--><p>«Du fährst erst morgen früh los», sagt die Chefin. «Wenn das Unwetter vorbei ist.»</p>',
- '<p>Die Box ist mit drei Schlössern gesichert: einem grünen, einem roten und einem gelben.</p><p>«Den Namen der Empfängerin und die Codes speichere ich direkt in deinem Kopf», sagt die Chefin. «Dort kann sie niemand stehlen.»</p><p>Paxel nickt. Er ist bereit.</p>',
+ '<p>Die Box ist mit drei Schlössern gesichert: einem grünen, einem roten und einem gelben.</p><p>«Die Namen der Empfänger und die Codes speichere ich direkt in deinem Kopf», sagt die Chefin. «Dort kann sie niemand stehlen.»</p><p>Paxel nickt. Er ist bereit.</p>',
  '<p>In der Nacht zieht ein Gewitter über Aarau. Der Regen prasselt aufs Dach. Der Donner kracht.</p><p>Auf dem Dach vom Depot sitzt ein schwarz-weisser Vogel. Durchs Fenster hat er gesehen, wie die Chefin die Box gepackt hat. Darin raschelt etwas. Es klingt wie Körner. Die Augen des Vogels funkeln.</p><p>Dann – BLITZ! Ein heller Strahl schlägt ins Dach ein. Genau über Paxels Ladeplatz.</p><p>Alles wird dunkel.</p>'
 ];
 
@@ -322,6 +325,7 @@ var PICTO = {
  tankstelle: PB+'<rect x="22" y="20" width="36" height="62" rx="4" fill="#fff"/><rect x="28" y="28" width="24" height="16" fill="#2b3a42"/><path d="M58 34 H68 V72 A6 6 0 0 0 80 72 V40 L72 30" fill="none" stroke="#fff" stroke-width="5"/>',
  ausgang: PB+'<rect x="56" y="16" width="26" height="68" fill="none" stroke="#fff" stroke-width="5"/><circle cx="36" cy="26" r="7" fill="#fff"/><g stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"><polyline points="36,36 32,56 42,66 44,82"/><polyline points="32,56 22,70"/><polyline points="22,44 34,40 46,48"/></g><polygon points="60,50 74,42 74,58" fill="#fff"/>'
 };
+PICTO.recycling=PB+'<path d="M55.4 26.6 A26 26 0 0 1 75.6 56.5" fill="none" stroke="#5ee08a" stroke-width="9"/><polygon points="73.5,68.3 85.5,58.3 65.8,54.8" fill="#5ee08a"/><path d="M69.3 69.4 A26 26 0 0 1 33.3 71.9" fill="none" stroke="#5ee08a" stroke-width="9"/><polygon points="24.1,64.2 26.9,79.6 39.7,64.3" fill="#5ee08a"/><path d="M25.3 60.0 A26 26 0 0 1 41.1 27.6" fill="none" stroke="#5ee08a" stroke-width="9"/><polygon points="52.4,23.5 37.7,18.2 44.5,37.0" fill="#5ee08a"/>';
 function picSrc(k){ return 'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'+PICTO[k]+'</svg>'); }
 function P(k,alt){ return '<img class="inl" alt="'+(alt||"")+'" src="'+picSrc(k)+'">'; }
 function PG(k){ return '<img alt="" src="'+picSrc(k)+'">'; }
@@ -331,14 +335,15 @@ A[13]={ next:[16], html:
  '<img class="pix" src="img/figuren/paxel_schraeg.png" alt="">'+
  '<p>Bahnhof Aarau. In der grossen Halle ist viel los. Menschen eilen mit Koffern vorbei, Lautsprecher scheppern, und irgendwo spielt eine Strassenmusikerin auf ihrer Geige.</p>'+
  '<p>In Paxels Speicher steht: Treffpunkt Bahnhof Aarau. Aber wo genau ist dieser Treffpunkt? An der Decke hängen viele Schilder. Paxel kann sie nicht mehr lesen. Das musst du für ihn tun.</p>'+
+ '<p>Fast wäre Paxel ausgerutscht: Vor seinen Rädern liegt eine Bananenschale. «Ordnung muss sein», piepst er und legt sie in sein Fach.</p>'+
  '<!--GAME:g11-->'+
  '<p>Unter dem Schild mit den vier Pfeilen ist ein grosser freier Platz. Hier treffen sich Menschen, die zusammen weiterreisen wollen.</p>'+
  '<p class="choice">Lies weiter bei <b>16</b>.</p>' };
 A[16]={ next:[21,14,23], html:
- '<p>Die Geigenmusik wird lauter. Am Rand der Halle steht die Strassenmusikerin und spielt ein Lied, das Paxel irgendwie bekannt vorkommt. Er schaltet seine Ohren auf «Analyse».</p>'+
+ '<p>Die Geigenmusik wird lauter. Am Rand der Halle steht die Strassenmusikerin und spielt Lieder, die Paxel irgendwie bekannt vorkommen. Er schaltet seine Ohren auf «Analyse».</p>'+
  '<!--GAME:geige-->'+
  '<p>Paxel rollt unter das Schild mit den vier Pfeilen und schaut sich um. Ein Mann mit Hut. Zwei Frauen mit Rucksäcken. Ein Kind mit einem Hund. Aber niemand sieht aus, als würde er auf eine Lieferung warten.</p>'+
- '<p>«Dr. Hera Labaneux?», ruft Paxel. Niemand antwortet.</p>'+
+ '<p>«Dr Hera Labaneux? A clever head?», ruft Paxel. Niemand antwortet.</p>'+
  '<p>Da flattert Krax auf die grosse Uhr über dem Treffpunkt. «Krax! Ich habe sie gesehen! Sie wartet bei Gleis 7. Schnell, sonst fährt ihr Zug ab!»</p>'+
  '<p>Paxel zögert. Krax hat ihn schon einmal in eine Sackgasse geschickt. Auf der anderen Seite der Halle hängt ein Schild mit einem kleinen i.</p>'+
  choice('Saust Paxel zu Gleis 7',21)+
@@ -351,7 +356,7 @@ A[21]={ irr:true, next:[16], html:
  '<p class="choice">Lies noch einmal bei <b>16</b>.</p>' };
 A[14]={ next:[17,20], html:
  '<p>Am Schalter mit dem kleinen i sitzt eine Frau mit einer roten Brille. «Ah, du musst Paxel sein», sagt sie. «Für dich hat jemand eine Nachricht abgegeben.» Sie reicht Paxel einen Zettel:</p>'+
- '<div class="note">Lieber Paxel<br>Leider konnte ich nicht am Treffpunkt warten. Ich wohne nämlich gar nicht in Aarau. Nimm die S14 in Richtung Schöftland. Sie fährt nicht im grossen Bahnhof ab, sondern dahinter. Dafür musst du unter allen Gleisen und unter einer Strasse hindurch. Steig erst an der Endstation aus, nicht vorher! Von dort geht es weiter.<br>Bis bald! '+SIG+'</div>'+
+ '<div class="note">Lieber Paxel<br>Leider konnten wir nicht am Treffpunkt warten. Wir wohnen nämlich gar nicht in Aarau. Nimm die S14 in Richtung Schöftland. Sie fährt nicht im grossen Bahnhof ab, sondern dahinter. Dafür musst du unter allen Gleisen und unter einer Strasse hindurch. Steig erst an der Endstation aus, nicht vorher! Von dort geht es weiter.<br>Bis bald! '+SIG+'</div>'+
  '<p>Paxel speichert die Nachricht ab. Da beginnt sein Speicher wieder zu summen.</p>'+
  '<!--GAME:g12-->'+
  '<p>Auf dem Visier wird wieder eine Zahl scharf:</p>'+
@@ -368,7 +373,7 @@ A[17]={ irr:true, next:[14], html:
  '<p class="choice">Lies noch einmal bei <b>14</b>.</p>' };
 A[20]={ next:[15,18,24], html:
  '<img class="pix" src="img/figuren/paxel_seite.png" alt="">'+
- '<p>Paxel rollt die lange Rampe hinauf. Oben, hinter dem grossen Bahnhof, ist ein kleinerer Bahnhof versteckt. Von hier fahren die Züge ins Wynental und ins Suhrental. Und da steht sie: die S14 nach Schöftland. Paxel rollt hinein.</p>'+
+ '<p>Paxel rollt die lange Rampe hinauf. Oben, hinter dem grossen Bahnhof, ist ein kleinerer Bahnhof versteckt. Von hier fahren die Züge ins Wynental und ins Suhrental. Und da steht sie: die S14 nach Schöftland. Paxel rollt hinein. Auf einem Sitz liegt eine leere PET-Flasche, die jemand vergessen hat. Paxel steckt sie in sein Fach.</p>'+
  '<p>Im Zug kleben viele kleine Schilder an den Wänden und Türen. Paxels Speicher summt wieder.</p>'+
  '<!--GAME:g18-->'+
  '<p>Auf dem Visier wird wieder eine Zahl scharf:</p>'+
@@ -393,7 +398,7 @@ A[18]={ next:[19,22], mid:"H6NW", html:
  '<p>Der Zug hält an vielen kleinen Stationen. Dann steht auf der Anzeige:</p>'+
  '<div class="note" style="background:#111;color:#ffcf4a;border-color:#111">Nächster Halt: Schöftland Nordweg</div>'+
  '<p>Viele Leute stehen auf. Eine Frau mit Einkaufstaschen drückt auf den Knopf an der Tür. Paxel überlegt.</p>'+
- choice('Steigt Paxel in Schöftland Nordweg aus',19)+
+ choice('Denkt Paxel, er sei schon in Schöftland, und steigt aus',19)+
  choice('Bleibt Paxel im Zug',22) };
 A[19]={ irr:true, next:[18], html:
  '<p>Paxel steigt aus. Hinter ihm gehen die Türen zu, und der Zug fährt weiter. Paxel schaut sich um.</p>'+
@@ -404,11 +409,12 @@ A[19]={ irr:true, next:[18], html:
 A[22]={ next:[], end:"C9RE", chap:2, html:
  '<img class="pix" src="img/figuren/paxel_vorne.png" alt="">'+
  '<p>Paxel bleibt im Zug. Der Zug fährt noch ein kleines Stück und hält dann ganz. Auf der Anzeige steht: Schöftland. Endstation. Bitte alle aussteigen.</p>'+
- '<p>Der Bahnhof Schöftland ist klein. Auf dem Platz davor halten Busse und gelbe Postautos. Paxel rollt hinaus in die frische Luft. Sein Speicher summt.</p>'+
+ '<p>Der Bahnhof Schöftland ist klein. Auf dem Platz davor halten Busse und gelbe Postautos. Paxel rollt hinaus in die frische Luft. Ein Mann mit Kopfhörern hält ihn offenbar für einen Abfalleimer und stellt ihm eine leere Dönerbox auf den Kopf. «He!», piepst Paxel und legt die Box zu den anderen Sachen in sein Fach. Sein Speicher summt.</p>'+
  '<!--GAME:g20-->'+
  '<p>Auf dem Visier wird wieder eine Zahl scharf:</p>'+
  hint("gelb","Die dritte Zahl ist eine Null.")+
  '<p>«Pi-Pa-Paket-Plopp!», singt Paxel. Jetzt fehlt nur noch der Bus ins Ruedertal.</p>'+
+ '<p><button class="sing" type="button" onclick="playJingle()">♪ Pi-Pa-Paket-Plopp anhören</button></p>'+
  '<p>Hoch oben auf dem Bahnhofsdach sitzt ein schwarz-weisser Vogel. Er hat einen neuen Plan.</p>' };
 A[5].chap=1;
 
@@ -433,7 +439,7 @@ GAMES.g16={ title:"Speicher-Reparatur: Unterwegs", how:"Vorsicht, die Sätze sin
         [PG("unterfuehrung"),"Dieser Weg führt unter den Gleisen hindurch."]] };
 GAMES.g20={ title:"Speicher-Reparatur: Bahnhof Schöftland", how:"Tippe zuerst auf ein Zeichen, dann auf den passenden Satz.",
  pairs:[[PG("postauto"),"Hier hält das gelbe Postauto."],[PG("bus"),"Hier hält der Bus."],[PG("billett"),"Am Automaten kannst du eine Fahrkarte lösen."],
-        [PG("gleis"),"Hier fahren die Züge ab."],[PG("ausgang"),"Durch diese Tür kommst du nach draussen."]] };
+        [PG("gleis"),"Hier fahren die Züge ab."],[SG("hochspannung.png"),"Achtung, gefährlicher Strom! Hier nichts anfassen."]] };
 var CH = {1:{from:1,to:12,title:"Kapitel 1 – Der Blitz"},2:{from:13,to:24,title:"Kapitel 2 – Der Bahnhof"}};
 function chapOf(n){ return n>=25?3:(n>=13?2:1); }
 A[11]={ irr:true, next:[1], html:
@@ -448,7 +454,7 @@ A[12]={ irr:true, next:[8], html:
 A[23]={ irr:true, next:[16], html:
  '<p>Paxel rollt zum Schild mit dem Regenschirm. Hinter einem Schalter liegen Regenschirme, Handschuhe, eine einzelne Socke und ein Teddybär. Ein Mann mit Bart schaut von seiner Zeitung auf.</p>'+
  '<p>«Hast du etwas verloren, kleiner Roboter? Hier im Fundbüro liegt alles, was die Leute im Zug vergessen. Aber eine Frau Labaneux? Nein, die ist nicht abgegeben worden.»</p>'+
- '<p>Wer könnte wissen, wo Hera steckt?</p>'+
+ '<p>Wer könnte wissen, wo die beiden stecken?</p>'+
  '<p class="choice">Lies noch einmal bei <b>16</b>.</p>' };
 A[24]={ irr:true, next:[20], html:
  '<p>Paxel drückt auf den roten Knopf am gelben Griff. Bing! Beim nächsten Halt bremst der Zug und die Türen gehen auf. Aber niemand steigt aus.</p>'+
@@ -460,8 +466,8 @@ var RECHARGE = [
    q:"Was macht ein roter Kreis?", a:["Er verbietet etwas.","Er warnt vor einer Gefahr.","Er gibt einen Hinweis."] },
  { t:"Krax sammelt alles, was glitzert: Löffel, Schlüssel, Alufolie und Ringe. Am liebsten hätte er aber die Box mit den glitzernden Formen. Darum folgt er Paxel überall hin.",
    q:"Warum folgt Krax Paxel?", a:["Weil er die glitzernde Box haben will.","Weil er Paxel helfen will.","Weil er Alufolie sucht."] },
- { t:"Die Chefin hat den Namen der Empfängerin und die Codes in Paxels Kopf gespeichert. Ein Blitz hat alles durcheinandergebracht. Die Zahlen sind noch da, aber verdreht.",
-   q:"Was hat der Blitz gemacht?", a:["Er hat Paxels Speicher durcheinandergebracht.","Er hat die Codes gelöscht.","Er hat die Box kaputt gemacht."] }
+ { t:"Die Chefin hat die Namen der Empfänger und die Codes in Paxels Kopf gespeichert. Ein Blitz hat seinen Speicher durcheinandergebracht. Die Codes kann Paxel nicht mehr abrufen.",
+   q:"Was hat der Blitz gemacht?", a:["Er hat Paxels Speicher durcheinandergebracht.","Er hat die Schlösser kaputt gemacht.","Er hat die Box kaputt gemacht."] }
 ];
 
 /* ---------- Kapitel 3: weitere Zeichen ---------- */
@@ -488,7 +494,7 @@ function wegweiser(rows){ return '<div class="ww">'+rows.map(function(r){ return
 A[25]={ next:[26,28,27], html:
  '<img class="pix" src="img/figuren/paxel_schraeg.png" alt="">'+
  '<p>In Schöftland ist es ruhiger als in Aarau. Auf dem Platz vor dem Bahnhof warten zwei gelbe Postautos und ein Bus mit laufendem Motor. Ein Mann mit einer Leiter steigt gerade in den Bus, eine Frau mit Kinderwagen wartet auf ihr Postauto.</p>'+
- '<p>An der Haltestelle klebt ein Zettel. Darauf steht in grossen Buchstaben: FÜR PIXEL. Unten in der Ecke funkelt ein kleiner Stern. Paxel rollt näher und liest:</p>'+
+ '<p>An der Haltestelle klebt ein Zettel. Darauf steht in grossen Buchstaben: FÜR PAXEL. Unten in der Ecke funkelt ein kleiner Stern. Paxel rollt näher und liest:</p>'+
  '<div class="note">Lieber Paxel<br>Gut gemacht, du hast es bis Schöftland geschafft! Jetzt ist es nicht mehr weit. Nimm das Postauto der Linie 616 in Richtung Walde. Steig in Schlossrued bei der Haltestelle «Dorf» aus. Drück rechtzeitig den Knopf, sonst fährt das Postauto einfach weiter! Die Schule ist ganz in der Nähe.<br>'+SIG+'</div>'+
  '<p>Paxel liest den Zettel zweimal. Neben der Haltestelle hängen mehrere Wegweiser mit farbigen Zeichen. Paxels Speicher summt.</p>'+
  '<!--GAME:g25-->'+
@@ -499,7 +505,7 @@ A[25]={ next:[26,28,27], html:
  '<tr><td>613</td><td>'+P("bus","Bus")+'</td><td>Zofingen</td></tr>'+
  '<tr><td>616</td><td>'+P("postauto","Postauto")+'</td><td>Walde AG, über Schlossrued</td></tr>'+
  '<tr><td>85</td><td>'+P("postauto","Postauto")+'</td><td>Sursee</td></tr></table>'+
- '<p>Da landet Krax auf dem Dach des Wartehäuschens. «Krax! Warum willst du warten? Da vorne beginnt ein Veloweg. Der führt direkt nach Schlossrued. Du hast doch Räder!» Er zeigt mit dem Flügel auf einen roten Wegweiser mit einem Velo: Schlossrued 3,5 km.</p>'+
+ '<p>Da landet Krax auf dem Dach des Wartehäuschens. Klonk! Er lässt eine leere Getränkedose fallen, genau in Paxels offenes Fach. «Krax! Warum willst du warten? Da vorne beginnt ein Veloweg. Der führt direkt nach Schlossrued. Du hast doch Räder!» Er zeigt mit dem Flügel auf einen roten Wegweiser mit einem Velo: Schlossrued 3,5 km.</p>'+
  choice('Steigt Paxel in die Linie 613',26)+
  choice('Steigt Paxel in die Linie 616',28)+
  choice('Folgt Paxel dem roten Velo-Wegweiser',27) };
@@ -514,7 +520,7 @@ A[27]={ irr:true, next:[25], html:
 A[28]={ next:[29,30,31], html:
  '<p>Paxel rollt in das gelbe Postauto der Linie 616. Die Chauffeurin nickt ihm freundlich zu. Die Türen zischen, und das Postauto fährt los, aus dem Dorf hinaus und hinein ins enge, grüne Ruedertal.</p>'+
  '<p>Plötzlich vibriert Paxels Visier. Eine Nachricht! Ein paar Wörter darin sind durch kleine Bilder ersetzt:</p>'+
- '<div class="chat"><div class="bubble">Hallo Paxel 👋<br>Ich habe gehört, dass du schon im 🚌 sitzt. Super! Der Wetterbericht sagt, dass heute Nachmittag ein ⛈️ kommt. Wenn es ⚡, fahr bitte nicht draussen herum, sondern bleib in einem 🏠.<br>Wenn du bei der Haltestelle Dorf aussteigst, siehst du oben auf dem Hügel das 🏰. Die 🏫 liegt gleich unterhalb vom 🏰. Fahr von der Haltestelle ein kleines Stück in Fahrtrichtung weiter und dann vorsichtig über die Strasse. Nimm nicht den Eingang vorne an der Hauptstrasse, dort ist die Gemeindeverwaltung. Der Eingang zur Schule ist seitlich, beim Unterstand für die 🚲.<br>Im Schulhaus fährst du mit dem 🛗 in den ersten Stock. Wenn die Tür aufgeht, rollst du nach ⬅️. Dort warten alle schon auf dich.<br>Bis gleich! '+SIG+'</div></div>'+
+ '<div class="chat"><div class="bubble">Hallo Paxel 👋<br>Wir haben gehört, dass du schon im 🚌 sitzt. Super! Der Wetterbericht sagt, dass heute Nachmittag ein ⛈️ kommt. Wenn es ⚡, fahr bitte nicht draussen herum, sondern bleib in einem 🏠.<br>Wenn du bei der Haltestelle Dorf aussteigst, siehst du oben auf dem Hügel das 🏰. Die 🏫 liegt gleich unterhalb vom 🏰. Fahr von der Haltestelle ein kleines Stück in Fahrtrichtung weiter und dann vorsichtig über die Strasse. Nimm nicht den Eingang vorne an der Hauptstrasse, dort ist die Gemeindeverwaltung. Der Eingang zur Schule ist seitlich, beim Unterstand für die 🚲.<br>Im Schulhaus fährst du mit dem 🛗 in den ersten Stock. Wenn die Tür aufgeht, rollst du nach ⬅️. Dort warten alle schon auf dich.<br>Wir freuen uns! '+SIG+'</div></div>'+
  '<p>Paxel versteht nur Bahnhof. Kannst du ihm helfen?</p>'+
  '<!--GAME:g28-->'+
  '<p>«Danke!», piepst Paxel. Über der Tür zeigt die Anzeige die nächsten Haltestellen:</p>'+
@@ -540,12 +546,12 @@ A[30]={ next:[37,32], mid:"W7DK", html:
  hint("rot","Die dritte Zahl ist eine Sieben.")+
  code("W7DK","Zwischenstand gespeichert! Mit diesem Code kannst du hier wieder einsteigen:")+
  '<p>Da hüpft Krax auf das Vogelhaus. Er sieht müde aus, seine Federn sind zerzaust. «Paxel», krächzt er leise, «ich gebe auf. Du bist schlauer als ich. Zum Abschied schenke ich dir eine Zahl: Beim roten Schloss ist die vierte Zahl eine Zwei. Ehrenwort!»</p>'+
- '<details class="extra"><summary>⭐ Für Schnelle: Krax EXTRA-schlau</summary>'+
+ '<details class="extra"><summary>⭐ Krax EXTRA-schlau</summary>'+
  '<p class="text">Paxel zoomt mit seinem Visier auf das Schloss. Über dem Eingang stehen Buchstaben: MDCCXCII. «Was soll denn das heissen?», murmelt Paxel. «Das ist doch kein Wort.»</p>'+
  '<p class="text">Krax plustert sich auf. «Das ist eine Zahl, du Blechbüchse! Eine römische Zahl. Ausnahmsweise erkläre ich dir das ehrlich, weil ich nämlich EXTRA-schlau bin.» Dann krächzt er: «Die alten Römer schrieben Zahlen mit Buchstaben: I ist 1, V ist 5, X ist 10, L ist 50, C ist 100, D ist 500 und M ist 1000. Steht ein kleinerer Buchstabe vor einem grösseren, zieht man ihn ab: IV ist 4, IX ist 9, XC ist 90. Sonst zählt man alles zusammen: XII ist 12, MD ist 1500. Los, wir üben!»</p>'+
 '<div id="rom"></div></details>'+
- '<p>Paxel merkt plötzlich, wie sein Fach klappert. Darin liegt noch der Abfall von der Reise: eine PET-Flasche aus dem Zug, eine Getränkedose, die Döner-Schachtel, ein leeres Konfiglas und eine Bananenschale. So will er die Box nicht abliefern!</p>'+
- '<p>«Wirf das Zeug doch einfach in den Bach», krächzt Krax. «Komm mit über die Brücke, da drüben merkt es keiner.» Auf einem Schild am Parkplatz zeigt ein Pfeil in die andere Richtung, zur Sammelstelle bei der Turnhalle. Darauf sind diese Zeichen: '+P("glas","Glas")+P("pet","PET")+P("alu","Alu")+P("karton","Karton")+P("kompost","Kompost")+'</p>'+
+ '<p>Paxel merkt plötzlich, wie sein Fach klappert. Darin liegt noch der Abfall von der Reise: die Bananenschale aus dem Bahnhof Aarau, die PET-Flasche aus dem Zug, die Dönerbox aus Schöftland und Krax\' Getränkedose. So will er die Box nicht abliefern!</p>'+
+ '<p>«Wirf das Zeug doch einfach in den Bach», krächzt Krax. «Komm mit über die Brücke, da drüben merkt es keiner.» Auf einem Schild am Parkplatz zeigt ein Pfeil in die andere Richtung, zur Sammelstelle bei der Turnhalle. Darauf ist dieses Zeichen: '+P("recycling","Recycling")+'</p>'+
  choice('Folgt Paxel Krax über die Brücke',32)+
  choice('Folgt Paxel dem Pfeil zur Sammelstelle',37) };
 A[32]={ irr:true, next:[30], html:
@@ -571,7 +577,7 @@ A[35]={ irr:true, next:[33], html:
  '<p class="choice">Lies noch einmal bei <b>33</b>.</p>' };
 A[37]={ next:[38], html:
  '<img class="pix" src="img/figuren/paxel_seite.png" alt="">'+
- '<p>Paxel folgt dem Pfeil. Neben der Turnhalle ist die Sammelstelle von Schlossrued. Hier bringen die Leute alles hin, was man wiederverwerten kann. Das nennt man Recycling. Es gibt Container für Kompost, Altmetall, Karton, Glas, PET und Kunststoff, Alu und Blech. Normalen Abfall nimmt hier aber niemand an.</p>'+
+ '<p>Paxel folgt dem Pfeil. Neben der Turnhalle ist die Sammelstelle von Schlossrued. Hier bringen die Leute alles hin, was man wiederverwerten kann. Das nennt man Recycling '+P("recycling","Recycling")+'. Es gibt Container für Kompost, Altmetall, Karton, Glas, PET und Kunststoff, Alu und Blech. Normalen Abfall nimmt hier aber niemand an.</p>'+
  '<p>An jedem Container klebt ein Zeichen. Paxel will alles richtig machen. Sein Speicher summt.</p>'+
  '<!--GAME:g37-->'+
  '<p>Klirr, plumps, raschel: Paxel wirft alles in den richtigen Container. Jetzt ist sein Fach leer, bis auf die Box. Gleich neben der Sammelstelle steht ein Gebäude mit einem grossen roten Tor.</p>'+
@@ -597,9 +603,10 @@ A[36]={ next:[], final:true, html:
  '<img class="pix" src="img/figuren/paxel_vorne.png" alt="">'+
  '<p>Paxel rollt nach links. Auf der einen Seite des Gangs hängen Jacken und Mützen an der Garderobe, gegenüber ist eine Tür. Paxel klopft mit seiner Antenne. Klopf, klopf, klopf.</p>'+
  '<p>Die Tür geht auf. Viele Kinder schauen ihn mit grossen Augen an. Paxel öffnet sein Fach und stellt die Kunststoffbox mit den glitzernden Formen auf den Tisch. «Spezialauftrag erledigt!», piepst er. «Pi-Pa-Paket-Plopp!»</p>'+
- '<p>Dann erzählt Paxel. Vom Gewitter in der Nacht und vom Blitz, der genau über seinem Ladeplatz eingeschlagen hat. Wie durcheinander er danach war: Alle Zeichen sahen fremd aus, und die Zahlen in seinem Speicher waren verdreht. Und von Krax, der ihm den ganzen Weg von Aarau bis hierher gefolgt ist, mit seinen falschen Tipps und Abkürzungen, die nirgends hinführten.</p>'+
+ '<p><button class="sing" type="button" onclick="playJingle()">♪ Pi-Pa-Paket-Plopp anhören</button></p>'+
+ '<p>Dann erzählt Paxel. Vom Gewitter in der Nacht und vom Blitz, der genau über seinem Ladeplatz eingeschlagen hat. Wie durcheinander er danach war: Alle Zeichen sahen fremd aus, und die Codes konnte er nicht mehr abrufen. Und von Krax, der ihm den ganzen Weg von Aarau bis hierher gefolgt ist, mit seinen falschen Tipps und Abkürzungen, die nirgends hinführten.</p>'+
  '<p>Dann schaut Paxel neugierig in die Runde. «Was ist eigentlich in dieser Box, dass sie so wichtig ist? Freut ihr euch darauf? Und wer hat sie überhaupt bestellt?»</p>'+
- '<p>Er prüft seinen Speicher. «Hier steht: Die Box ist für … Dr. Hera Labaneux», liest er vor. Er stutzt. «Hm. Gibt es hier eine Dr. Hera Labaneux? Nein? Oh je. Vielleicht hat der Blitz nicht nur die Zahlen, sondern auch die Buchstaben ihres Namens durcheinandergebracht. Wisst ihr, wer das sein könnte?»</p>'+
+ '<p>Er prüft seinen Speicher. «Hier steht: Die Box ist für … Dr Hera Labaneux und a clever head», liest er vor. Er stutzt. «Hm. Gibt es hier eine Dr Hera Labaneux? Oder jemanden, der a clever head heisst? Nein? Oh je. Vielleicht hat der Blitz auch die Buchstaben der beiden Namen durcheinandergebracht. Wisst ihr, wer das sein könnte?»</p>'+
  
  '<p>Draussen vor dem Fenster sitzt ein schwarz-weisser Vogel und schaut sehnsüchtig auf die Box.</p>' };
 
@@ -635,6 +642,8 @@ GAMES.g33={ title:"Speicher-Reparatur: Entsorgen", how:"Was gehört wohin? Tippe
 CH[3]={from:25,to:39,title:"Kapitel 3 – Die Lieferung"};
 
 /* ---------- Töne (Geige, Schulglocke) ---------- */
+var JG=null;
+function playJingle(){ try{ if(!JG) JG=new Audio('audio/paxel_jingle.mp3'); JG.currentTime=0; JG.play(); }catch(e){} }
 var AC=null;
 function playNotes(freqs, dur, type){ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); var t=AC.currentTime+0.05;
   freqs.forEach(function(f){ var o=AC.createOscillator(), g=AC.createGain(); o.type=type||"triangle"; o.frequency.value=f;
@@ -670,18 +679,18 @@ PICTO.unihockey=sp('<g stroke="#fff" stroke-width="6" stroke-linecap="round" fil
 PICTO.leichtathletik=sp('<circle cx="58" cy="20" r="7" fill="#fff"/><g stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"><polyline points="56,28 46,52 60,64 56,84"/><polyline points="46,52 30,62"/><polyline points="38,38 52,34 68,44"/></g>');
 PICTO.tanzen=sp('<circle cx="50" cy="20" r="7" fill="#fff"/><g stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"><polyline points="50,28 48,56 36,80"/><polyline points="48,56 66,74"/><polyline points="30,34 50,38 70,24"/></g><text x="76" y="70" font-size="24" fill="#f2c230" font-family="Arial">♪</text>');
 
-GAMES.geige={ type:"guess", title:"Paxel analysiert die Töne", how:"Paxel hat die Melodie der Geigerin aufgenommen und als Noten auf seinem Visier angezeigt. Welches Lied könnte es sein? Du darfst auch raten.",
- html:'<div class="visorbox">'+staff(ENTCHEN)+'</div>',
- after:' <button class="btn alt" type="button" onclick="playNotes(ENTCHEN.map(function(n){return MEL[n];}),0.38,\'triangle\')">▶ Jetzt anhören</button>',
- opts:["Alle meine Entchen","Bruder Jakob","Hänschen klein","Kuckuck, Kuckuck, ruft\'s aus dem Wald","Morgen kommt der Weihnachtsmann"],
- ok:"Genau! «Alle meine Entchen». Die Geigerin lächelt Paxel zu." };
+var HAENSCHEN=["G","E","E","F","D","D","C","D","E","F","G","G","G"], JAKOB=["C","D","E","C","C","D","E","C","E","F","G","E","F","G"];
+GAMES.geige={ type:"guess3", title:"Paxel analysiert die Töne", how:"Die Geigerin spielt drei Lieder. Paxel zeigt die Noten auf seinem Visier an. Welches Lied ist es? Du darfst auch raten. Wenn du es weisst, kannst du die Melodie anhören.",
+ items:[ [ENTCHEN,"Alle meine Entchen"], [HAENSCHEN,"Hänschen klein"], [JAKOB,"Bruder Jakob"] ],
+ pool:["Alle meine Entchen","Hänschen klein","Bruder Jakob","Kuckuck, Kuckuck, ruft\'s aus dem Wald","Morgen kommt der Weihnachtsmann"] };
 GAMES.g37={ type:"tf", title:"Richtig oder falsch? An der Sammelstelle", how:"Lies jede Aussage genau. Stimmt sie oder nicht?",
  items:[ ["glas","In diesen Container kommen leere Glasflaschen und Konfigläser.",true],
-         ["kompost","Die Döner-Schachtel aus Karton gehört in den Kompost.",false],
+         ["kompost","Die Bananenschale gehört in den Kompost.",true],
+         ["karton","Die Dönerbox gehört in den Kompost.",false],
          ["alu","Leere Getränkedosen gehören zu Alu und Blech.",true],
          ["pet","Die leere Mineralwasserflasche aus dem Zug kommt zu PET.",true],
          ["abfallsack","An der Sammelstelle darf man auch den normalen Abfallsack abgeben.",false],
-         ["karton","Die flachgedrückte Schachtel gehört zum Karton.",true] ] };
+         ["glas","Die leere Getränkedose gehört zum Glas.",false] ] };
 GAMES.g38={ type:"order", title:"Was tun, wenn es brennt? Bring die Bilder in die richtige Reihenfolge.", how:"Krax hat das Plakat durcheinandergebracht. Tippe die Bilder der Reihe nach an: Was kommt zuerst, was danach?",
  steps:[ ["feuer","Du siehst Feuer oder Rauch."],["telefon","Schlag Alarm: Ruf die Feuerwehr an. Die Nummer ist 118."],
          ["notausgang","Verlass das Haus durch den Notausgang. Nimm nie den Lift!"],["sammelplatz","Geh zum Sammelplatz."],["warten","Warte dort, bis alle da sind."] ] };
@@ -760,6 +769,13 @@ function gameHtml(k){ var g=GAMES[k];
       cards.map(function(c){return '<button class="mc" data-m="'+c.i+'"><div class="front">'+c.h+'</div></button>';}).join("")+
       '</div><div class="gmsg" id="gmsg"></div></div>';
   }
+  if(g.type==="guess3"){
+    return '<div class="game" id="game"><h3>'+g.title+'</h3><p class="how">'+g.how+'</p>'+
+      g.items.map(function(it,qi){ var opts=shuffle([it[1]].concat(shuffle(g.pool.filter(function(p){return p!==it[1];})).slice(0,3)));
+        return '<div class="qz" data-gq="'+qi+'"><p class="text"><b>Lied '+(qi+1)+'</b></p><div class="visorbox">'+staff(it[0])+'</div>'+
+          opts.map(function(o){return '<button class="gi word" data-ok="'+(o===it[1]?1:0)+'">'+o+'</button>';}).join("")+'<div class="gq"></div></div>'; }).join("")+
+      '<div class="gmsg" id="gmsg"></div></div>';
+  }
   if(g.type==="guess"){
     return '<div class="game" id="game"><h3>'+g.title+'</h3><p class="how">'+g.how+'</p>'+g.html+
       g.opts.map(function(t,i){return '<button class="gi word" data-g="'+i+'">'+t+'</button>';}).join("")+'<div class="gmsg" id="gmsg"></div></div>';
@@ -795,6 +811,18 @@ function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor
 function wireGame(k, onDone){
   var g=GAMES[k], msg=document.getElementById("gmsg");
   function fin(){ st.solved=st.solved||{}; st.solved[k]=true; save(); onDone(); }
+  if(g.type==="guess3"){
+    var lg=g.items.length;
+    app.querySelectorAll("[data-gq]").forEach(function(qd){ var it=g.items[+qd.getAttribute("data-gq")];
+      qd.querySelectorAll("button").forEach(function(b){ b.onclick=function(){ if(qd.classList.contains("solved")) return;
+        if(b.getAttribute("data-ok")==="1"){ b.classList.add("done"); qd.classList.add("solved"); lg--;
+          var pb=document.createElement("button"); pb.className="btn alt"; pb.type="button"; pb.textContent="▶ Jetzt anhören";
+          pb.onclick=function(){ playNotes(it[0].map(function(n){return MEL[n];}),0.38,"triangle"); }; qd.querySelector(".gq").appendChild(pb);
+          msg.style.color="var(--green)"; msg.textContent=lg?"Richtig!":"Alle drei Lieder erkannt!"; if(!lg) fin(); }
+        else { b.classList.add("no"); setTimeout(function(){b.classList.remove("no");},400); msg.style.color="var(--ink)"; msg.textContent="Hm, Paxel vergleicht die Töne noch einmal. Das klingt anders. Probier ein anderes Lied!"; }
+      }; }); });
+    return;
+  }
   if(g.type==="guess"){
     app.querySelectorAll(".gi[data-g]").forEach(function(b){ b.onclick=function(){
       if(+b.getAttribute("data-g")===0){ b.classList.add("done"); msg.style.color="var(--green)"; msg.innerHTML=g.ok+(g.after||""); fin(); }
@@ -899,7 +927,7 @@ function go(n, isBack){
     (gk?(solved?'':gameHtml(gk))+'<div class="text after" id="after"'+(hide?' hidden':'')+'>'+after+'</div>':'');
   function reveal(){ var x=document.getElementById("after"); if(x) x.hidden=false; var y=document.getElementById("endbox")||document.getElementById("goto"); if(y) y.hidden=false; readText=plain(before+after); }
   if(a.final){
-    h+='<div class="code" style="background:#5ee08a">Ende der Lesespur!<b>GESCHAFFT</b>Nimm deine Laufkarte mit. Gemeinsam öffnet ihr die Box.</div><p class="text">Umwege in diesem Kapitel: <b>'+(st.irr||0)+'</b></p><div class="row"><button class="btn alt" id="home">Zum Start</button></div></div>';
+    h+='<div class="code" style="background:#5ee08a">Ende der Lesespur!<b>GESCHAFFT</b>Nimm deine Paxel-Code-Karte mit. Gemeinsam öffnet ihr die Box.</div><p class="text">Umwege in diesem Kapitel: <b>'+(st.irr||0)+'</b></p><div class="row"><button class="btn alt" id="home">Zum Start</button></div></div>';
     show(h, plain(a.html)); document.getElementById("home").onclick=start; return;
   }
   if(a.end){
@@ -907,7 +935,7 @@ function go(n, isBack){
                            : '▲ Grün: 3. Zahl &nbsp;·&nbsp; ● Rot: 2. Zahl &nbsp;·&nbsp; ■ Gelb: 2. und 3. Zahl';
     var nextBtn = CH[a.chap+1] ? '<button class="btn" id="nextch">Weiter mit Kapitel '+(a.chap+1)+'</button>' : '';
     h+='<div class="after" id="endbox"'+(hide?' hidden':'')+'><h2>Ende von Kapitel '+a.chap+'</h2>'+
-      (a.chap===1?'<p class="text">Schau auf deine Laufkarte. Hast du diese Zahlen aus diesem Kapitel?</p><p class="text">'+check+'</p>':'')+
+      (a.chap===1?'<p class="text">Schau auf deine Paxel-Code-Karte. Hast du diese Zahlen aus diesem Kapitel?</p><p class="text">'+check+'</p>':'')+
       '<p class="text">Umwege in diesem Kapitel: <b>'+(st.irr||0)+'</b></p>'+
       code(a.end,"Mit diesem Code geht es in Kapitel "+(a.chap+1)+" weiter:")+
       '<div class="row">'+nextBtn+'<button class="btn alt" id="home">Zum Start</button></div></div></div>';
@@ -944,13 +972,13 @@ function go(n, isBack){
 }
 
 function codeScreen(){
-  var h='<div class="panel"><h2>Code eingeben</h2><p class="text">Schau auf deine Laufkarte. Schreib den letzten Code hier hinein.</p>'+
+  var h='<div class="panel"><h2>Code eingeben</h2><p class="text">Schau auf deine Paxel-Code-Karte. Schreib den letzten Code hier hinein.</p>'+
     '<input class="c" id="inp" maxlength="6" autocapitalize="characters" autocorrect="off" autocomplete="off" spellcheck="false" aria-label="Code">'+
     '<div class="msg" id="msg"></div><div class="row"><button class="btn" id="ok">Weiter</button><button class="btn alt" id="bk">Zurück</button></div></div>';
-  show(h,"Code eingeben. Schau auf deine Laufkarte.");
+  show(h,"Code eingeben. Schau auf deine Paxel-Code-Karte.");
   var inp=document.getElementById("inp"); inp.focus();
   function ok(){ var c=inp.value.toUpperCase().replace(/[^A-Z0-9]/g,"");
-    if(CODES[c]===undefined){ document.getElementById("msg").textContent="Diesen Code kenne ich nicht. Schau genau auf deine Laufkarte."; return; }
+    if(CODES[c]===undefined){ document.getElementById("msg").textContent="Diesen Code kenne ich nicht. Schau genau auf deine Paxel-Code-Karte."; return; }
     if(CODES[c]==="k3"){ show('<div class="panel"><h2>Kapitel 3 kommt bald!</h2><p class="text">Paxel wartet in Schöftland auf den Bus.</p><div class="row"><button class="btn alt" id="home">Zum Start</button></div></div>',"Kapitel 2 kommt bald.");
       document.getElementById("home").onclick=start; return; }
     st={at:CODES[c],jokers:3,solved:{},akku:5,irr:0,hist:[]}; go(st.at,true); }
