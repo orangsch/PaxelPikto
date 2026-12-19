@@ -200,7 +200,7 @@ var A = {
    '<p><button class="sing" type="button" onclick="playJingle()">♪ Pi-Pa-Paket-Plopp anhören</button></p>'+
    '<p>Die Kunststoffbox mit den glitzernden Formen liegt noch da. Zum Glück! Paxel legt sie in sein Fach.</p>'+
    '<p>Dann prüft er seinen Speicher. Auf dem Visier erscheint:</p>'+
-   '<div class="note">SPEZIALAUFTRAG<br>Empfänger: Dr Hera Labaneux und a clever head<br>Treffpunkt: Bahnhof Aarau<br>Route: Im Park den Weg für Fussgänger und Velos nehmen!<br>Codes: ▲ ? ? ? ? &nbsp; ● ? ? ? &nbsp; ■ ? ? ? ?</div>'+
+   '<div class="note">SPEZIALAUFTRAG<br>Empfänger: Dr Hera Labaneux und Clevar Head<br>Treffpunkt: Bahnhof Aarau<br>Route: Im Park den Weg für Fussgänger und Velos nehmen!<br>Codes: ▲ ? ? ? ? &nbsp; ● ? ? ? &nbsp; ■ ? ? ? ?</div>'+
    '<p>«Hm», brummt Paxel. «Die Codes kann ich nicht mehr abrufen. Etwas stimmt nicht mit meinem Speicher. Der Blitz muss ihn durcheinandergebracht haben. Die Zahlen sind irgendwo noch da drin. Ich muss sie Stück für Stück wiederherstellen.»</p>'+
    '<p>Merk dir die Route gut. Du brauchst sie noch.</p>'+
    '<!--GAME:g6-->'+
@@ -326,7 +326,10 @@ var PICTO = {
  ausgang: PB+'<rect x="56" y="16" width="26" height="68" fill="none" stroke="#fff" stroke-width="5"/><circle cx="36" cy="26" r="7" fill="#fff"/><g stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"><polyline points="36,36 32,56 42,66 44,82"/><polyline points="32,56 22,70"/><polyline points="22,44 34,40 46,48"/></g><polygon points="60,50 74,42 74,58" fill="#fff"/>'
 };
 PICTO.recycling=PB+'<path d="M55.4 26.6 A26 26 0 0 1 75.6 56.5" fill="none" stroke="#5ee08a" stroke-width="9"/><polygon points="73.5,68.3 85.5,58.3 65.8,54.8" fill="#5ee08a"/><path d="M69.3 69.4 A26 26 0 0 1 33.3 71.9" fill="none" stroke="#5ee08a" stroke-width="9"/><polygon points="24.1,64.2 26.9,79.6 39.7,64.3" fill="#5ee08a"/><path d="M25.3 60.0 A26 26 0 0 1 41.1 27.6" fill="none" stroke="#5ee08a" stroke-width="9"/><polygon points="52.4,23.5 37.7,18.2 44.5,37.0" fill="#5ee08a"/>';
-function picSrc(k){ return 'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'+PICTO[k]+'</svg>'); }
+var PFILE={};
+['pet','alu','karton','glas','kompost','abfallsack','abfallmit'].forEach(function(k){PFILE[k]='img/piktos/recycling/'+k+'.png';});
+['turnen','kunstturnen','unihockey','volleyball','leichtathletik','fussball','tischtennis','tanzen'].forEach(function(k){PFILE[k]='img/piktos/sport/'+k+'.png';});
+function picSrc(k){ if(PFILE[k]) return PFILE[k]; return 'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'+PICTO[k]+'</svg>'); }
 function P(k,alt){ return '<img class="inl" alt="'+(alt||"")+'" src="'+picSrc(k)+'">'; }
 function PG(k){ return '<img alt="" src="'+picSrc(k)+'">'; }
 
@@ -343,7 +346,7 @@ A[16]={ next:[21,14,23], html:
  '<p>Die Geigenmusik wird lauter. Am Rand der Halle steht die Strassenmusikerin und spielt Lieder, die Paxel irgendwie bekannt vorkommen. Er schaltet seine Ohren auf «Analyse».</p>'+
  '<!--GAME:geige-->'+
  '<p>Paxel rollt unter das Schild mit den vier Pfeilen und schaut sich um. Ein Mann mit Hut. Zwei Frauen mit Rucksäcken. Ein Kind mit einem Hund. Aber niemand sieht aus, als würde er auf eine Lieferung warten.</p>'+
- '<p>«Dr Hera Labaneux? A clever head?», ruft Paxel. Niemand antwortet.</p>'+
+ '<p>«Dr Hera Labaneux? Clevar Head?», ruft Paxel. Niemand antwortet.</p>'+
  '<p>Da flattert Krax auf die grosse Uhr über dem Treffpunkt. «Krax! Ich habe sie gesehen! Sie wartet bei Gleis 7. Schnell, sonst fährt ihr Zug ab!»</p>'+
  '<p>Paxel zögert. Krax hat ihn schon einmal in eine Sackgasse geschickt. Auf der anderen Seite der Halle hängt ein Schild mit einem kleinen i.</p>'+
  choice('Saust Paxel zu Gleis 7',21)+
@@ -398,8 +401,8 @@ A[18]={ next:[19,22], mid:"H6NW", html:
  '<p>Der Zug hält an vielen kleinen Stationen. Dann steht auf der Anzeige:</p>'+
  '<div class="note" style="background:#111;color:#ffcf4a;border-color:#111">Nächster Halt: Schöftland Nordweg</div>'+
  '<p>Viele Leute stehen auf. Eine Frau mit Einkaufstaschen drückt auf den Knopf an der Tür. Paxel überlegt.</p>'+
- choice('Denkt Paxel, er sei schon in Schöftland, und steigt aus',19)+
- choice('Bleibt Paxel im Zug',22) };
+ choice('Paxel ist in Schöftland und steigt aus',19)+
+ choice('Paxel bleibt im Zug',22) };
 A[19]={ irr:true, next:[18], html:
  '<p>Paxel steigt aus. Hinter ihm gehen die Türen zu, und der Zug fährt weiter. Paxel schaut sich um.</p>'+
  '<p>Vor ihm liegt ein Parkplatz '+P("parkplatz","P")+'. Gegenüber führt eine Strasse vorbei, dahinter stehen ein paar Häuser und eine Tankstelle '+P("tankstelle","Tankstelle")+'. Links duftet es aus einem Dönerladen, rechts weiter vorne steht ein grosser Supermarkt.</p>'+
@@ -606,7 +609,7 @@ A[36]={ next:[], final:true, html:
  '<p><button class="sing" type="button" onclick="playJingle()">♪ Pi-Pa-Paket-Plopp anhören</button></p>'+
  '<p>Dann erzählt Paxel. Vom Gewitter in der Nacht und vom Blitz, der genau über seinem Ladeplatz eingeschlagen hat. Wie durcheinander er danach war: Alle Zeichen sahen fremd aus, und die Codes konnte er nicht mehr abrufen. Und von Krax, der ihm den ganzen Weg von Aarau bis hierher gefolgt ist, mit seinen falschen Tipps und Abkürzungen, die nirgends hinführten.</p>'+
  '<p>Dann schaut Paxel neugierig in die Runde. «Was ist eigentlich in dieser Box, dass sie so wichtig ist? Freut ihr euch darauf? Und wer hat sie überhaupt bestellt?»</p>'+
- '<p>Er prüft seinen Speicher. «Hier steht: Die Box ist für … Dr Hera Labaneux und a clever head», liest er vor. Er stutzt. «Hm. Gibt es hier eine Dr Hera Labaneux? Oder jemanden, der a clever head heisst? Nein? Oh je. Vielleicht hat der Blitz auch die Buchstaben der beiden Namen durcheinandergebracht. Wisst ihr, wer das sein könnte?»</p>'+
+ '<p>Er prüft seinen Speicher. «Hier steht: Die Box ist für … Dr Hera Labaneux und Clevar Head», liest er vor. Er stutzt. «Hm. Gibt es hier eine Dr Hera Labaneux? Oder jemanden, der Clevar Head heisst? Nein? Oh je. Vielleicht hat der Blitz auch die Buchstaben der beiden Namen durcheinandergebracht. Wisst ihr, wer das sein könnte?»</p>'+
  
  '<p>Draussen vor dem Fenster sitzt ein schwarz-weisser Vogel und schaut sehnsüchtig auf die Box.</p>' };
 
@@ -637,8 +640,8 @@ GAMES.g30={ type:"find", title:"Fehler finden: Die Legende der Erlebnisweg-Karte
  correct:[2,4], ok:"Beide Fehler gefunden! Speicher repariert." };
 GAMES.g33={ title:"Speicher-Reparatur: Entsorgen", how:"Was gehört wohin? Tippe zuerst auf ein Zeichen, dann auf den passenden Satz. Lies genau!",
  pairs:[[PG("pet"),"Die leere Flasche vom Mineralwasser aus dem Zug."],[PG("alu"),"Die leere Getränkedose aus Metall."],
-        [PG("karton"),"Die flachgedrückte Schachtel vom Döner."],[PG("glas"),"Das leere Konfiglas vom Frühstück im Depot."],
-        [PG("kompost"),"Die Schale der Banane, die die Chauffeurin Paxel geschenkt hat."]] };
+        [PG("karton"),"Die leere Dönerbox aus Schöftland."],[PG("glas"),"Ein leeres Konfiglas."],
+        [PG("kompost"),"Die Bananenschale aus dem Bahnhof Aarau."]] };
 CH[3]={from:25,to:39,title:"Kapitel 3 – Die Lieferung"};
 
 /* ---------- Töne (Geige, Schulglocke) ---------- */
