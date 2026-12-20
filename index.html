@@ -610,7 +610,7 @@ A[39]={ next:[34,33], html:
  hint("gelb","Die vierte Zahl ist eine Vier.")+
  code("D9HA","Zwischenstand gespeichert! Mit diesem Code kannst du hier wieder einsteigen:")+
  '<p>Da läutet im Schulhaus die Glocke: vier Töne, einer nach dem anderen.</p>'+
- '<p><button class="btn alt" type="button" onclick="playNotes(GONG,0.7,\'sine\')">🔔 Glocke anhören</button></p>'+
+ '<p><button class="btn alt" type="button" onclick="playBell()">🔔 Glocke anhören</button></p>'+
  '<p>«Die Pause ist vorbei!», piepst Paxel und saust zurück zum Schulhaus. Es hat zwei Eingänge: vorne an der Hauptstrasse, mit einem Parkplatz davor, und seitlich, wo die Velos und Kickboards unter einem Dach stehen.</p>'+
  choice('Rollt Paxel zum Eingang vorne an der Hauptstrasse',34)+
  choice('Rollt Paxel zum Eingang seitlich, wo die Velos stehen',33) };
@@ -657,6 +657,8 @@ CH[3]={from:25,to:39,title:"Kapitel 3 – Die Lieferung"};
 
 /* ---------- Töne (Geige, Schulglocke) ---------- */
 var JG=null;
+var BELL=null;
+function playBell(){ try{ if(!BELL) BELL=new Audio('audio/schulglocke.mp3'); BELL.currentTime=0; BELL.play(); }catch(e){} }
 function playJingle(){ try{ if(!JG) JG=new Audio('audio/paxel_jingle.mp3'); JG.currentTime=0; JG.play(); }catch(e){} }
 var AC=null;
 function playNotes(freqs, dur, type){ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); var t=AC.currentTime+0.05;
@@ -715,7 +717,7 @@ GAMES.g39={ type:"fill", title:"Den Hallenplan flicken", how:"Lies, was in jeder
 function planTable(){ return '<table class="plan"><tr><th>Tag</th><th>Zeit</th><th></th><th>Wer?</th></tr>'+PLAN.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+P(r[2],"")+'</td><td>'+r[3]+'</td></tr>';}).join("")+'</table>'; }
 var GONG=[659,523,587,392];
 /* Für die Knöpfe im Text (onclick) müssen diese Funktionen von aussen erreichbar sein */
-window.playJingle=playJingle; window.playNotes=playNotes; window.GONG=GONG;
+window.playJingle=playJingle; window.playBell=playBell; window.playNotes=playNotes; window.GONG=GONG;
 var CODES = { "M5RT":6, "F8LS":8, "T4KX":10, "P7HM":13, "K3VB":14, "G6PX":20, "H6NW":18, "C9RE":25, "N4FE":25, "W7DK":30, "D9HA":39 };
 var CHAPCODES = ["P7HM","C9RE"];
 
