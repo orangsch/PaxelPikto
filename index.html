@@ -714,6 +714,8 @@ var PLAN=[["Montag","17.30","turnen","Jugi klein: Springen über den Bock"],["Mo
 GAMES.g39={ type:"fill", title:"Den Hallenplan flicken", how:"Lies, was in jeder Zeile trainiert wird. Tippe zuerst auf ein Zeichen, dann auf das leere Feld in der richtigen Zeile. Ein Zeichen kann mehrmals passen." };
 function planTable(){ return '<table class="plan"><tr><th>Tag</th><th>Zeit</th><th></th><th>Wer?</th></tr>'+PLAN.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+P(r[2],"")+'</td><td>'+r[3]+'</td></tr>';}).join("")+'</table>'; }
 var GONG=[659,523,587,392];
+/* Für die Knöpfe im Text (onclick) müssen diese Funktionen von aussen erreichbar sein */
+window.playJingle=playJingle; window.playNotes=playNotes; window.GONG=GONG;
 var CODES = { "M5RT":6, "F8LS":8, "T4KX":10, "P7HM":13, "K3VB":14, "G6PX":20, "H6NW":18, "C9RE":25, "N4FE":25, "W7DK":30, "D9HA":39 };
 var CHAPCODES = ["P7HM","C9RE"];
 
