@@ -121,6 +121,8 @@
   .plan{border-collapse:collapse;font-size:18px;margin:6px 0 16px;width:100%;max-width:620px}
   .plan th,.plan td{border:2px solid var(--ink);padding:4px 8px;text-align:left}.plan th{background:var(--teal);color:#fff}
   .plan .inl{width:40px;height:40px}
+  .fillsym{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.fillsym .gi.pic{width:76px;height:76px;padding:4px}.fillsym .gi.pic img{max-height:64px}
+  .fillc{width:56px;height:48px;font-size:22px;font-weight:800;padding:0}.fillc.done{background:#eaf7ee}.fillc .inl{width:40px;height:40px;margin:0}
   .extra{margin:14px 0;border:3px dashed var(--orange);border-radius:8px;padding:10px 14px;background:#fff8ee}
   .extra summary{font-size:20px;font-weight:800;cursor:pointer}
   .wapp{background:linear-gradient(#2f6f9a,#1d3e5c);color:#fff;border-radius:16px;padding:14px;margin:8px 0 14px;max-width:520px}
@@ -206,6 +208,7 @@ var A = {
    '<!--GAME:g6-->'+
    '<p>Auf dem Visier wird eine Zahl wieder scharf:</p>'+
    hint("gruen","Die erste Zahl ist eine Fünf.")+
+ code("M5RT","Zwischenstand gespeichert! Mit diesem Code kannst du hier wieder einsteigen:")+
    '<p>«Eine Zahl ist repariert!», ruft Paxel. «Die anderen schaffe ich unterwegs.»</p>'+
    '<p>Paxel rollt hinaus auf die Strasse.</p>'+
    '<p class="choice">Lies weiter bei <b>3</b>.</p>' },
@@ -228,6 +231,7 @@ var A = {
    '<!--GAME:g8-->'+
    '<p>Auf dem Visier wird wieder eine Zahl scharf:</p>'+
    hint("rot","Die erste Zahl ist eine Fünf.")+
+ code("F8LS","Zwischenstand gespeichert! Mit diesem Code kannst du hier wieder einsteigen:")+
    '<p>Da landet der Vogel neben Paxel. «Ich bin Krax», krächzt er. «Ich kenne eine Abkürzung zum Bahnhof. Da vorne links!»</p>'+
    '<p>Links steht dieses Schild:</p><div class="signs"><figure>'+sign("4-09_sackgasse.svg","Schild: blaues Viereck mit weissem Balken und rotem Querbalken")+'</figure></div>'+
    '<p>Geradeaus steht dieses Schild:</p><div class="signs"><figure>'+sign("1-23_kinder.svg","Schild: rotes Dreieck mit zwei Kindern")+'</figure></div>'+
@@ -367,6 +371,7 @@ A[14]={ next:[17,20], html:
  '<!--GAME:g12-->'+
  '<p>Auf dem Visier wird wieder eine Zahl scharf:</p>'+
  hint("gelb","Die zweite Zahl ist eine Neun.")+
+ code("K3VB","Zwischenstand gespeichert! Mit diesem Code kannst du hier wieder einsteigen:")+
  '<p>Paxel rollt in einen langen Gang unter den Gleisen. Über ihm donnern die Züge. Dann wird es kurz still: Jetzt ist er unter der Strasse. Am Ende des Gangs gibt es zwei Wege nach oben:</p>'+
  '<div class="signs"><figure>'+PG("treppe")+'</figure><figure>'+PG("rampe")+'</figure></div>'+
  '<p>Paxels Räder sind für Strassen und glatte Böden gemacht. Mit Stufen kommt er überhaupt nicht zurecht.</p>'+
@@ -384,6 +389,7 @@ A[20]={ next:[15,18,24], html:
  '<!--GAME:g18-->'+
  '<p>Auf dem Visier wird wieder eine Zahl scharf:</p>'+
  hint("gruen","Die dritte Zahl ist eine Fünf.")+
+ code("G6PX","Zwischenstand gespeichert! Mit diesem Code kannst du hier wieder einsteigen:")+
  '<p>Der Zug fährt los. Plötzlich hüpft etwas Schwarz-Weisses durch den Wagen. Krax! Er ist im letzten Moment hereingeflattert. Jetzt sitzt er auf dem roten Griff neben der Tür.</p>'+
  '<p>«Zieh hier dran, Paxel!», krächzt er. «Dann fährt der Zug schneller, und du bist früher bei Hera!»</p>'+
  choice('Zieht Paxel am roten Griff',15)+
@@ -499,122 +505,123 @@ function wegweiser(rows){ return '<div class="ww">'+rows.map(function(r){ return
 
 A[25]={ next:[26,28,27], html:
  '<img class="pix" src="img/figuren/paxel_schraeg.png" alt="">'+
- '<p>In Schöftland ist es ruhiger als in Aarau. Auf dem Platz vor dem Bahnhof warten zwei gelbe Postautos und ein Bus mit laufendem Motor. Ein Mann mit einer Leiter steigt gerade in den Bus, eine Frau mit Kinderwagen wartet auf ihr Postauto.</p>'+
- '<p>An der Haltestelle klebt ein Zettel. Darauf steht in grossen Buchstaben: FÜR PAXEL. Unten in der Ecke funkelt ein kleiner Stern. Paxel rollt näher und liest:</p>'+
- '<div class="note">Lieber Paxel<br>Gut gemacht, du hast es bis Schöftland geschafft! Jetzt ist es nicht mehr weit. Nimm das Postauto der Linie 616 in Richtung Walde. Steig in Schlossrued bei der Haltestelle «Dorf» aus. Drück rechtzeitig den Knopf, sonst fährt das Postauto einfach weiter! Die Schule ist ganz in der Nähe.<br>'+SIG+'</div>'+
- '<p>Paxel liest den Zettel zweimal. Neben der Haltestelle hängen mehrere Wegweiser mit farbigen Zeichen. Paxels Speicher summt.</p>'+
+ '<p>Auf dem Platz vor dem Bahnhof Schöftland warten zwei gelbe Postautos und ein Bus. An der Haltestelle klebt ein Zettel: FÜR PAXEL. Unten in der Ecke funkelt ein kleiner Stern.</p>'+
+ '<div class="note">Lieber Paxel<br>Jetzt ist es nicht mehr weit. Nimm das Postauto der Linie 616 in Richtung Walde. Steig in Schlossrued bei der Haltestelle «Dorf» aus. Drück rechtzeitig den Knopf, sonst fährt das Postauto einfach weiter! Die Schule ist ganz in der Nähe.<br>'+SIG+'</div>'+
+ '<p>Neben der Haltestelle hängen Wegweiser mit farbigen Zeichen. Paxels Speicher summt.</p>'+
  '<!--GAME:g25-->'+
  '<p>Auf dem Visier wird wieder eine Zahl scharf:</p>'+
  hint("gruen","Die vierte Zahl ist eine Eins.")+
- '<p>Neben der Haltestelle leuchtet eine Anzeige mit den nächsten Abfahrten:</p>'+
+ code("N4FE","Zwischenstand gespeichert! Mit diesem Code kannst du hier wieder einsteigen:")+
+ '<p>Die Anzeige zeigt die nächsten Abfahrten:</p>'+
  '<table class="abf"><tr><th>Linie</th><th></th><th>Richtung</th></tr>'+
  '<tr><td>613</td><td>'+P("bus","Bus")+'</td><td>Zofingen</td></tr>'+
  '<tr><td>616</td><td>'+P("postauto","Postauto")+'</td><td>Walde AG, über Schlossrued</td></tr>'+
  '<tr><td>85</td><td>'+P("postauto","Postauto")+'</td><td>Sursee</td></tr></table>'+
- '<p>Da landet Krax auf dem Dach des Wartehäuschens. Klonk! Er lässt eine leere Getränkedose fallen, genau in Paxels offenes Fach. «Krax! Warum willst du warten? Da vorne beginnt ein Veloweg. Der führt direkt nach Schlossrued. Du hast doch Räder!» Er zeigt mit dem Flügel auf einen roten Wegweiser mit einem Velo: Schlossrued 3,5 km.</p>'+
+ '<p>Da landet Krax auf dem Wartehäuschen. Klonk! Er lässt eine leere Getränkedose in Paxels offenes Fach fallen. «Krax! Warum warten? Da vorne beginnt ein Veloweg nach Schlossrued. Du hast doch Räder!» Er zeigt auf einen roten Wegweiser mit einem Velo: Schlossrued 3,5 km.</p>'+
  choice('Steigt Paxel in die Linie 613',26)+
  choice('Steigt Paxel in die Linie 616',28)+
  choice('Folgt Paxel dem roten Velo-Wegweiser',27) };
 A[26]={ irr:true, next:[25], html:
- '<p>Paxel rollt in den Bus der Linie 613. Die Türen schliessen sich. Der Bus fährt los, aber nicht ins enge Tal, sondern über einen Hügel in eine ganz andere Richtung. Die Dörfer, durch die er fährt, kennt Paxel nicht.</p>'+
- '<p>Nach einer halben Stunde steht er an einem grossen Bahnhof. Auf dem Schild steht: Zofingen. Paxel stöhnt. Schlossrued liegt genau in der anderen Richtung. Mit dem nächsten Bus geht es zurück nach Schöftland. Diesmal wird er die Anzeige genauer lesen.</p>'+
+ '<p>Paxel rollt in den Bus der Linie 613. Der Bus fährt los, aber nicht ins Tal, sondern über einen Hügel in eine ganz andere Richtung.</p>'+
+ '<p>Nach einer halben Stunde hält er an einem grossen Bahnhof: Zofingen. Schlossrued liegt genau in der anderen Richtung. Paxel fährt zurück nach Schöftland.</p>'+
  '<p class="choice">Lies noch einmal bei <b>25</b>.</p>' };
 A[27]={ irr:true, next:[25], html:
- '<p>Paxel folgt dem roten Wegweiser. Der Veloweg führt an Feldern und Bauernhöfen vorbei. Am Anfang geht es gut. Velofahrerinnen klingeln und überholen ihn. Doch der Weg ist lang, und Paxels Räder sind klein.</p>'+
- '<p>Nach zwei Kilometern piepst sein Akku: Noch 5 Prozent. Paxel bleibt mitten auf dem Weg stehen. Ein Bauer mit Traktor lädt ihn auf seinen Anhänger und bringt ihn zurück zum Bahnhof. «Dreieinhalb Kilometer sind mit dem Velo schnell gefahren», sagt er. «Mit so kleinen Rädern nimmst du besser das Postauto.» Paxel seufzt. Auf Krax\' Tipps ist einfach kein Verlass.</p>'+
+ '<p>Paxel folgt dem roten Wegweiser. Der Veloweg führt an Feldern vorbei. Doch der Weg ist lang, und Paxels Räder sind klein.</p>'+
+ '<p>Nach zwei Kilometern piepst sein Akku: Noch 5 Prozent. Ein Bauer lädt ihn auf seinen Anhänger und bringt ihn zurück zum Bahnhof. «Mit so kleinen Rädern nimmst du besser das Postauto», sagt er.</p>'+
  '<p class="choice">Lies noch einmal bei <b>25</b>.</p>' };
 A[28]={ next:[29,30,31], html:
- '<p>Paxel rollt in das gelbe Postauto der Linie 616. Die Chauffeurin nickt ihm freundlich zu. Die Türen zischen, und das Postauto fährt los, aus dem Dorf hinaus und hinein ins enge, grüne Ruedertal.</p>'+
+ '<p>Paxel rollt in das gelbe Postauto der Linie 616. Die Türen zischen, und das Postauto fährt ins enge, grüne Ruedertal.</p>'+
  '<p>Plötzlich vibriert Paxels Visier. Eine Nachricht! Ein paar Wörter darin sind durch kleine Bilder ersetzt:</p>'+
  '<div class="chat"><div class="bubble">Hallo Paxel 👋<br>Wir haben gehört, dass du schon im 🚌 sitzt. Super! Der Wetterbericht sagt, dass heute Nachmittag ein ⛈️ kommt. Wenn es ⚡, fahr bitte nicht draussen herum, sondern bleib in einem 🏠.<br>Wenn du bei der Haltestelle Dorf aussteigst, siehst du oben auf dem Hügel das 🏰. Die 🏫 liegt gleich unterhalb vom 🏰. Fahr von der Haltestelle ein kleines Stück in Fahrtrichtung weiter und dann vorsichtig über die Strasse. Nimm nicht den Eingang vorne an der Hauptstrasse, dort ist die Gemeindeverwaltung. Der Eingang zur Schule ist seitlich, beim Unterstand für die 🚲.<br>Im Schulhaus fährst du mit dem 🛗 in den ersten Stock. Wenn die Tür aufgeht, rollst du nach ⬅️. Dort warten alle schon auf dich.<br>Wir freuen uns! '+SIG+'</div></div>'+
  '<p>Paxel versteht nur Bahnhof. Kannst du ihm helfen?</p>'+
  '<!--GAME:g28-->'+
  '<p>«Danke!», piepst Paxel. Über der Tür zeigt die Anzeige die nächsten Haltestellen:</p>'+
  '<div class="note" style="background:#111;color:#ffcf4a;border-color:#111">Klack<br>Längenthal<br>Dorf<br>Pfaffenbergstrasse<br>Kirche Kirchrued</div>'+
- '<p>Das Postauto hält zuerst in Klack. Dann leuchtet auf der Anzeige: Nächster Halt: Längenthal. Paxel legt sein Rad auf den roten Knopf am gelben Griff.</p>'+
+ '<p>Das Postauto hält zuerst in Klack. Dann leuchtet: Nächster Halt: Längenthal. Paxel legt sein Rad auf den roten Knopf.</p>'+
  choice('Drückt Paxel jetzt, vor Längenthal',29)+
  choice('Wartet Paxel und drückt erst, als «Nächster Halt: Dorf» erscheint',30)+
  choice('Drückt Paxel gar nicht und wartet ab, was passiert',31) };
 A[29]={ irr:true, next:[28], html:
- '<p>Paxel drückt. Das Postauto hält in Längenthal, und Paxel rollt hinaus. Rundherum Wiesen, ein paar Häuser, ein Bauernhof. Eine Kuh schaut über den Zaun und schleckt mit ihrer rauen Zunge über sein Visier. Igitt!</p>'+
+ '<p>Paxel drückt und steigt in Längenthal aus. Rundherum Wiesen und ein Bauernhof. Eine Kuh schleckt mit ihrer rauen Zunge über sein Visier. Igitt!</p>'+
  '<p>'+SG("achtung_tiere.svg").replace('<img','<img class="inl"')+' Jetzt versteht Paxel auch das rote Dreieck am Strassenrand: Achtung, hier können Tiere auf der Strasse sein!</p>'+
- '<p>Paxel schaut sich um. Kein Schloss auf einem Hügel, keine Schule darunter. Das hier ist nicht die Haltestelle aus der Nachricht. Zum Glück kommt bald das nächste Postauto.</p>'+
+ '<p>Kein Schloss auf einem Hügel, keine Schule. Das ist die falsche Haltestelle. Zum Glück kommt bald das nächste Postauto.</p>'+
  '<p class="choice">Lies noch einmal bei <b>28</b>.</p>' };
 A[31]={ irr:true, next:[28], html:
- '<p>Paxel wartet und wartet. Das Postauto fährt an der Schule vorbei, hält bei der Pfaffenbergstrasse, fährt weiter. Dann steht es vor einer Kirche. Kirche Kirchrued.</p>'+
- '<p>Paxel ist zu weit gefahren. Die Chauffeurin schaut in den Spiegel. «Wolltest du nicht nach Schlossrued Dorf? Dann hättest du drücken müssen.» Auf der Rückfahrt nimmt sie ihn wieder mit.</p>'+
+ '<p>Paxel wartet und wartet. Das Postauto fährt an der Schule vorbei und hält erst vor einer Kirche: Kirche Kirchrued.</p>'+
+ '<p>«Wolltest du nicht nach Schlossrued Dorf?», fragt die Chauffeurin. «Dann hättest du drücken müssen.» Auf der Rückfahrt nimmt sie ihn wieder mit.</p>'+
  '<p class="choice">Lies noch einmal bei <b>28</b>.</p>' };
 A[30]={ next:[37,32], mid:"W7DK", html:
  '<img class="scene" src="img/szenen/schloss_rued.jpg" alt="Schloss Rued auf dem Hügel">'+
- '<p>Bing! Das Postauto hält bei der Haltestelle Dorf. Paxel rollt hinaus. Oben auf dem Hügel thront das Schloss Rued, hell und gross. Und gleich unterhalb vom Schloss, ein kleines Stück in Fahrtrichtung und auf der anderen Strassenseite, steht ein langes Gebäude mit vielen Fenstern. Die Schule! Paxel rollt ein Stück weiter, schaut nach links und nach rechts und überquert vorsichtig die Strasse.</p>'+
- '<p>Am Rand des Parkplatzes hängt ein kleines weisses Vogelhaus. Hier beginnt der Vogelweg. Daneben hängt eine grosse Karte der Erlebniswege mit einer Legende, die erklärt, was die Zeichen auf der Karte bedeuten. Aber irgendetwas stimmt nicht mit der Legende. Paxels Speicher summt.</p>'+
+ '<p>Bing! Das Postauto hält bei der Haltestelle Dorf. Oben auf dem Hügel thront das Schloss Rued. Gleich unterhalb, ein Stück in Fahrtrichtung auf der anderen Strassenseite, steht ein langes Gebäude: die Schule! Paxel schaut nach links und nach rechts und überquert vorsichtig die Strasse.</p>'+
+ '<p>Am Parkplatz hängt ein kleines Vogelhaus. Hier beginnt der Vogelweg. Daneben hängt eine Karte der Erlebniswege. Aber mit der Legende stimmt etwas nicht. Paxels Speicher summt.</p>'+
  '<!--GAME:g30-->'+
  '<p>Auf dem Visier wird wieder eine Zahl scharf:</p>'+
  hint("rot","Die dritte Zahl ist eine Sieben.")+
  code("W7DK","Zwischenstand gespeichert! Mit diesem Code kannst du hier wieder einsteigen:")+
- '<p>Da hüpft Krax auf das Vogelhaus. Er sieht müde aus, seine Federn sind zerzaust. «Paxel», krächzt er leise, «ich gebe auf. Du bist schlauer als ich. Zum Abschied schenke ich dir eine Zahl: Beim roten Schloss ist die vierte Zahl eine Zwei. Ehrenwort!»</p>'+
+ '<p>Da hüpft Krax auf das Vogelhaus. Seine Federn sind zerzaust. «Paxel», krächzt er leise, «ich gebe auf. Zum Abschied schenke ich dir eine Zahl: Beim roten Schloss ist die vierte Zahl eine Zwei. Ehrenwort!»</p>'+
  '<details class="extra"><summary>⭐ Krax EXTRA-schlau</summary>'+
  '<p class="text">Paxel zoomt mit seinem Visier auf das Schloss. Über dem Eingang stehen Buchstaben: MDCCXCII. «Was soll denn das heissen?», murmelt Paxel. «Das ist doch kein Wort.»</p>'+
  '<p class="text">Krax plustert sich auf. «Das ist eine Zahl, du Blechbüchse! Eine römische Zahl. Ausnahmsweise erkläre ich dir das ehrlich, weil ich nämlich EXTRA-schlau bin.» Dann krächzt er: «Die alten Römer schrieben Zahlen mit Buchstaben: I ist 1, V ist 5, X ist 10, L ist 50, C ist 100, D ist 500 und M ist 1000. Steht ein kleinerer Buchstabe vor einem grösseren, zieht man ihn ab: IV ist 4, IX ist 9, XC ist 90. Sonst zählt man alles zusammen: XII ist 12, MD ist 1500. Los, wir üben!»</p>'+
 '<div id="rom"></div></details>'+
- '<p>Paxel merkt plötzlich, wie sein Fach klappert. Darin liegt noch der Abfall von der Reise: die Bananenschale aus dem Bahnhof Aarau, die PET-Flasche aus dem Zug, die Dönerbox aus Schöftland und Krax\' Getränkedose. So will er die Box nicht abliefern!</p>'+
- '<p>«Wirf das Zeug doch einfach in den Bach», krächzt Krax. «Komm mit über die Brücke, da drüben merkt es keiner.» Auf einem Schild am Parkplatz zeigt ein Pfeil in die andere Richtung, zur Sammelstelle bei der Turnhalle. Darauf ist dieses Zeichen: '+P("recycling","Recycling")+'</p>'+
+ '<p>Paxels Fach klappert. Darin liegt noch der Abfall von der Reise: Bananenschale, PET-Flasche, Dönerbox und Krax\' Dose. So will er die Box nicht abliefern!</p>'+
+ '<p>«Wirf das Zeug doch in den Bach», krächzt Krax. «Komm mit über die Brücke!» Ein Schild am Parkplatz zeigt in die andere Richtung, zur Sammelstelle bei der Turnhalle. Darauf ist dieses Zeichen: '+P("recycling","Recycling")+'</p>'+
  choice('Folgt Paxel Krax über die Brücke',32)+
  choice('Folgt Paxel dem Pfeil zur Sammelstelle',37) };
 A[32]={ irr:true, next:[30], html:
- '<p>Paxel folgt Krax über die kleine Brücke über die Ruederche. Das Wasser glitzert. Paxel schaut hinunter: Fische, Steine, eine Ente. «Abfall in den Bach werfen?», piepst er. «Nie im Leben! Das schadet den Tieren.»</p>'+
- '<p>Nicht weit davon zeigt ein gelber Wegweiser die Wanderwege an. Daneben steht eine Tafel mit einer Elster darauf. Paxel liest:</p>'+
+ '<p>Paxel folgt Krax über die Brücke über die Ruederche. Im Wasser schwimmen Fische und eine Ente. «Abfall in den Bach?», piepst Paxel. «Nie im Leben! Das schadet den Tieren.»</p>'+
+ '<p>Neben der Brücke steht eine Tafel mit einer Elster. Paxel liest:</p>'+
  '<div class="note">Die Elster<br>Man sagt oft, Elstern seien diebisch und würden glitzernde Dinge stehlen. Bewiesen ist das aber nicht. Forscherinnen und Forscher wissen dagegen: Elstern sind sehr intelligent. Sie erkennen sich sogar selbst im Spiegel.</div>'+
- '<p>Paxel schaut zu Krax hinauf. «Dann willst du die Box also gar nicht, weil sie glitzert?» Krax lacht krächzend. «Glitzer? Pah! Mich interessiert nur, was in der Box drin ist. Es raschelt so lecker!»</p>'+
- '<p>Paxel macht kehrt, so schnell seine Räder können. Den Abfall nimmt er wieder mit.</p>'+
+ '<p>«Dann willst du die Box gar nicht, weil sie glitzert?», fragt Paxel. Krax lacht. «Glitzer? Pah! Mich interessiert nur, was drin ist. Es raschelt so lecker!»</p>'+
+ '<p>Paxel macht kehrt. Den Abfall nimmt er wieder mit.</p>'+
  '<p class="choice">Lies noch einmal bei <b>30</b>.</p>' };
 A[34]={ irr:true, next:[39], html:
- '<p>Paxel rollt zum Eingang an der Hauptstrasse. Daneben hängt ein Briefkasten. An der Tür steht: Gemeindeverwaltung.</p>'+
- '<p>Vor der Tür sind Stufen. Rums! Paxels Vorderrad prallt dagegen. Ein Mann kommt mit einem Stapel Papier heraus. «Die Gemeindeverwaltung? Da kommst du mit Rädern leider nicht hinein. Und die Schule hat sowieso einen eigenen Eingang, auf der Seite beim Velounterstand.»</p>'+
+ '<p>Paxel rollt zum Eingang an der Hauptstrasse. An der Tür steht: Gemeindeverwaltung. Davor sind Stufen. Rums! Paxels Vorderrad prallt dagegen.</p>'+
+ '<p>Ein Mann kommt heraus. «Mit Rädern kommst du hier nicht hinein. Die Schule hat ihren Eingang auf der Seite, beim Velounterstand.»</p>'+
  '<p class="choice">Lies noch einmal bei <b>39</b>.</p>' };
 A[33]={ next:[36,35], html:
  '<img class="pix" src="img/figuren/paxel_schraeg.png" alt="">'+
- '<p>Paxel rollt am Velounterstand mit den Velos und Kickboards vorbei zum Schuleingang. Auf dem Pausenplatz sitzt eine Katze in der Sonne. Als Krax hinter Paxel herflattert, springt sie auf und faucht. Krax kreischt erschrocken und flüchtet zurück über die Ruederche zu seiner Elster-Station.</p>'+
- '<p>Im Schulhaus ist es still. Hinter den Türen hört Paxel Stimmen, irgendwo lacht ein Kind. Paxel fährt mit dem Lift in den ersten Stock. Pling! Die Tür geht auf, und direkt gegenüber ist ein Büro. Links geht der Gang weiter, rechts auch. Was stand in Heras Nachricht?</p>'+
+ '<p>Paxel rollt am Velounterstand vorbei zum Schuleingang. Auf dem Pausenplatz sitzt eine Katze. Als Krax hinter Paxel herflattert, faucht sie. Krax kreischt und flüchtet zurück über die Ruederche.</p>'+
+ '<p>Paxel fährt mit dem Lift in den ersten Stock. Pling! Die Tür geht auf. Gegenüber ist ein Büro. Der Gang geht nach links und nach rechts. Was stand in der Nachricht?</p>'+
  choice('Rollt Paxel nach rechts',35)+
  choice('Rollt Paxel nach links',36) };
 A[35]={ irr:true, next:[33], html:
- '<p>Paxel rollt nach rechts. Hier ist das Büro der Schulleitung. Die Schulleiterin schaut verwundert von ihrem Computer auf. «Ein Roboter? Bist du angemeldet?»</p>'+
- '<p>Paxel rollt schnell weiter um die Ecke. Da steht ein Töggelikasten, und daneben ein grosser Korb-Koffer, randvoll mit Mützen, Turnschuhen und einer einzelnen Socke: die Fundkiste. Paxel überlegt kurz, ob er die Box einfach hineinlegen soll. Nein! Ein Spezialauftrag wird persönlich übergeben.</p>'+
+ '<p>Paxel rollt nach rechts. Hier ist das Büro der Schulleitung. «Ein Roboter?», fragt die Schulleiterin. «Bist du angemeldet?»</p>'+
+ '<p>Um die Ecke stehen ein Töggelikasten und die Fundkiste voller Mützen und Turnschuhe. Soll Paxel die Box einfach hineinlegen? Nein! Ein Spezialauftrag wird persönlich übergeben.</p>'+
  '<p class="choice">Lies noch einmal bei <b>33</b>.</p>' };
-A[37]={ next:[38], html:
+A[37]={ next:[38,39], html:
  '<img class="pix" src="img/figuren/paxel_seite.png" alt="">'+
- '<p>Paxel folgt dem Pfeil. Neben der Turnhalle ist die Sammelstelle von Schlossrued. Hier bringen die Leute alles hin, was man wiederverwerten kann. Das nennt man Recycling '+P("recycling","Recycling")+'. Es gibt Container für Kompost, Altmetall, Karton, Glas, PET und Kunststoff, Alu und Blech. Normalen Abfall nimmt hier aber niemand an.</p>'+
- '<p>An jedem Container klebt ein Zeichen. Paxel will alles richtig machen. Sein Speicher summt.</p>'+
+ '<p>Neben der Turnhalle ist die Sammelstelle von Schlossrued. Hier bringen die Leute alles hin, was man wiederverwerten kann. Das nennt man Recycling '+P("recycling","Recycling")+'. Es gibt Container für Kompost, Altmetall, Karton, Glas, PET und Kunststoff, Alu und Blech. Normalen Abfall nimmt hier niemand an.</p>'+
+ '<p>An jedem Container klebt ein Zeichen. Paxels Speicher summt.</p>'+
  '<!--GAME:g37-->'+
- '<p>Klirr, plumps, raschel: Paxel wirft alles in den richtigen Container. Jetzt ist sein Fach leer, bis auf die Box. Gleich neben der Sammelstelle steht ein Gebäude mit einem grossen roten Tor.</p>'+
- '<p class="choice">Lies weiter bei <b>38</b>.</p>' };
+ '<p>Klirr, plumps, raschel: Jetzt ist Paxels Fach leer, bis auf die Box. Gleich neben der Sammelstelle steht ein Gebäude mit einem grossen roten Tor: das Feuerwehrmagazin.</p>'+
+ '<details class="extra"><summary>⭐ EXTRA: Die Feuerwehr braucht Hilfe</summary><p class="text">Hast du noch Zeit? Dann hilf dem Feuerwehrmann bei <b>38</b>. Danach geht es bei 39 weiter.</p></details>'+
+ '<p class="choice">Lies weiter bei <b>39</b>.</p>' };
 A[38]={ next:[39], html:
- '<p>Das ist das Feuerwehrmagazin. Das Tor steht offen, und ein Feuerwehrmann putzt das rote Fahrzeug, bis es glänzt. «Hallo, kleiner Roboter!», ruft er. «Schau mal, unser Plakat ist ganz durcheinander. Irgendein schwarz-weisser Vogel hat heute Morgen daran herumgepickt.»</p>'+
- '<p>Paxel schaut sich das Plakat an. Darauf steht: «Was tun, wenn es brennt?»</p>'+
+ '<p>⭐ EXTRA</p>'+
+ '<p>Ein Feuerwehrmann putzt das rote Fahrzeug. «Hallo, kleiner Roboter!», ruft er. «Unser Plakat ist ganz durcheinander. Ein schwarz-weisser Vogel hat daran herumgepickt.»</p>'+
+ '<p>Auf dem Plakat steht: «Was tun, wenn es brennt?»</p>'+
  '<!--GAME:g38-->'+
- '<p>«Super, danke!», sagt der Feuerwehrmann. «Und merk dir: Wenn es brennt, nimmst du nie den Lift. Der könnte stecken bleiben.» Paxel speichert das gut ab. Dann rollt er weiter zur Turnhalle.</p>'+
+ '<p>«Danke!», sagt der Feuerwehrmann. «Und merk dir: Wenn es brennt, nimmst du nie den Lift.» Dann rollt Paxel weiter zur Turnhalle.</p>'+
  '<p class="choice">Lies weiter bei <b>39</b>.</p>' };
 A[39]={ next:[34,33], html:
- '<p>An der Tür der Turnhalle hängt der Hallenplan. Paxel staunt: So viele Sportarten! Hier wird an fast jedem Tag trainiert.</p>'+
- '<!--PLAN-->'+
+ '<p>An der Tür der Turnhalle hängt der Hallenplan. Doch Krax hat alle Zeichen abgepickt! Sie liegen verstreut auf dem Boden.</p>'+
  '<!--GAME:g39-->'+
  '<p>Auf dem Visier wird die letzte Zahl scharf:</p>'+
  hint("gelb","Die vierte Zahl ist eine Vier.")+
- '<p>Plötzlich hört Paxel vom Schulhaus her die Glocke: vier Töne, einer nach dem anderen.</p>'+
+ code("D9HA","Zwischenstand gespeichert! Mit diesem Code kannst du hier wieder einsteigen:")+
+ '<p>Da läutet im Schulhaus die Glocke: vier Töne, einer nach dem anderen.</p>'+
  '<p><button class="btn alt" type="button" onclick="playNotes(GONG,0.7,\'sine\')">🔔 Glocke anhören</button></p>'+
- '<p>«Die Pause ist vorbei!», piepst Paxel. «Jetzt aber schnell!» Er saust zurück zum Schulhaus. Das Gebäude hat zwei Eingänge. Vorne, zur Hauptstrasse hin, ist ein Eingang mit einem Parkplatz davor. Seitlich, dort wo die Velos und Kickboards unter einem Dach stehen, ist ein zweiter Eingang.</p>'+
+ '<p>«Die Pause ist vorbei!», piepst Paxel und saust zurück zum Schulhaus. Es hat zwei Eingänge: vorne an der Hauptstrasse, mit einem Parkplatz davor, und seitlich, wo die Velos und Kickboards unter einem Dach stehen.</p>'+
  choice('Rollt Paxel zum Eingang vorne an der Hauptstrasse',34)+
  choice('Rollt Paxel zum Eingang seitlich, wo die Velos stehen',33) };
 A[36]={ next:[], final:true, html:
  '<img class="pix" src="img/figuren/paxel_vorne.png" alt="">'+
- '<p>Paxel rollt nach links. Auf der einen Seite des Gangs hängen Jacken und Mützen an der Garderobe, gegenüber ist eine Tür. Paxel klopft mit seiner Antenne. Klopf, klopf, klopf.</p>'+
- '<p>Die Tür geht auf. Viele Kinder schauen ihn mit grossen Augen an. Paxel öffnet sein Fach und stellt die Kunststoffbox mit den glitzernden Formen auf den Tisch. «Spezialauftrag erledigt!», piepst er. «Pi-Pa-Paket-Plopp!»</p>'+
+ '<p>Paxel rollt nach links, an der Garderobe vorbei. Er klopft mit seiner Antenne an die Tür. Klopf, klopf, klopf.</p>'+
+ '<p>Die Tür geht auf. Viele Kinder schauen ihn mit grossen Augen an. Paxel stellt die Box auf den Tisch. «Spezialauftrag erledigt!», piepst er. «Pi-Pa-Paket-Plopp!»</p>'+
  '<p><button class="sing" type="button" onclick="playJingle()">♪ Pi-Pa-Paket-Plopp anhören</button></p>'+
- '<p>Dann erzählt Paxel. Vom Gewitter in der Nacht und vom Blitz, der genau über seinem Ladeplatz eingeschlagen hat. Wie durcheinander er danach war: Alle Zeichen sahen fremd aus, und die Codes konnte er nicht mehr abrufen. Und von Krax, der ihm den ganzen Weg von Aarau bis hierher gefolgt ist, mit seinen falschen Tipps und Abkürzungen, die nirgends hinführten.</p>'+
+ '<p>Dann erzählt Paxel vom Blitz über seinem Ladeplatz, von den fremden Zeichen und den verlorenen Codes. Und von Krax, der ihm von Aarau bis hierher gefolgt ist, mit lauter falschen Tipps.</p>'+
  '<p>Dann schaut Paxel neugierig in die Runde. «Was ist eigentlich in dieser Box, dass sie so wichtig ist? Freut ihr euch darauf? Und wer hat sie überhaupt bestellt?»</p>'+
- '<p>Er prüft seinen Speicher. «Hier steht: Die Box ist für … Dr Hera Labaneux und Clevar Head», liest er vor. Er stutzt. «Hm. Gibt es hier eine Dr Hera Labaneux? Oder jemanden, der Clevar Head heisst? Nein? Oh je. Vielleicht hat der Blitz auch die Buchstaben der beiden Namen durcheinandergebracht. Wisst ihr, wer das sein könnte?»</p>'+
- 
+ '<p>Er prüft seinen Speicher. «Die Box ist für Dr Hera Labaneux und Clevar Head», liest er vor. «Gibt es hier eine Dr Hera Labaneux? Oder jemanden, der Clevar Head heisst? Nein? Oh je. Vielleicht hat der Blitz auch die Buchstaben der Namen durcheinandergebracht. Wisst ihr, wer das sein könnte?»</p>'+
  '<p>Draussen vor dem Fenster sitzt ein schwarz-weisser Vogel und schaut sehnsüchtig auf die Box.</p>' };
 
 GAMES.g25={ title:"Speicher-Reparatur: Wegweiser und Markierungen", how:"Wege haben eigene Zeichen. Tippe zuerst auf ein Zeichen, dann auf den passenden Satz.",
@@ -701,17 +708,14 @@ GAMES.g37={ type:"tf", title:"Richtig oder falsch? An der Sammelstelle", how:"Li
 GAMES.g38={ type:"order", title:"Was tun, wenn es brennt? Bring die Bilder in die richtige Reihenfolge.", how:"Krax hat das Plakat durcheinandergebracht. Tippe die Bilder der Reihe nach an: Was kommt zuerst, was danach?",
  steps:[ ["feuer","Du siehst Feuer oder Rauch."],["telefon","Schlag Alarm: Ruf die Feuerwehr an. Die Nummer ist 118."],
          ["notausgang","Verlass das Haus durch den Notausgang. Nimm nie den Lift!"],["sammelplatz","Geh zum Sammelplatz."],["warten","Warte dort, bis alle da sind."] ] };
-var PLAN=[["Montag","17.30","turnen","Jugi klein"],["Montag","19.00","unihockey","Unihockey Herren"],["Dienstag","18.00","kunstturnen","Kunstturnen"],
- ["Dienstag","20.00","volleyball","Damenturnverein: Volleyball"],["Mittwoch","13.30","leichtathletik","Jugi gross: Leichtathletik"],["Donnerstag","19.00","turnen","Frauenturnverein"],
- ["Donnerstag","20.30","fussball","Männerturnverein: Hallenfussball"],["Freitag","18.00","tischtennis","Tischtennis-Club"],["Samstag","14.00","tanzen","Roboter-Disco für alle"]];
-GAMES.g39={ type:"quiz", title:"Den Hallenplan lesen", how:"Lies den Hallenplan oben genau und beantworte die Fragen.", html:"",
- qs:[ {q:"An welchem Tag spielt der Damenturnverein Volleyball?", a:["am Dienstag","am Donnerstag","am Montag"]},
-      {q:"Um wie viel Uhr beginnt der Tischtennis-Club?", a:["um 18.00 Uhr","um 20.00 Uhr","um 17.30 Uhr"]},
-      {q:"Welche Gruppe turnt am Montag um 17.30 Uhr?", a:["die Jugi klein","die Jugi gross","der Frauenturnverein"]},
-      {q:"Wann dürfte Paxel in der Halle mittanzen?", a:["am Samstag um 14.00 Uhr","am Freitag um 18.00 Uhr","am Mittwoch um 13.30 Uhr"]} ] };
+var PLAN=[["Montag","17.30","turnen","Jugi klein: Springen über den Bock"],["Montag","19.00","unihockey","Unihockey Herren"],["Dienstag","18.00","kunstturnen","Kunstturnen am Boden"],
+ ["Dienstag","20.00","volleyball","Damenturnverein: Volleyball"],["Mittwoch","13.30","leichtathletik","Jugi gross: Leichtathletik"],["Donnerstag","19.00","volleyball","Frauenturnverein: Volleyball"],
+ ["Donnerstag","20.30","fussball","Männerturnverein: Hallenfussball"],["Freitag","18.00","tischtennis","Tischtennis-Club"],["Samstag","14.00","tanzen","Disco und Tanz für alle"]];
+GAMES.g39={ type:"fill", title:"Den Hallenplan flicken", how:"Lies, was in jeder Zeile trainiert wird. Tippe zuerst auf ein Zeichen, dann auf das leere Feld in der richtigen Zeile. Ein Zeichen kann mehrmals passen." };
 function planTable(){ return '<table class="plan"><tr><th>Tag</th><th>Zeit</th><th></th><th>Wer?</th></tr>'+PLAN.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+P(r[2],"")+'</td><td>'+r[3]+'</td></tr>';}).join("")+'</table>'; }
 var GONG=[659,523,587,392];
-var CODES = { "T4KX":10, "P7HM":13, "H6NW":18, "C9RE":25, "W7DK":30 };
+var CODES = { "M5RT":6, "F8LS":8, "T4KX":10, "P7HM":13, "K3VB":14, "G6PX":20, "H6NW":18, "C9RE":25, "N4FE":25, "W7DK":30, "D9HA":39 };
+var CHAPCODES = ["P7HM","C9RE"];
 
 /* ---------- Zustand ---------- */
 var st = {at:1, jokers:3};
@@ -803,6 +807,13 @@ function gameHtml(k){ var g=GAMES[k];
         shuffle(q.a.map(function(t,i){return {t:t,ok:i===0};})).map(function(x){return '<button class="gi word" data-ok="'+(x.ok?1:0)+'">'+x.t+'</button>';}).join("")+'</div>'; }).join("")+
       '<div class="gmsg" id="gmsg"></div></div>';
   }
+  if(g.type==="fill"){
+    var keys=[]; PLAN.forEach(function(r){ if(keys.indexOf(r[2])<0) keys.push(r[2]); });
+    return '<div class="game" id="game"><h3>'+g.title+'</h3><p class="how">'+g.how+'</p><div class="fillsym">'+
+      shuffle(keys).map(function(k2){return '<button class="gi pic" data-s="'+k2+'">'+PG(k2)+'</button>';}).join("")+'</div>'+
+      '<table class="plan"><tr><th>Tag</th><th>Zeit</th><th></th><th>Wer? Was?</th></tr>'+PLAN.map(function(r,i){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td><button class="gi fillc" data-r="'+i+'">?</button></td><td>'+r[3]+'</td></tr>';}).join("")+'</table>'+
+      '<div class="gmsg" id="gmsg"></div></div>';
+  }
   if(g.type==="find"){ g._found=0;
     return '<div class="game" id="game"><h3>'+g.title+'</h3><p class="how">'+g.how+'</p><div class="grid find">'+
       g.items.map(function(it,i){return '<button class="gi pic'+(g.caps?' cap':'')+'" data-f="'+i+'">'+PG(it[0])+(g.caps?'<span>'+it[1]+'</span>':'')+'</button>';}).join("")+
@@ -851,6 +862,18 @@ function wireGame(k, onDone){
         msg.textContent=nextI<g.steps.length?"Richtig, weiter!":"Das Plakat stimmt wieder!"; if(nextI>=g.steps.length) fin(); }
       else { b.classList.add("no"); setTimeout(function(){b.classList.remove("no");},400); msg.style.color="var(--red)"; cool(app.querySelector(".ord"),3,msg,"Was passiert vorher? Überleg noch einmal"); }
     }; }); return;
+  }
+  if(g.type==="fill"){
+    var sel=null, leftF=PLAN.length;
+    app.querySelectorAll("[data-s]").forEach(function(b){ b.onclick=function(){ app.querySelectorAll("[data-s]").forEach(function(x){x.classList.remove("sel");}); b.classList.add("sel"); sel=b.getAttribute("data-s"); }; });
+    app.querySelectorAll(".fillc").forEach(function(c){ c.onclick=function(){
+      if(c.classList.contains("done")) return;
+      if(!sel){ msg.style.color="var(--ink)"; msg.textContent="Tippe zuerst auf ein Zeichen."; return; }
+      var r=PLAN[+c.getAttribute("data-r")];
+      if(r[2]===sel){ c.innerHTML=P(sel,""); c.classList.add("done"); leftF--; msg.style.color="var(--green)"; msg.textContent=leftF?"Passt!":"Speicher repariert!"; if(!leftF) fin(); }
+      else { c.classList.add("no"); setTimeout(function(){c.classList.remove("no");},400); msg.style.color="var(--red)"; cool(document.getElementById("game"),3,msg,"Das passt nicht. Lies die Zeile noch einmal genau"); }
+    }; });
+    return;
   }
   if(g.type==="quiz"){
     var leftQ=g.qs.length;
@@ -988,7 +1011,9 @@ function codeScreen(){
     if(CODES[c]===undefined){ document.getElementById("msg").textContent="Diesen Code kenne ich nicht. Schau genau auf deine Paxel-Code-Karte."; return; }
     if(CODES[c]==="k3"){ show('<div class="panel"><h2>Kapitel 3 kommt bald!</h2><p class="text">Paxel wartet in Schöftland auf den Bus.</p><div class="row"><button class="btn alt" id="home">Zum Start</button></div></div>',"Kapitel 2 kommt bald.");
       document.getElementById("home").onclick=start; return; }
-    st={at:CODES[c],jokers:3,solved:{},akku:5,irr:0,hist:[]}; go(st.at,true); }
+    st={at:CODES[c],jokers:3,solved:{},akku:5,irr:0,hist:[]};
+    if(CHAPCODES.indexOf(c)<0){ var gm=A[st.at].html.match(/<!--GAME:(\w+)-->/); if(gm) st.solved[gm[1]]=true; }
+    go(st.at,true); }
   document.getElementById("ok").onclick=ok;
   inp.addEventListener("keydown",function(e){ if(e.key==="Enter") ok(); });
   document.getElementById("bk").onclick=start;
@@ -997,7 +1022,7 @@ function codeScreen(){
 if(isLP){
   document.getElementById("lpbar").innerHTML='<b>LP-Ansicht</b> – alle Texte sind KI-Entwürfe (✏ KI), bitte prüfen. '+
    'Kapitel 2: Weg 13 → 16 → 14 → 20 → 18 → 22; Irrwege 21, 23, 17, 15, 24, 19. Hinweise: 14 Gelb 2.=9 · 20 Grün 3.=5 · 18 Rot 2.=8 · 22 Gelb 3.=0. Codes H6NW (→18), C9RE (Kapitelende). '+
-   'Kapitel 3: Weg 25 → 28 → 30 → 37 → 38 → 39 → 33 → 36; Irrwege 26, 27, 29, 31, 32, 34, 35. Hinweise: 25 Grün 4.=1 · 30 Rot 3.=7 · 39 Gelb 4.=4. Finte (30): Rot 4.=2. Zusatzrätsel 30 (Römerschule): Kontroll grün = 14. Hallenplan erfunden. Codes C9RE (→25), W7DK (→30). '+
+   'Kapitel 3: Weg 25 → 28 → 30 → 37 → 39 → 33 → 36 (38 Feuerwehr = EXTRA, freiwillig); Irrwege 26, 27, 29, 31, 32, 34, 35. Hinweise: 25 Grün 4.=1 · 30 Rot 3.=7 · 39 Gelb 4.=4. Finte (30): Rot 4.=2. Zusatzrätsel 30 (Römerschule): Kontroll grün = 14. Hallenplan erfunden. Codes C9RE (→25), W7DK (→30). '+
    'Kapitel 1 – Einstieg: 4 Seiten «Wie alles begann». Vor jeder Code-Zahl ein Zuordnungsspiel. Richtiger Weg: 1 → 6 → 3 → 8 → 10 → 5. Irrwege: 9, 11 (zurück 1), 4 (zurück 3), 2, 12 (zurück 8), 7 (zurück 10). Jeder Irrweg kostet 1 von 5 Akku-Strichen; bei 0 kommt eine Notladung (Lesefrage). Antwortreihenfolge wird gemischt.'+
    '<table><tr><td>T4KX</td><td>Zwischencode, Einstieg bei 10</td></tr><tr><td>P7HM</td><td>Kapitelcode, weiter in Kapitel 2</td></tr>'+
    '<tr><td>Hinweise</td><td>6: Grün 1. = 5 · 8: Rot 1. = 5 · 10: Grün 2. = 3 · 5: Gelb 1. = 1</td></tr></table>';
